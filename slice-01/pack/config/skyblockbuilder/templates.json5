@@ -1,0 +1,42 @@
+{
+  // World Forge starting station (Skyblock Builder 21.1.x format; the .nbt lives in templates/islands/).
+  // Regenerate the .nbt with tools/build_station.py.
+  "defaultOffset": 0,
+
+  // null: the spawn island uses the first template below. [GUESS] Whether players play on the
+  // spawn island or get their own team station is still open (see DESIGN.md section 6b).
+  "mainSpawnIsland": null,
+
+  "netherSpreads": [],
+
+  // Direction key = facing on spawn: the player faces north, toward the Forge Core.
+  "spawnPointReferences": {
+    "world_forge_station": {
+      "north": [ [ 9, 1, 15 ] ],
+      "south": [],
+      "east": [],
+      "west": []
+    }
+  },
+
+  "spreadReferences": {
+    "world_forge_station": []
+  },
+
+  "surroundingBlockReferences": {
+    "world_forge_station": {}
+  },
+
+  // The first entry is the default template.
+  "templateList": [
+    {
+      "name": "world_forge_station",
+      "desc": "A dark station in the void. Build a world out of nothing.",
+      "file": "world_forge_station.nbt",
+      "spawns": "world_forge_station",
+      "surroundingBlocks": "world_forge_station",
+      "spreads": "world_forge_station",
+      "offset": [ 0, 0, 0 ]
+    }
+  ]
+}

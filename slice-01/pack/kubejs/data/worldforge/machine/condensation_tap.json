@@ -1,0 +1,40 @@
+{
+  "name": "Condensation Tap",
+  "appearance": {
+    "block": "minecraft:cauldron"
+  },
+  "tooltips": [
+    "Condenses station humidity. 1 bucket per minute. Cannot be rebuilt."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:fluid",
+      "id": "water",
+      "mode": "output",
+      "capacity": 4000
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "water",
+      "x": 120,
+      "y": 20
+    }
+  ]
+}

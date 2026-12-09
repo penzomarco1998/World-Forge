@@ -1,0 +1,56 @@
+{
+  "name": "Flux Condenser",
+  "appearance": {
+    "block": "minecraft:crafter"
+  },
+  "tooltips": [
+    "Condenses Void Flux into Void Motes.",
+    "Needs rotation (32 RPM)."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "mode": "input",
+      "capacity": 4000
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out",
+      "mode": "output"
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "x": 30,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out",
+      "x": 120,
+      "y": 35
+    }
+  ]
+}

@@ -1,0 +1,792 @@
+{
+	id: "B22FE07A7ACB075B"
+	group: ""
+	order_index: 0
+	filename: "wake_and_crust"
+	title: "Wake & Crust"
+	icon: {
+		count: 1
+		id: "worldforge:forged_stone"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "2C41219107E71CE6"
+			x: 0.0d
+			y: 0.0d
+			title: "Operator, Wake Up"
+			subtitle: "Station log, entry 1"
+			description: [
+				"&dOperator. Systems are mostly dark."
+				""
+				"This is a &6World Forge&r station. It was sent into the void with one job: build a world out of nothing."
+				"Nothing here is free for long. The farm, the planter and the tap keep you alive, not productive."
+				""
+				"The &6Forge Core&r in the middle is dark. The four bays around it are offline. Light them, one line at a time."
+			]
+			dependencies: [ ]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "9A6BCDD55304BAF9"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "3F0EB877DE4C222A"
+			x: 2.0d
+			y: 0.0d
+			title: "What Still Runs"
+			subtitle: "The void is not empty"
+			description: [
+				"The &5Void Collector&r on the east overhang draws &5Void Flux&r out of open void."
+				""
+				"The more open air around and below a Collector, the more Flux it pulls: 15, 30 or 50 mB per second."
+				"Two Collectors closer than 4 blocks interfere and stop. Growth means building out, not packing in."
+				"If a machine stops, its status light (top right of its screen, or Jade) says why."
+				""
+				"Look at the Collector."
+			]
+			dependencies: [
+				"2C41219107E71CE6"
+			]
+			tasks: [
+				{
+					id: "18BDB7B3A714D2BB"
+					type: "observation"
+					observe_type: 0
+					to_observe: "custommachinery:custom_machine_block"
+					timer: 0L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "427D094B4104B343"
+			x: 4.0d
+			y: 0.0d
+			title: "Turn the Crank"
+			subtitle: "Hands before machines"
+			description: [
+				"The &5Flux Condenser&r next to the Collector turns Flux into &5Void Motes&r."
+				"It needs rotation. For now, that means you: hold right-click on the hand crank."
+				""
+				"Pipe Flux from the Collector into the Condenser first (pipes and a pump are in the Operator Locker)."
+			]
+			dependencies: [
+				"3F0EB877DE4C222A"
+			]
+			tasks: [
+				{
+					id: "D43DE5E343499355"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:void_mote"
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "38E761CF27258CC1"
+					type: "item"
+					item: {
+						count: 8
+						id: "minecraft:bread"
+					}
+				}
+			]
+		}
+		{
+			id: "5FAF8FB972C112C9"
+			x: 6.0d
+			y: -1.0d
+			title: "Matter From Nothing"
+			subtitle: "Compacting"
+			description: [
+				"Two Motes pressed together in a basin become &7Inert Matter&r: the feedstock of everything."
+				"Mechanical Press over a Basin. The crank can drive it, slowly."
+			]
+			dependencies: [
+				"427D094B4104B343"
+			]
+			tasks: [
+				{
+					id: "BF388C896E114A1B"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:inert_matter"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "4F4E1509E9004494"
+			x: 6.0d
+			y: 1.0d
+			title: "Flux Coil"
+			subtitle: "Copper that remembers"
+			description: [
+				"Motes wrapped around copper hold a charge. Every World Forge machine starts with a few."
+				"You have 16 copper in the Locker. Spend it wisely: more copper comes in Stage I."
+			]
+			dependencies: [
+				"427D094B4104B343"
+			]
+			tasks: [
+				{
+					id: "490464272543D764"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:flux_coil"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "9D2F0D88DA57F423"
+			x: 8.0d
+			y: 0.0d
+			title: "Flux Turbine"
+			subtitle: "Burn some, build some"
+			description: [
+				"The &5Flux Turbine&r burns 25 mB of Flux per second to make 64 RPM (1024 SU)."
+				""
+				"Every mB you burn is a mB you do not build with. That trade-off follows you for the whole pack."
+				"There are no water wheels or windmills on this station."
+			]
+			dependencies: [
+				"5FAF8FB972C112C9"
+				"4F4E1509E9004494"
+			]
+			tasks: [
+				{
+					id: "9CF0792FB365C5EA"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:flux_turbine"
+						}
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "5B595F3C3FCF8F48"
+					type: "item"
+					item: {
+						count: 8
+						id: "create:fluid_pipe"
+					}
+				}
+			]
+		}
+		{
+			id: "EA4DA3F530E860D4"
+			x: 10.0d
+			y: 0.0d
+			title: "Station Power Restored"
+			subtitle: "Lights"
+			description: [
+				"Feed the Turbine and let it spin."
+				""
+				"The first time any Turbine runs, the station lights come back on."
+			]
+			dependencies: [
+				"9D2F0D88DA57F423"
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "14DC77BEB66557C4"
+					type: "stage"
+					stage: "wf_turbine_online"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "99AD8E3A8FB45E46"
+			x: 12.0d
+			y: -1.0d
+			title: "Let It Run"
+			subtitle: "Your hands are free"
+			description: [
+				"Put the Turbine on the Condenser and the Press, and stop cranking."
+				"If you are still clicking, something is not connected."
+			]
+			dependencies: [
+				"EA4DA3F530E860D4"
+			]
+			tasks: [
+				{
+					id: "0BAB392572D1F327"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:void_mote"
+					}
+					count: 64L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "4EB120E3B7F1D2C0"
+			x: 12.0d
+			y: 1.0d
+			title: "Edge of Nothing"
+			subtitle: "Build outward"
+			description: [
+				"One Collector will not feed a Forge. Build a platform out into the void and place a second Collector there."
+				""
+				"&eExposure&r: open air in a 7x3x7 box around it, from the floor layer up. Overhangs and thin walkways beat solid floor."
+				"&eSpacing&r: at least 4 blocks from any other Collector."
+				"&eLimit&r: 2 Collectors until the Crust stage is done (4 in Flow, 6 after). Grow them with Vanes instead."
+			]
+			dependencies: [
+				"EA4DA3F530E860D4"
+			]
+			tasks: [
+				{
+					id: "B216156067C017E8"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:void_collector"
+						}
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "F03990106FB57351"
+			x: 14.0d
+			y: 0.0d
+			title: "Strata Press"
+			subtitle: "Stage 0 complete"
+			description: [
+				"Inert Matter pressed in layers becomes stone, and stone carries metal."
+				""
+				"The &6Strata Press&r needs 64 RPM. It runs faster the faster you spin it."
+				""
+				"&aStage 0 complete.&r The Crust bay is next."
+			]
+			dependencies: [
+				"99AD8E3A8FB45E46"
+				"4EB120E3B7F1D2C0"
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "9C12BFBFE2A20465"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:strata_press"
+						}
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "429FFE95D93F1F11"
+			x: 16.0d
+			y: 0.0d
+			title: "Forged Stone"
+			subtitle: "The first ground"
+			description: [
+				"4 Inert Matter press into 3 &7Forged Stone&r and 1 &8Dross&r."
+				"Forged Stone works like stone for tools and furnaces."
+				"Keep the Dross. Nothing the Forge makes is waste."
+			]
+			dependencies: [
+				"F03990106FB57351"
+			]
+			tasks: [
+				{
+					id: "7014F8C9A477270D"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:forged_stone"
+					}
+					count: 32L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "6D289840C7E8C13F"
+			x: 18.0d
+			y: -2.0d
+			title: "Andesite From Strata"
+			subtitle: "Create, properly"
+			description: [
+				"2 Forged Stone + 1 Inert Matter in the Press give 2 Andesite."
+				"Andesite + iron nuggets give Andesite Alloy, and Create opens up."
+			]
+			dependencies: [
+				"429FFE95D93F1F11"
+			]
+			tasks: [
+				{
+					id: "5D58529742BCABA0"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					count: 16L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "FB696E483779AA79"
+			x: 18.0d
+			y: 0.0d
+			title: "Ferrous Lode"
+			subtitle: "Iron, compressed"
+			description: [
+				"2 Forged Stone + 2 Inert Matter + 100 mB Flux press into a &7Ferrous Lode&r."
+				"Flux goes in as a fluid: pipe it into the Press."
+			]
+			dependencies: [
+				"429FFE95D93F1F11"
+			]
+			tasks: [
+				{
+					id: "18907134CD05A4DE"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:ferrous_lode"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "D2A5F6421F646F81"
+			x: 20.0d
+			y: -1.0d
+			title: "The One Crusher"
+			subtitle: "Exactly one crushing step"
+			description: [
+				"Crushing Wheels break a Lode into 2 crushed ore and sometimes Dross."
+				"Lodes are the only thing worth crushing here. There is no gravel, no sand, no dust chain."
+			]
+			dependencies: [
+				"6D289840C7E8C13F"
+				"FB696E483779AA79"
+			]
+			tasks: [
+				{
+					id: "88F707C40C1249FE"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:crushing_wheel"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "F9334A583AB1AF64"
+			x: 22.0d
+			y: -1.0d
+			title: "First Iron"
+			subtitle: "Smelt, or wash for nuggets"
+			description: [
+				"Smelt crushed iron in a furnace (Biofuel burns well), or blow it through a fan and a campfire."
+			]
+			dependencies: [
+				"D2A5F6421F646F81"
+			]
+			tasks: [
+				{
+					id: "2EBFC00715D2E342"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "807E19D465CBE7AE"
+					type: "item"
+					item: {
+						count: 2
+						id: "sophisticatedstorage:barrel"
+					}
+				}
+			]
+		}
+		{
+			id: "5C3380F8F536E249"
+			x: 24.0d
+			y: -2.0d
+			title: "Sorted Storage"
+			subtitle: "One screen for everything"
+			description: [
+				"Chests everywhere is how stations die. Tom's Simple Storage: an &eInventory Connector&r ties your barrels and chests together, a &eStorage Terminal&r shows them all."
+				"Both are made from planks, chests, iron, copper and strata. No rare parts."
+			]
+			dependencies: [
+				"F9334A583AB1AF64"
+			]
+			tasks: [
+				{
+					id: "02AE2065020822B6"
+					type: "item"
+					item: {
+						count: 1
+						id: "toms_storage:storage_terminal"
+					}
+					count: 1L
+				}
+				{
+					id: "E53A3B1250336500"
+					type: "item"
+					item: {
+						count: 1
+						id: "toms_storage:inventory_connector"
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "8933D4E8A23F1AB2"
+					type: "item"
+					item: {
+						count: 16
+						id: "toms_storage:inventory_cable"
+					}
+				}
+			]
+		}
+		{
+			id: "E9DCA50F554B9B05"
+			x: 20.0d
+			y: 1.0d
+			title: "Cupric Lode"
+			subtitle: "Water is short"
+			description: [
+				"2 Forged Stone + 1 Inert Matter + 250 mB Water press into a &6Cupric Lode&r."
+				""
+				"The Condensation Tap gives 600 mB a minute. That is not much."
+			]
+			dependencies: [
+				"FB696E483779AA79"
+			]
+			tasks: [
+				{
+					id: "C56E18AFF46242D8"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:cupric_lode"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "8E349B20C65132B9"
+			x: 22.0d
+			y: 2.0d
+			title: "Flux Dew"
+			subtitle: "Water, at a price"
+			description: [
+				"Mix 1000 mB Flux with 1 Inert Matter to get 250 mB Water."
+				"It works. It is expensive. A real water line comes with the Flow stage."
+			]
+			dependencies: [
+				"E9DCA50F554B9B05"
+			]
+			tasks: [
+				{
+					id: "CD270C90AA0AA29B"
+					type: "fluid"
+					fluid: "minecraft:water"
+					amount: 1000L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "35E1861B7382F0CE"
+			x: 18.0d
+			y: 3.0d
+			title: "Dross Has a Use"
+			subtitle: "The seed of the Life line"
+			description: [
+				"The &2Cultivation Planter&r feeds on Dross and water and grows &2Biomass&r."
+				"It needs 32 RPM."
+			]
+			dependencies: [
+				"429FFE95D93F1F11"
+				"E9DCA50F554B9B05"
+			]
+			tasks: [
+				{
+					id: "0032CBF93EEFE0F4"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:cultivation_planter"
+						}
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "6C86D5D33C66B45B"
+			x: 20.0d
+			y: 4.0d
+			title: "Biomass and Biofuel"
+			subtitle: "Heat from life"
+			description: [
+				"Compact 4 Biomass into 1 Biofuel. It burns twice as long as coal."
+			]
+			dependencies: [
+				"35E1861B7382F0CE"
+			]
+			tasks: [
+				{
+					id: "8BD3EB77EBBE250E"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:biofuel"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "6FFF011F5FBEB3D9"
+			x: 22.0d
+			y: 4.0d
+			title: "Culture Slides"
+			subtitle: "Grow something specific"
+			description: [
+				"A Culture Slide in the Planter turns Dross + Biomass + water into something useful:"
+				"&3Aquatic&r: kelp. &fFibrous&r: string. &aGelatinous&r: slime."
+				"Slides wear out after 64 uses."
+			]
+			dependencies: [
+				"6C86D5D33C66B45B"
+			]
+			tasks: [
+				{
+					id: "005A1E8FDEC86217"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:culture_slide_aquatic"
+					}
+					count: 1L
+				}
+				{
+					id: "AA9324CCCB7C5FF0"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:culture_slide_fibrous"
+					}
+					count: 1L
+				}
+				{
+					id: "27A0EC1C3A683F07"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:culture_slide_gelatinous"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "D99B552C7660F550"
+			x: 24.0d
+			y: 4.0d
+			title: "Belts at Last"
+			subtitle: "Kelp from the Planter"
+			description: [
+				"Dry the kelp. Make belts. Stop carrying things."
+			]
+			dependencies: [
+				"6FFF011F5FBEB3D9"
+			]
+			tasks: [
+				{
+					id: "00776DA0BCCC4055"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:belt_connector"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "25783D35BC987956"
+			x: 24.0d
+			y: 0.0d
+			title: "Turbine Stator"
+			subtitle: "Grow in place"
+			description: [
+				"One Strata Press at 64 RPM cannot keep up with the Forge. Do not build five."
+				"A &5Turbine Stator&r in a Turbine raises its speed by half. Two fit."
+			]
+			dependencies: [
+				"F9334A583AB1AF64"
+				"E9DCA50F554B9B05"
+			]
+			tasks: [
+				{
+					id: "EF73865E30C38769"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:turbine_stator"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "9A37731D259FE7AD"
+			x: 26.0d
+			y: -1.0d
+			title: "Collector Vanes"
+			subtitle: "Reach into the void"
+			description: [
+				"A &5Collector Vane&r within 3 blocks of a Collector adds &e10 mB/s&r, if there are 8 blocks of open void under it."
+				"A Mk I Collector uses up to 3 Vanes. A Vane between two Collectors counts for the nearer one only."
+				""
+				"Two Collectors with 3 Vanes each make 160 mB/s: enough for the Crust stage. Later Tuners raise the limit to 6 and 10."
+			]
+			dependencies: [
+				"F9334A583AB1AF64"
+			]
+			tasks: [
+				{
+					id: "573AC184785151C0"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:collector_vane"
+					}
+					count: 3L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "354D3FC0D37689D7"
+			x: 26.0d
+			y: 3.0d
+			title: "Crust Charge"
+			subtitle: "Still warm from the void"
+			description: [
+				"The Forge only takes matter that was just made. A &6Charge Mold&r in a Strata Press turns 2 Forged Stone + 100 mB Flux into a &6Crust Charge&r."
+				""
+				"A Charge stays fresh for &e60 seconds&r. The Core turns stale ones into Dross. Make them while the Forge runs, not before."
+			]
+			dependencies: [
+				"429FFE95D93F1F11"
+				"E9DCA50F554B9B05"
+			]
+			tasks: [
+				{
+					id: "F5CC8ED5C0FA658E"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:crust_charge"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "4374F365FE1F6E4E"
+			x: 28.0d
+			y: 1.0d
+			title: "Forge Stage I: Crust"
+			subtitle: "Sustain it"
+			description: [
+				"Feed the &6Forge Core&r every 30 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r and &61 fresh Crust Charge&r, at 32 RPM."
+				""
+				"It needs &e20 cycles in a row&r (10 minutes). If a cycle starts more than 7 seconds late, the count starts over."
+				"You cannot stockpile your way through this: Charges go stale in a minute. Build the line, then watch it run."
+				""
+				"When it holds, the Forge will shape the first ground around the station."
+			]
+			dependencies: [
+				"25783D35BC987956"
+				"D99B552C7660F550"
+				"8E349B20C65132B9"
+				"9A37731D259FE7AD"
+				"354D3FC0D37689D7"
+			]
+			shape: "gear"
+			size: 2.5d
+			tasks: [
+				{
+					id: "4E1323DC7B1A81AE"
+					type: "stage"
+					stage: "wf_stage_1"
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [ ]
+}
