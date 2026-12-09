@@ -330,13 +330,15 @@
    "slug": "sodium-extra",
    "side": "client",
    "stage": "-",
-   "role": "performance: rendering options"
+   "role": "performance: rendering options; pinned to the build matching Sodium 0.8.13",
+   "version": "mc1.21.1-0.9.5+neoforge"
   },
   {
    "slug": "reeses-sodium-options",
    "side": "client",
    "stage": "-",
-   "role": "performance: options screen"
+   "role": "performance: options screen; pinned to the build matching Sodium 0.8.13",
+   "version": "mc1.21.1-2.2.6+neoforge"
   },
   {
    "slug": "immediatelyfast",
@@ -414,7 +416,8 @@
    "slug": "iris",
    "side": "client",
    "stage": "-",
-   "role": "shader support for watching the formed world"
+   "role": "shader support for watching the formed world; pinned to the build matching Sodium 0.8.13",
+   "version": "1.8.12+1.21.1-neoforge"
   },
   {
    "slug": "distanthorizons",
