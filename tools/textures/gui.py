@@ -146,10 +146,7 @@ def panel(mid, gui):
     for (x, y) in ((5, 5), (W - 7, H - 7), (5, H - 7), (W - 7, 5)):
         c.rivet(x, y, 'brass')
     # title rule in the machine's accent hue
-    c.hline(15, 7, W - 22, A[2]); c.hline(16, 7, W - 22, A[0])
-    # status lamp socket
-    lx = W - 19
-    c.fill(S[0], lx - 1, 3, lx + 13, 17)
+    c.hline(15, 7, W - 7, A[2]); c.hline(16, 7, W - 7, A[0])
     arrow, bin_, bout = _bays(gui)
     ax, ay = arrow['x'], arrow['y']
     if bin_ is None:
@@ -162,6 +159,11 @@ def panel(mid, gui):
         c.set(x, cy - 3, S[0]); c.set(x, cy + 2, S[0])
         for dy, t in ((-2, 1), (-1, 2), (0, 2), (1, 1)):
             c.set(x, cy + dy, V[t] if (x // 3) % 4 else V[3 if dy in (-1, 0) else 2])
+    # status lamp socket (brass ring sits in it; tooltip = why the machine is idle)
+    st = next(g for g in gui if g['type'] == 'custommachinery:status')
+    sx, sy = st['x'], st['y']
+    c.fill(S[0], sx - 1, sy - 1, sx + 13, sy + 13); c.bevel(sx - 2, sy - 2, sx + 14, sy + 14, S[0], SL[1])
+    c.vline(sx + 6, cy + 3, sy - 2, S[0]); c.vline(sx + 5, cy + 3, sy - 2, SL[0])
     for (x0, y0, x1, y1), out in ((bin_, False), (bout, True)):
         c.fill(mix(S[1], S[2], 0.35), x0, y0, x1, y1)
         c.bevel(x0, y0, x1, y1, S[0], SL[1])
@@ -211,7 +213,7 @@ def compose(bg, gui, shared, running=False):
         t = g['type'].split(':')[1]
         tex = {'slot': lambda: shared['slot_out' if g['texture'].endswith('slot_out.png') else 'slot'],
                'fluid': lambda: shared['tank'], 'bar': lambda: shared['bar_empty'],
-               'progress': lambda: shared['progress_empty'], 'status': lambda: shared['status_idle'],
+               'progress': lambda: shared['progress_empty'], 'status': lambda: shared['status_errored'],
                'player_inventory': lambda: shared['inventory']}.get(t)
         if tex:
             im = tex(); img.alpha_composite(im, (g['x'], g['y']))

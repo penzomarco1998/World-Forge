@@ -86,8 +86,8 @@
     },
     {
       "type": "custommachinery:status",
-      "x": 205,
-      "y": 4,
+      "x": 146,
+      "y": 62,
       "width": 12,
       "height": 12,
       "texture_idle": "worldforge:textures/gui/status_idle.png",

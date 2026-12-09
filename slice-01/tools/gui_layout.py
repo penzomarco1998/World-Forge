@@ -84,7 +84,8 @@ def layout(mid, name, comps, extra):
     gui = [
         {"type": "custommachinery:background", "texture": f"{T}machine/{mid}.png", "width": W, "height": H},
         {"type": "custommachinery:text", "x": 8, "y": 6, "text": {"text": name, "color": "#F2D79B"}},
-        {"type": "custommachinery:status", "x": W - 19, "y": 4, "width": 12, "height": 12,
+        # status lamp under the arrow (top-right corner is taken by inventory-sorting mod buttons)
+        {"type": "custommachinery:status", "x": ax + ARROW_W // 2 - 6, "y": CY + 13, "width": 12, "height": 12,
          "texture_idle": f"{T}status_idle.png", "texture_running": f"{T}status_running.png",
          "texture_errored": f"{T}status_errored.png"},
         {"type": "custommachinery:progress", "x": ax, "y": CY - 8, "width": ARROW_W, "height": 16,

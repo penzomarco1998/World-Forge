@@ -28,8 +28,8 @@ ServerEvents.tick(e => {
       gtLog('setup done, first controller: ' + server.overworld().getBlock(GX, GY, GZ).id)
     }
     // one machine every 160 ticks: tp in front, looking at it; the client opens + shoots when it sees the move
-    if (t >= 200 && (t - 200) % 160 == 0) {
-      let i = (t - 200) / 160
+    if (t >= 320 && (t - 320) % 160 == 0) {
+      let i = (t - 320) / 160
       if (i < GT_MS.length) {
         server.runCommandSilent(`tp @a ${GX + i * 3 + 0.5} ${GY} ${GZ - 1.6} 0 40`)
         gtLog('view ' + i + ' ' + GT_MS[i])

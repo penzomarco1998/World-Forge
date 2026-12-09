@@ -25,7 +25,7 @@ ClientEvents.tick(e => {
       console.info('[GUITEST] screen ' + k + ' = ' + (mc.screen ? String(mc.screen) : 'none'))
       GT_Screenshot.grab(mc.gameDirectory, 'guitest_' + k + '.png', mc.getMainRenderTarget(), m => console.info('[GUITEST] shot ' + k))
     }
-    if (gtStep == 85) { if (mc.screen) mc.player.closeContainer(); gtStep = -1; if (gtShots >= GT_N) gtStep = -1000 }
+    if (gtStep == 85) { if (mc.screen) mc.screen.onClose(); gtStep = -1; if (gtShots >= GT_N) gtStep = -1000 }
   } catch (err) { console.info('[GUITEST] error ' + err); gtStep = -1 }
   if (gtShots >= GT_N && !mc.screen) { gtShots = -999; console.info('[GUITEST] all shots done'); mc.stop() }
 })
