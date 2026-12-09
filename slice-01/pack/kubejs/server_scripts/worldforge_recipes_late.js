@@ -5,7 +5,8 @@ ServerEvents.recipes(event => {
   const M = id => Item.of(`custommachinery:custom_machine_item[custommachinery:machine="worldforge:${id}"]`)
   const wfList = v => v === undefined ? [] : (Array.isArray(v) ? v : [v])
   const cm = (machine, time, requirements, extra) => event.custom(Object.assign(
-    { type: 'custommachinery:custom_machine', machine: WF(machine), time: time, requirements: requirements }, extra || {}))
+    { type: 'custommachinery:custom_machine', machine: WF(machine), time: time,
+      requirements: wfWithStructure(machine, requirements, (extra || {}).diagnosis) }, wfRecipeExtra(extra)))
   const itemIn = (id, n, slots, chance) => Object.assign({ type: 'custommachinery:item', mode: 'input', ingredient: { item: id, count: n || 1 }, slots: wfList(slots) }, chance === undefined ? {} : { chance: chance })
   const itemOut = (id, n, slots, chance) => ({ type: 'custommachinery:item', mode: 'output', ingredient: { item: id, count: n || 1 }, slots: wfList(slots), chance: chance === undefined ? 1 : chance })
   const fluidIn = (id, mb, tanks) => ({ type: 'custommachinery:fluid', mode: 'input', ingredient: { fluid: id, amount: mb }, tanks: wfList(tanks) })

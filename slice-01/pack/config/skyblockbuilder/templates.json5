@@ -12,7 +12,7 @@
   // Direction key = facing on spawn: the player faces north, toward the Forge Core.
   "spawnPointReferences": {
     "world_forge_station": {
-      "north": [ [ 9, 1, 15 ] ],
+      "north": [ [ 20, 1, 35 ] ],
       "south": [],
       "east": [],
       "west": []
