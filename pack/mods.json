@@ -323,7 +323,8 @@
    "slug": "sodium",
    "side": "client",
    "stage": "-",
-   "role": "performance: rendering"
+   "role": "performance: rendering; pinned to 0.8.13: 0.8.14+ declares Veil < 4.5.3 (bundled in Create Aeronautics/Sable) incompatible",
+   "version": "mc1.21.1-0.8.13-neoforge"
   },
   {
    "slug": "sodium-extra",
