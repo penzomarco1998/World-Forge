@@ -134,6 +134,8 @@ ServerEvents.recipes(event => {
   ;[[25, 64, 16], [30, 128, 12], [35, 128, 16], [45, 256, 12]].forEach(([mb, rpm, su], n) =>
     cm('flux_turbine', 20, [fn('check', 'wf_stators_' + n), fluidIn(WF('void_flux'), mb, 'flux'), suOut(rpm, su),
       command('/function worldforge:station/turbine_online')], { priority: n }))
+  // Diagnosis (lowest priority): names the missing Flux instead of a plain idle (Marco: real errors).
+  cm('flux_turbine', 1, [fn('start', 'wf_turbine_diagnose')], { priority: -1 })
 
   cm('strata_press', 100, [suIn(64, 8), itemIn(WF('inert_matter'), 4),
     itemOut(WF('forged_stone'), 3, 'out1'), itemOut(WF('dross'), 1, 'out2')], { priority: 1 })

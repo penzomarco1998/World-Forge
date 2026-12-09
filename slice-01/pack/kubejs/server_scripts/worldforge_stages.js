@@ -84,6 +84,11 @@ for (let n = 0; n <= 3; n++) {
   })
 }
 
+CustomMachineryEvents.recipeFunction('wf_turbine_diagnose', ctx => {
+  let n = Math.min(3, ctx.machine.getItemStored('stator').count), need = [25, 30, 35, 45][n]
+  if (ctx.machine.getFluidStored('flux').amount < need) return ctx.error(Text.of(`Needs ${need} mB Void Flux per second (${n} Stators)`))
+})
+
 // ------------------------------------------------------------------ Fractional Tower
 function wfTowerSections(ctx) {
   let n = 0
