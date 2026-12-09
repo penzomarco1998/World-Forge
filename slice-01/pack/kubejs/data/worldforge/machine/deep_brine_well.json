@@ -1,0 +1,48 @@
+{
+  "name": "Deep Brine Well",
+  "appearance": {
+    "block": "minecraft:conduit"
+  },
+  "tooltips": [
+    "Place on a Brine Vent in the Drowned Shelf.",
+    "The pressure down here drives it: no power needed."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:fluid",
+      "id": "brine",
+      "mode": "output",
+      "capacity": 8000,
+      "whitelist": [
+        "worldforge:deep_brine"
+      ]
+    },
+    {
+      "type": "custommachinery:chunkload",
+      "radius": 1
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "brine",
+      "x": 120,
+      "y": 20
+    }
+  ]
+}

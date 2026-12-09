@@ -762,9 +762,9 @@
 			title: "Forge Stage I: Crust"
 			subtitle: "Sustain it"
 			description: [
-				"Feed the &6Forge Core&r every 30 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r and &61 fresh Crust Charge&r, at 32 RPM."
+				"Feed the &6Forge Core&r every 40 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r and &61 fresh Crust Charge&r, at 32 RPM."
 				""
-				"It needs &e20 cycles in a row&r (10 minutes). If a cycle starts more than 7 seconds late, the count starts over."
+				"It needs &e15 cycles in a row&r (10 minutes). If a cycle starts more than 7 seconds late, the count starts over."
 				"You cannot stockpile your way through this: Charges go stale in a minute. Build the line, then watch it run."
 				""
 				"When it holds, the Forge will shape the first ground around the station."

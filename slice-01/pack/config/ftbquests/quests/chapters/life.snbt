@@ -1,0 +1,306 @@
+{
+	id: "0C9B62845B60F1E0"
+	group: ""
+	order_index: 3
+	filename: "life"
+	title: "Life"
+	icon: {
+		count: 1
+		id: "minecraft:moss_block"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "E7EDBD99F5A5B3E1"
+			x: 0.0d
+			y: 0.0d
+			title: "Life"
+			subtitle: "Station log: morning"
+			description: [
+				"&dOperator. The sky is open. You have rock, water and air. Nothing grows on them yet."
+				""
+				"Stage IV is the &aLife&r line. It needs every other line at once."
+			]
+			dependencies: [
+				"ACA38EE296561418"
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "329A4FA3981CA345"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "9F6BD20A2AA741F3"
+			x: 2.0d
+			y: -1.0d
+			title: "Resonance Chamber"
+			subtitle: "Crust and Air, crystallised"
+			description: [
+				"1 quartz + 2 redstone + 1 Storm Charge + 100 mB Cold Vapor at &e128 RPM&r: one &3Resonant Crystal&r."
+				"One crystal, many uses. There is no crystal tier per machine here."
+			]
+			dependencies: [
+				"E7EDBD99F5A5B3E1"
+			]
+			tasks: [
+				{
+					id: "370E0A0B547E15EC"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:resonance_chamber"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "784ECEECBC2E97BA"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:resonant_crystal"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "F1292619CFB6AAAD"
+			x: 4.0d
+			y: -1.0d
+			title: "The Hollow Grove"
+			subtitle: "It built life on weak Crust"
+			description: [
+				"Open the &aHollow Grove&r: 4 Resonant Crystals, 16 dirt, 4 B Spore Acid, 2 B Breath."
+				"Its Seed Vaults still work. A &aSpore Harvester&r on a vault gives a &aGrove Spore&r every 15 s and, now and then, a &aDormant Seed&r."
+			]
+			dependencies: [
+				"9F6BD20A2AA741F3"
+			]
+			tasks: [
+				{
+					id: "85E1AF1AD3697AF4"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:rift_key_grove"
+					}
+					count: 1L
+				}
+				{
+					id: "00907BE492812042"
+					type: "stage"
+					stage: "wf_frag_grove"
+				}
+				{
+					id: "48F5443F42C34C31"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:spore_harvester"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "4B31D3BBF1BBA09D"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:grove_spore"
+					}
+					count: 16L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "3A49D235176068E5"
+			x: 6.0d
+			y: 0.0d
+			title: "Living Soil"
+			subtitle: "All four lines in one block"
+			description: [
+				"A &aCultivation Vat&r makes 2 &aLiving Soil&r from 1 dirt, 2 Biomass, 1 Grove Spore, 100 mB Breath and 100 mB Spore Acid."
+				"Then it grows on its own soil: 250 mB Water + 50 mB Breath -> 6 Biomass + 2 logs, wearing the soil down slowly."
+			]
+			dependencies: [
+				"F1292619CFB6AAAD"
+			]
+			tasks: [
+				{
+					id: "7B83FFE8EC33882C"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:cultivation_vat"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "B62A6586FC0E4B30"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:living_soil"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "0D4F577B18C685B3"
+			x: 8.0d
+			y: 2.0d
+			title: "New Templates"
+			subtitle: "Bone, powder, flesh"
+			description: [
+				"A Dormant Seed is the core of the Stage IV templates: &7Osseous&r (skeleton), &7Volatile&r (creeper), &7Rotting&r (zombie)."
+				"Mob griefing is off, so a creeper only hurts you."
+			]
+			dependencies: [
+				"F1292619CFB6AAAD"
+			]
+			tasks: [
+				{
+					id: "72955FACED922B9F"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:dormant_seed"
+					}
+					count: 1L
+				}
+				{
+					id: "DC01D55B368DDC01"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:specimen_osseous"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "14359318EC454474"
+			x: 8.0d
+			y: -2.0d
+			title: "Rich Leaching"
+			subtitle: "Deep Brine, acid and a crystal"
+			description: [
+				"Ferrous Lode + 250 mB Deep Brine + 100 mB Spore Acid + 1 Resonant Crystal: one &bdiamond&r."
+			]
+			dependencies: [
+				"9F6BD20A2AA741F3"
+				"3A49D235176068E5"
+			]
+			tasks: [
+				{
+					id: "6123D13D91196C28"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "D7898F024572F958"
+			x: 10.0d
+			y: -1.0d
+			title: "Collector Tuner Mk IV"
+			subtitle: "Fourteen Vanes"
+			description: [
+				"Resonant Crystals and Living Soil turn a Mk III Tuner into &dMk IV&r: &e14 Vanes&r per Collector."
+			]
+			dependencies: [
+				"3A49D235176068E5"
+			]
+			tasks: [
+				{
+					id: "7FE15871FC016943"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:collector_tuner_resonant"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "BA1A92D367C12023"
+			x: 10.0d
+			y: 1.0d
+			title: "Life Charge"
+			subtitle: "Soil, acid, biomass"
+			description: [
+				"&aLife Charge&r = 1 Living Soil + 2 Biomass + 200 mB Spore Acid. Fresh for 60 s."
+			]
+			dependencies: [
+				"3A49D235176068E5"
+			]
+			tasks: [
+				{
+					id: "4F76F6760CAE703A"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:life_charge"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "D46CB4DB608A0931"
+			x: 12.0d
+			y: 0.0d
+			title: "Forge Stage IV: Life"
+			subtitle: "Sustain it"
+			description: [
+				"Every 30 s: &716 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge, 4 Living Soil, 8 Biomass, 1 Resonant Crystal&r,"
+				"&32 B Water, 400 mB Magma, 600 mB Breath&r and &a1 fresh Life Charge&r, 64 RPM. &e30 cycles&r (15 minutes)."
+			]
+			dependencies: [
+				"BA1A92D367C12023"
+				"D7898F024572F958"
+				"14359318EC454474"
+				"0D4F577B18C685B3"
+			]
+			shape: "gear"
+			size: 2.5d
+			tasks: [
+				{
+					id: "44C0FDA61B908F0F"
+					type: "stage"
+					stage: "wf_stage_4"
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [ ]
+}

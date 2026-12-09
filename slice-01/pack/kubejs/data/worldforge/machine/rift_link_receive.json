@@ -1,0 +1,86 @@
+{
+  "name": "Rift Link (receive)",
+  "appearance": {
+    "block": "minecraft:end_portal_frame"
+  },
+  "tooltips": [
+    "Pairs with every Rift Link holding a Rift Key of the same name, in any dimension.",
+    "Moves items and fluids. The sender pays 50 mB Void Flux per transfer."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:item",
+      "id": "key",
+      "mode": "input",
+      "whitelist": [
+        "worldforge:rift_key"
+      ],
+      "capacity": 1
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "items",
+      "mode": "output"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "fluid",
+      "mode": "output",
+      "capacity": 8000
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "mode": "input",
+      "capacity": 4000,
+      "whitelist": [
+        "worldforge:void_flux"
+      ]
+    },
+    {
+      "type": "custommachinery:chunkload",
+      "radius": 1
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "key",
+      "x": 8,
+      "y": 50
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "items",
+      "x": 48,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "fluid",
+      "x": 98,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "x": 134,
+      "y": 20
+    }
+  ]
+}

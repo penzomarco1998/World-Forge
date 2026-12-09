@@ -1,0 +1,95 @@
+{
+  "name": "Resonance Chamber",
+  "appearance": {
+    "block": "minecraft:amethyst_block"
+  },
+  "tooltips": [
+    "Grows Resonant Crystals from minerals, Storm Charge and Cold Vapor.",
+    "Needs 128 RPM."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in1",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in2",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "storm",
+      "mode": "input",
+      "whitelist": [
+        "worldforge:storm_charge"
+      ]
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "cold",
+      "mode": "input",
+      "capacity": 4000,
+      "whitelist": [
+        "worldforge:cold_vapor"
+      ]
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out",
+      "mode": "output"
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in1",
+      "x": 30,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in2",
+      "x": 48,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "storm",
+      "x": 39,
+      "y": 50
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "cold",
+      "x": 8,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out",
+      "x": 120,
+      "y": 35
+    }
+  ]
+}

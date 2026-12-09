@@ -1,0 +1,92 @@
+{
+  "name": "Rift Anchor",
+  "appearance": {
+    "block": "minecraft:respawn_anchor"
+  },
+  "tooltips": [
+    "Opens a World Fragment for its Attuned Rift Key.",
+    "Sneak + use with an open fragment's key to step through."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:item",
+      "id": "key",
+      "mode": "input",
+      "whitelist": [
+        "worldforge:rift_key_shelf",
+        "worldforge:rift_key_field",
+        "worldforge:rift_key_grove"
+      ],
+      "capacity": 1
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in1",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in2",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "f1",
+      "mode": "input",
+      "capacity": 8000
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "f2",
+      "mode": "input",
+      "capacity": 8000
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "key",
+      "x": 30,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in1",
+      "x": 48,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in2",
+      "x": 66,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "f1",
+      "x": 98,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "f2",
+      "x": 116,
+      "y": 20
+    }
+  ]
+}

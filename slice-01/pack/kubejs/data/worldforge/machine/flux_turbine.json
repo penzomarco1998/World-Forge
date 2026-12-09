@@ -16,7 +16,19 @@
       "type": "custommachinery:fluid",
       "id": "flux",
       "mode": "input",
-      "capacity": 4000
+      "capacity": 4000,
+      "whitelist": [
+        "worldforge:void_flux"
+      ]
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "stator",
+      "mode": "input",
+      "whitelist": [
+        "worldforge:turbine_stator"
+      ],
+      "capacity": 3
     }
   ],
   "gui": [
@@ -40,6 +52,12 @@
       "id": "flux",
       "x": 30,
       "y": 20
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "stator",
+      "x": 60,
+      "y": 35
     }
   ]
 }

@@ -213,27 +213,36 @@ quest('charge', 26, 3, 'Crust Charge', 'Still warm from the void',
       [item('worldforge:crust_charge', 1)], deps=['forged_stone', 'cupric'])
 
 quest('forge1', 28, 1, 'Forge Stage I: Crust', 'Sustain it',
-      ['Feed the &6Forge Core&r every 30 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r and &61 fresh Crust Charge&r, at 32 RPM.',
+      ['Feed the &6Forge Core&r every 40 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r and &61 fresh Crust Charge&r, at 32 RPM.',
        '',
-       'It needs &e20 cycles in a row&r (10 minutes). If a cycle starts more than 7 seconds late, the count starts over.',
+       'It needs &e15 cycles in a row&r (10 minutes). If a cycle starts more than 7 seconds late, the count starts over.',
        'You cannot stockpile your way through this: Charges go stale in a minute. Build the line, then watch it run.',
        '',
        'When it holds, the Forge will shape the first ground around the station.'],
       [stage('wf_stage_1')], deps=['stator', 'belts', 'dew', 'vane', 'charge'], shape='gear', size=2.5)
 
-chapter = {
-    'id': qid('chapter/wake_and_crust'),
-    'group': '',
-    'order_index': 0,
-    'filename': 'wake_and_crust',
-    'title': 'Wake & Crust',
-    'icon': {'count': 1, 'id': 'worldforge:forged_stone'},
-    'default_quest_shape': '',
-    'default_hide_dependency_lines': False,
-    'quests': quests,
-    'quest_links': [],
-}
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-with open(OUT, 'w') as f:
-    f.write(snbt(chapter) + '\n')
-print('wrote %s: %d quests' % (OUT, len(quests)))
+def write_chapter(key, filename, title, icon, order):
+    global quests
+    chapter = {
+        'id': qid('chapter/' + key),
+        'group': '',
+        'order_index': order,
+        'filename': filename,
+        'title': title,
+        'icon': {'count': 1, 'id': icon},
+        'default_quest_shape': '',
+        'default_hide_dependency_lines': False,
+        'quests': quests,
+        'quest_links': [],
+    }
+    out = os.path.join(PACK, 'config/ftbquests/quests/chapters/%s.snbt' % filename)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w') as f:
+        f.write(snbt(chapter) + '\n')
+    print('wrote %s: %d quests' % (out, len(quests)))
+    quests = []
+
+write_chapter('wake_and_crust', 'wake_and_crust', 'Wake & Crust', 'worldforge:forged_stone', 0)
+
+# Stages II-V: docs/stages-2-5.md
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quests_late.py')).read())

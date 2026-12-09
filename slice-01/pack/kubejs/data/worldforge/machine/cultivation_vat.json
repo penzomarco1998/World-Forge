@@ -1,0 +1,133 @@
+{
+  "name": "Cultivation Vat",
+  "appearance": {
+    "block": "minecraft:moss_block"
+  },
+  "tooltips": [
+    "The Life line in full.",
+    "Makes Living Soil, and grows on it."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in1",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in2",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in3",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "water",
+      "mode": "input",
+      "capacity": 4000,
+      "whitelist": [
+        "minecraft:water"
+      ]
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "breath",
+      "mode": "input",
+      "capacity": 4000,
+      "whitelist": [
+        "worldforge:breath"
+      ]
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "acid",
+      "mode": "input",
+      "capacity": 4000,
+      "whitelist": [
+        "worldforge:spore_acid"
+      ]
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out1",
+      "mode": "output"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out2",
+      "mode": "output"
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in1",
+      "x": 26,
+      "y": 18
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in2",
+      "x": 44,
+      "y": 18
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in3",
+      "x": 62,
+      "y": 18
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "water",
+      "x": 8,
+      "y": 40
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "breath",
+      "x": 26,
+      "y": 40
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "acid",
+      "x": 44,
+      "y": 40
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out1",
+      "x": 116,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out2",
+      "x": 134,
+      "y": 26
+    }
+  ]
+}

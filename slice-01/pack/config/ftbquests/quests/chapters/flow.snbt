@@ -1,0 +1,731 @@
+{
+	id: "C4609342BFE7C0AF"
+	group: ""
+	order_index: 1
+	filename: "flow"
+	title: "Flow"
+	icon: {
+		count: 1
+		id: "minecraft:water_bucket"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "49C784540514ED53"
+			x: 0.0d
+			y: 0.0d
+			title: "Flow"
+			subtitle: "Station log: the rock holds"
+			description: [
+				"&dOperator. The rock ring holds. Now it needs water, and the water needs heat."
+				""
+				"Stage II brings the &3Flow&r line: a &3Fractional Tower&r splits Void Flux into Water, Brine, Vapor and Magma."
+				"Every fraction has a job somewhere else. A tank that nobody drains stops the whole tower."
+				""
+				"You may now run &e4 Collectors&r."
+			]
+			dependencies: [
+				"4374F365FE1F6E4E"
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "0CD64AB262A2940D"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "873657CDC360BED3"
+			x: 2.0d
+			y: -1.0d
+			title: "Lode Smelter"
+			subtitle: "Heat is a byproduct"
+			description: [
+				"The &6Lode Smelter&r smelts 2 crushed ore with 1 Biofuel into 2 ingots, and keeps the waste heat as &cResidual Heat&r."
+				"With nothing to smelt, it can burn 1 Dross + 1 Biofuel for heat alone."
+				""
+				"Crust makes the heat. Flow runs on it."
+			]
+			dependencies: [
+				"49C784540514ED53"
+			]
+			tasks: [
+				{
+					id: "6177CF254E57537E"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:lode_smelter"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "BBD2FFAB34AB1644"
+					type: "fluid"
+					fluid: "worldforge:residual_heat"
+					amount: 1000L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "1D6D14801A06C26B"
+			x: 4.0d
+			y: 0.0d
+			title: "Fractional Tower"
+			subtitle: "Taller, not more"
+			description: [
+				"Build a &3Fractional Tower&r and stack &3Tower Sections&r on top of it (1 to 6)."
+				"Every 5 s each section burns 100 mB Flux + 25 mB Residual Heat and splits off one more fraction:"
+				"&71&r Water, &72&r Brine, &73&r Vapor, &74-5&r Magma, &76&r more Brine."
+				""
+				"You may run &e1 tower&r in this stage. Grow it upward."
+			]
+			dependencies: [
+				"873657CDC360BED3"
+			]
+			tasks: [
+				{
+					id: "8CB5CEDB40325201"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:fractional_tower"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "8EFA28543021DB00"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:tower_section"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "CD9090E210AFA11D"
+			x: 6.0d
+			y: 0.0d
+			title: "Four Fractions"
+			subtitle: "Water, Brine, Vapor, Magma"
+			description: [
+				"Run the tower until every fraction is flowing."
+				"Magma is lava. Water is real water. Neither comes back for free: there are no infinite sources here."
+			]
+			dependencies: [
+				"1D6D14801A06C26B"
+			]
+			tasks: [
+				{
+					id: "89BC2882EFF22A02"
+					type: "fluid"
+					fluid: "minecraft:water"
+					amount: 4000L
+				}
+				{
+					id: "8174002DA503545E"
+					type: "fluid"
+					fluid: "worldforge:brine"
+					amount: 1000L
+				}
+				{
+					id: "D20F5166039984A5"
+					type: "fluid"
+					fluid: "worldforge:vapor"
+					amount: 1000L
+				}
+				{
+					id: "D404B8B13908F46C"
+					type: "fluid"
+					fluid: "minecraft:lava"
+					amount: 1000L
+				}
+			]
+			rewards: [
+				{
+					id: "EA5304ED1EA85A38"
+					type: "item"
+					item: {
+						count: 2
+						id: "create:fluid_tank"
+					}
+				}
+			]
+		}
+		{
+			id: "C99EBFF5099FD68A"
+			x: 8.0d
+			y: -2.0d
+			title: "Vapor Condenser"
+			subtitle: "The seed of Air"
+			description: [
+				"The tower's Vapor has to go somewhere. A &bVapor Condenser&r turns 100 mB Vapor into 50 mB &bBreath&r and 50 mB Water."
+				""
+				"Breath is the first product of the Air line. You will need far more of it later."
+			]
+			dependencies: [
+				"CD9090E210AFA11D"
+			]
+			tasks: [
+				{
+					id: "6A2AF3B87422C220"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:vapor_condenser"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "2500CDDF3FBAD728"
+					type: "fluid"
+					fluid: "worldforge:breath"
+					amount: 1000L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "1FC224F25B9EEB8C"
+			x: 10.0d
+			y: -2.0d
+			title: "Fertile Strata"
+			subtitle: "Ground that can hold life"
+			description: [
+				"Mix 1 Dross + 250 mB Water + 100 mB Breath in a &6Create mixer&r: one block of &6dirt&r."
+				"Crust, Flow and Air in one block. Remember it: Life will need a lot of it."
+			]
+			dependencies: [
+				"C99EBFF5099FD68A"
+			]
+			tasks: [
+				{
+					id: "757B62E8F221F793"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:dirt"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "C94CACFEA72FE847"
+			x: 8.0d
+			y: 2.0d
+			title: "Spore Culturer"
+			subtitle: "Life feeds Crust"
+			description: [
+				"A &aSpore Culturer&r turns 2 Biomass + 250 mB Water into 100 mB &aSpore Acid&r."
+				"Acid frees gold from a Lode. Later it feeds soil and specimens."
+			]
+			dependencies: [
+				"CD9090E210AFA11D"
+			]
+			tasks: [
+				{
+					id: "422A9C1D2CFA54AA"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:spore_culturer"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "00B57AB2A274D064"
+					type: "fluid"
+					fluid: "worldforge:spore_acid"
+					amount: 1000L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "9F55F6B6EF037782"
+			x: 10.0d
+			y: 0.0d
+			title: "Leaching Vat"
+			subtitle: "Brine finds what crushing can't"
+			description: [
+				"A &6Leaching Vat&r soaks a Lode in 250 mB Brine:"
+				"Ferrous -> 2 crushed iron + 2 redstone. Cupric -> 2 crushed copper + 1 quartz. Pale -> 2 crushed zinc."
+				"Add 100 mB Spore Acid to a Ferrous Lode and gold comes out with the iron."
+				"Brine also erodes 2 Forged Stone into 2 sand."
+			]
+			dependencies: [
+				"CD9090E210AFA11D"
+				"C94CACFEA72FE847"
+			]
+			tasks: [
+				{
+					id: "9FBA2999C252A4DF"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:leaching_vat"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "4EF4023B93A88828"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					count: 8L
+				}
+				{
+					id: "C709E4CB4C83C2FE"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:quartz"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "A312D30580DF8B00"
+			x: 12.0d
+			y: 1.0d
+			title: "Gold"
+			subtitle: "Three lines, one ingot"
+			description: [
+				"Gold needs Crust (the Lode), Flow (Brine) and Life (Spore Acid). Smelt the crushed gold."
+			]
+			dependencies: [
+				"9F55F6B6EF037782"
+			]
+			tasks: [
+				{
+					id: "3D0A578725779F1E"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "6D4C6454183863A4"
+			x: 12.0d
+			y: -1.0d
+			title: "Pale Lode"
+			subtitle: "Zinc"
+			description: [
+				"The Strata Press makes a &7Pale Lode&r from 2 Forged Stone + 1 Inert Matter + 100 mB Brine."
+				"Leach it, smelt it: zinc."
+			]
+			dependencies: [
+				"9F55F6B6EF037782"
+			]
+			tasks: [
+				{
+					id: "9EC4C4DE890D3315"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:pale_lode"
+					}
+					count: 4L
+				}
+				{
+					id: "E6C70A9651D9066B"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:zinc_ingot"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "8F67B74DB169E47E"
+			x: 12.0d
+			y: -3.0d
+			title: "Sand and Glass"
+			subtitle: "Brine erosion"
+			description: [
+				"2 Forged Stone + 100 mB Brine in the Leaching Vat give 2 sand. Smelt it."
+			]
+			dependencies: [
+				"9F55F6B6EF037782"
+			]
+			tasks: [
+				{
+					id: "85C545A239EFC287"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					count: 16L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "05F7B564B27BE660"
+			x: 14.0d
+			y: 0.0d
+			title: "Flux Ember"
+			subtitle: "A burner with no blaze"
+			description: [
+				"There are no blazes in the void. A &dFlux Ember&r (Magma bucket + 4 Biofuel + Flux Coil) lights an empty Blaze Burner."
+				"It burns Biofuel. Heated mixing is open: brass."
+			]
+			dependencies: [
+				"6D4C6454183863A4"
+				"A312D30580DF8B00"
+			]
+			tasks: [
+				{
+					id: "5C11682A243D4832"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:blaze_burner"
+					}
+					count: 1L
+				}
+				{
+					id: "D6ADDC50AB78C4D6"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					count: 16L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "14596C6E718E03C0"
+			x: 6.0d
+			y: 3.0d
+			title: "More Slides"
+			subtitle: "Wood, sugar, hide"
+			description: [
+				"New Culture Slides for the Planter: &6Ligneous&r (2 logs), &aSaccharine&r (2 sugar cane), &6Hide&r (1 leather)."
+			]
+			dependencies: [
+				"49C784540514ED53"
+			]
+			tasks: [
+				{
+					id: "E85F217F788EBD77"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:culture_slide_hide"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "A45282C49C115041"
+			x: 10.0d
+			y: 3.0d
+			title: "Specimen Vat"
+			subtitle: "Life you make"
+			description: [
+				"Nothing spawns out here. A &aSpecimen Vat&r grows one creature from a &aSpecimen Template&r,"
+				"4 Biomass, 100 mB Spore Acid and 200 mB Flux, every 30 s, on top of the Vat. One alive at a time."
+				""
+				"Templates now: Arachnid (spider), Bovine (cow), Gelatinous (slime). Build the kill floor yourself."
+				"Specimens can't breed and fade after 10 minutes."
+			]
+			dependencies: [
+				"C94CACFEA72FE847"
+				"14596C6E718E03C0"
+			]
+			tasks: [
+				{
+					id: "C9925BF14D21523C"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:specimen_vat"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "99F45ACB9E816A23"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:specimen_bovine"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "D532493B12BBD5E0"
+			x: 16.0d
+			y: 0.0d
+			title: "Rift Anchor"
+			subtitle: "Somewhere else, once"
+			description: [
+				"The &5Rift Anchor&r opens a &5World Fragment&r: a piece of an earlier Forge that failed."
+				"Put an &5Attuned Rift Key&r inside and feed it the opening cost once:"
+				"&3Drowned Shelf&r: 8 Pale Lode, 16 Forged Stone, 4 B Water, 1 B Magma."
+				""
+				"Then sneak + use the Anchor to step through. A &5Return Anchor&r there brings you home."
+			]
+			dependencies: [
+				"05F7B564B27BE660"
+			]
+			tasks: [
+				{
+					id: "C0AE7306E01B9E82"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:rift_anchor"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "38EE68768417CDA8"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:rift_key_shelf"
+					}
+					count: 1L
+				}
+				{
+					id: "9FD6EBCD4B615BBE"
+					type: "stage"
+					stage: "wf_frag_shelf"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "360EE43B407816BF"
+			x: 18.0d
+			y: -1.0d
+			title: "The Drowned Shelf"
+			subtitle: "Its Flow line overflowed"
+			description: [
+				"Brine Vents are the only thing left running down there. A &3Deep Brine Well&r on a vent pumps 20 mB/s &3Deep Brine&r with no power."
+				"Collectors do not work in fragments: there is no void to draw from."
+			]
+			dependencies: [
+				"D532493B12BBD5E0"
+			]
+			tasks: [
+				{
+					id: "CA8A97D43AC14E4A"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:deep_brine_well"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "A4448C8E59C4E10C"
+					type: "fluid"
+					fluid: "worldforge:deep_brine"
+					amount: 4000L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "4B013F7ABC057788"
+			x: 18.0d
+			y: 1.0d
+			title: "Rift Links"
+			subtitle: "An outpost that ships home"
+			description: [
+				"A &5Rift Link&r (send) and a Rift Link (receive) holding Rift Keys with the &esame name&r move items and fluids between any two places."
+				"The sender pays &e50 mB Flux per transfer&r, so the outpost needs Flux shipped in. Name keys on an anvil to run several channels."
+			]
+			dependencies: [
+				"D532493B12BBD5E0"
+			]
+			tasks: [
+				{
+					id: "C482EFE5824306E5"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:rift_link_send"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "56107E4D9824D136"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:rift_link_receive"
+						}
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "DC4748DAE3978EDC"
+					type: "item"
+					item: {
+						count: 2
+						id: "worldforge:rift_key"
+					}
+				}
+			]
+		}
+		{
+			id: "13B5893BE11D1352"
+			x: 20.0d
+			y: 0.0d
+			title: "Collector Tuner Mk II"
+			subtitle: "Six Vanes"
+			description: [
+				"Deep Brine makes the &dCollector Tuner Mk II&r: a Collector with it in its tuner slot counts up to &e6 Vanes&r."
+				"Deep Brine also gives a richer leach: more gold, quartz and lapis per Lode."
+			]
+			dependencies: [
+				"360EE43B407816BF"
+				"4B013F7ABC057788"
+			]
+			tasks: [
+				{
+					id: "F2215C24615B0DB8"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:collector_tuner"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "8631E09B11A1942F"
+			x: 16.0d
+			y: 3.0d
+			title: "Charge Former"
+			subtitle: "A Charge for every stage"
+			description: [
+				"From now on each Forge stage takes its own fresh Charge. The &6Charge Former&r makes them with a Charge Mold:"
+				"&3Flow Charge&r = 1 Forged Stone + 250 mB Water + 100 mB Magma. Fresh for 60 s."
+			]
+			dependencies: [
+				"CD9090E210AFA11D"
+			]
+			tasks: [
+				{
+					id: "A14F0F3859E69731"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:charge_former"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "C64C49C34F27DB8A"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:flow_charge"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "F7B06EE276995988"
+			x: 22.0d
+			y: 1.0d
+			title: "Forge Stage II: Flow"
+			subtitle: "Sustain it"
+			description: [
+				"Every 30 s the Core takes &710 Forged Stone, 2 Ferrous, 1 Cupric, 1 Pale Lode&r, &31 B Water, 200 mB Magma&r and &31 fresh Flow Charge&r, at 64 RPM."
+				"It needs &e24 cycles&r (12 minutes). A missed cycle costs 2 cycles of progress instead of a full reset."
+				"Fluids go into the Core's Water and Magma tanks."
+			]
+			dependencies: [
+				"13B5893BE11D1352"
+				"8631E09B11A1942F"
+				"1FC224F25B9EEB8C"
+				"A45282C49C115041"
+				"8F67B74DB169E47E"
+			]
+			shape: "gear"
+			size: 2.5d
+			tasks: [
+				{
+					id: "FDADF8BB6601B0C3"
+					type: "stage"
+					stage: "wf_stage_2"
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [ ]
+}

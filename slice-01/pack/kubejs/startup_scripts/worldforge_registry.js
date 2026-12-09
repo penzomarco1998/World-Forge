@@ -30,10 +30,10 @@ StartupEvents.registry('item', event => {
   slide('culture_slide_gelatinous', 'Culture Slide: Gelatinous', 0x7AD24A)
 
   // Upgrades
-  item('turbine_stator', 'Turbine Stator', 'minecraft:item/iron_ingot', 0xB07CFF).maxStackSize(2)
-  // Collector tier, upgraded in place: 0 Tuners = Mk I (3 Vanes), 1 = Mk II (6), 2 = Mk III (10).
-  // No recipe in this slice: Stage II adds Mk II (needs a Flow product), Stage III adds Mk III (Storm Charge).
-  item('collector_tuner', 'Collector Tuner', 'minecraft:item/echo_shard', 0x8A5CFF).maxStackSize(2)
+  item('turbine_stator', 'Turbine Stator', 'minecraft:item/iron_ingot', 0xB07CFF).maxStackSize(3)
+  // Collector tier, upgraded in place: no Tuner = Mk I (3 Vanes), Mk II (6), Mk III (10), Mk IV (14); see worldforge_registry_late.js.
+  // Mk II recipe needs Deep Brine (Stage II), Mk III Storm Charge, Mk IV Resonant Crystal (worldforge_recipes_late.js).
+  item('collector_tuner', 'Collector Tuner Mk II', 'minecraft:item/echo_shard', 0x8A5CFF).maxStackSize(1)
 
   // Forge Charges: Forge-only items, fresh for 60 s after they are made (stamp written by
   // worldforge_logic.js). The Core refuses stale ones and turns them into Dross.

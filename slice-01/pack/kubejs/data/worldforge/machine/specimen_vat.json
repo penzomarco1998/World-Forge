@@ -1,0 +1,85 @@
+{
+  "name": "Specimen Vat",
+  "appearance": {
+    "block": "minecraft:sculk_catalyst"
+  },
+  "tooltips": [
+    "Grows one specimen from a Template.",
+    "It appears on top of the Vat. One alive at a time."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "template",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "biomass",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "acid",
+      "mode": "input",
+      "capacity": 4000,
+      "whitelist": [
+        "worldforge:spore_acid"
+      ]
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "mode": "input",
+      "capacity": 4000,
+      "whitelist": [
+        "worldforge:void_flux"
+      ]
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "template",
+      "x": 30,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "biomass",
+      "x": 48,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "acid",
+      "x": 8,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "x": 66,
+      "y": 20
+    }
+  ]
+}

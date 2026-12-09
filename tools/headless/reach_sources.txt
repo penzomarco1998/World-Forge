@@ -1,0 +1,8 @@
+minecraft:wheat minecraft:carrot minecraft:potato minecraft:oak_log minecraft:obsidian minecraft:dirt
+worldforge:void_mote worldforge:forged_stone worldforge:dross minecraft:andesite worldforge:ferrous_lode worldforge:cupric_lode worldforge:pale_lode worldforge:crust_charge
+worldforge:biomass minecraft:kelp minecraft:string minecraft:slime_ball minecraft:sugar_cane minecraft:leather
+minecraft:iron_ingot minecraft:copper_ingot create:zinc_ingot minecraft:gold_ingot
+create:crushed_raw_iron create:crushed_raw_copper create:crushed_raw_zinc create:crushed_raw_gold minecraft:redstone minecraft:quartz minecraft:lapis_lazuli minecraft:diamond minecraft:sand
+worldforge:flow_charge worldforge:air_charge worldforge:life_charge worldforge:genesis_charge worldforge:storm_charge worldforge:cinder worldforge:resonant_crystal worldforge:living_soil worldforge:grove_spore worldforge:dormant_seed
+minecraft:spider_eye minecraft:beef minecraft:bone minecraft:arrow minecraft:gunpowder minecraft:rotten_flesh
+minecraft:water_bucket minecraft:lava_bucket worldforge:brine_bucket worldforge:deep_brine_bucket worldforge:breath_bucket worldforge:spore_acid_bucket worldforge:vapor_bucket worldforge:cold_vapor_bucket worldforge:residual_heat_bucket worldforge:void_flux_bucket

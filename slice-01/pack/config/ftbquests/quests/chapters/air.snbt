@@ -1,0 +1,341 @@
+{
+	id: "F7532000F0ACC1DD"
+	group: ""
+	order_index: 2
+	filename: "air"
+	title: "Air"
+	icon: {
+		count: 1
+		id: "minecraft:feather"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "EE78B48076CD1406"
+			x: 0.0d
+			y: 0.0d
+			title: "Air"
+			subtitle: "Station log: seas below"
+			description: [
+				"&dOperator. There is water below the deck now. Above it there is still nothing: no sky, no weather."
+				""
+				"Stage III is the &bAir&r line: machines that must &esee the sky&r. Build up, not in."
+				"You may now run &e6 Collectors&r and &e2 Fractional Towers&r."
+			]
+			dependencies: [
+				"F7B06EE276995988"
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "FA9C7DD6DD645223"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "2D0084AB19B79818"
+			x: 2.0d
+			y: 0.0d
+			title: "Atmospheric Condenser"
+			subtitle: "Breath at scale"
+			description: [
+				"An &bAtmospheric Condenser&r with open sky above it turns 200 mB Vapor + 100 mB Flux into 150 mB Breath + 50 mB &bCold Vapor&r."
+				"Grow it in place with up to 2 &bCondenser Fins&r: x1.5, x2."
+			]
+			dependencies: [
+				"EE78B48076CD1406"
+			]
+			tasks: [
+				{
+					id: "D7B314476CEDBC35"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:atmospheric_condenser"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "B12BA716783DD3A2"
+					type: "fluid"
+					fluid: "worldforge:breath"
+					amount: 4000L
+				}
+				{
+					id: "F60AECA520CE2962"
+					type: "fluid"
+					fluid: "worldforge:cold_vapor"
+					amount: 1000L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "3EC29A733DC77400"
+			x: 4.0d
+			y: -2.0d
+			title: "Cold Tower"
+			subtitle: "Air feeds Flow"
+			description: [
+				"Pipe Cold Vapor into a Fractional Tower's coolant tank: 25 mB per section per cycle, and &eevery fraction x1.5&r."
+				"This is the interlock of the stage. Skip it and the numbers don't work."
+			]
+			dependencies: [
+				"2D0084AB19B79818"
+			]
+			tasks: [
+				{
+					id: "C534D37389D19729"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:condenser_fin"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "6C7282C443D03ECE"
+			x: 4.0d
+			y: 2.0d
+			title: "Charge Collector"
+			subtitle: "Catch the storm"
+			description: [
+				"A &eCharge Collector&r under open sky catches a &eStorm Charge&r every 90 s here. That is far too slow,"
+				"but it is enough to open the &eAshen Field&r. Up to 2 here."
+			]
+			dependencies: [
+				"EE78B48076CD1406"
+			]
+			tasks: [
+				{
+					id: "2FE72B40AB70D6FE"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:charge_collector"
+						}
+					}
+					count: 1L
+				}
+				{
+					id: "7D9EFE13AF2C8D48"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:storm_charge"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "99A36B2A1997427E"
+			x: 6.0d
+			y: 2.0d
+			title: "The Ashen Field"
+			subtitle: "It had energy but no Life"
+			description: [
+				"Attune a key and open the &eAshen Field&r: 16 glass, 4 Storm Charge, 4 B Breath, 2 B Vapor."
+				"Its storm never stops. Charge Collectors there catch a Storm Charge &eevery 6 s&r, and Cinder with it. Up to 4 there."
+			]
+			dependencies: [
+				"6C7282C443D03ECE"
+			]
+			tasks: [
+				{
+					id: "E9AA7F3C593AF8BF"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:rift_key_field"
+					}
+					count: 1L
+				}
+				{
+					id: "E744234501FA5279"
+					type: "stage"
+					stage: "wf_frag_field"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "2852FB7112018676"
+			x: 8.0d
+			y: 2.0d
+			title: "Storm Outpost"
+			subtitle: "Ship the lightning home"
+			description: [
+				"Run Charge Collectors in the Field and ship the Charges home over a Rift Link."
+				"Cinder + Dross = 2 gunpowder."
+			]
+			dependencies: [
+				"99A36B2A1997427E"
+			]
+			tasks: [
+				{
+					id: "9B11A47CE31FD956"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:storm_charge"
+					}
+					count: 32L
+				}
+				{
+					id: "B43F57B015E0DCE3"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "7DA879AE5F468410"
+			x: 10.0d
+			y: 3.0d
+			title: "Blaze Cake"
+			subtitle: "Superheat"
+			description: [
+				"Storm Charge + 2 Biofuel + sugar = a blaze cake. Superheated mixing is open."
+			]
+			dependencies: [
+				"2852FB7112018676"
+			]
+			tasks: [
+				{
+					id: "A1B6D35EE4092B31"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:blaze_cake"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "9D6B3E15E6DDF0A8"
+			x: 10.0d
+			y: 1.0d
+			title: "Collector Tuner Mk III"
+			subtitle: "Ten Vanes"
+			description: [
+				"Storm Charge and Breath upgrade a Mk II Tuner into &dMk III&r: &e10 Vanes&r per Collector."
+			]
+			dependencies: [
+				"2852FB7112018676"
+			]
+			tasks: [
+				{
+					id: "0C4511975895CD31"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:collector_tuner_storm"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "82E6BD7B539175B6"
+			x: 6.0d
+			y: -2.0d
+			title: "Full Stators"
+			subtitle: "More power, same turbine"
+			description: [
+				"A Flux Turbine grows in place: 0-3 Turbine Stators give 1024 / 1536 / 2048 / 3072 SU for 25 / 30 / 35 / 45 mB/s Flux."
+			]
+			dependencies: [
+				"2D0084AB19B79818"
+			]
+			tasks: [
+				{
+					id: "BD361A6CB4A4E620"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:turbine_stator"
+					}
+					count: 3L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "4C9A475CF2069E6C"
+			x: 8.0d
+			y: 0.0d
+			title: "Air Charge"
+			subtitle: "Glass, Breath, lightning"
+			description: [
+				"&bAir Charge&r = 1 glass + 1 Storm Charge + 200 mB Breath in the Charge Former. Fresh for 60 s."
+			]
+			dependencies: [
+				"2D0084AB19B79818"
+				"2852FB7112018676"
+			]
+			tasks: [
+				{
+					id: "582F6CCBE67DC568"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:air_charge"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "ACA38EE296561418"
+			x: 12.0d
+			y: 0.0d
+			title: "Forge Stage III: Air"
+			subtitle: "Sustain it"
+			description: [
+				"Every 30 s: &716 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge&r, &32 B Water, 400 mB Magma, 600 mB Breath&r and &b1 fresh Air Charge&r, 64 RPM."
+				"&e30 cycles&r (15 minutes). When it holds, the sky opens."
+			]
+			dependencies: [
+				"4C9A475CF2069E6C"
+				"9D6B3E15E6DDF0A8"
+				"3EC29A733DC77400"
+				"82E6BD7B539175B6"
+				"7DA879AE5F468410"
+			]
+			shape: "gear"
+			size: 2.5d
+			tasks: [
+				{
+					id: "1CB027B629278D93"
+					type: "stage"
+					stage: "wf_stage_3"
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [ ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Spore Culturer",
+  "appearance": {
+    "block": "minecraft:mushroom_stem"
+  },
+  "tooltips": [
+    "Cultures Biomass into Spore Acid."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "biomass",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "water",
+      "mode": "input",
+      "capacity": 4000,
+      "whitelist": [
+        "minecraft:water"
+      ]
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "acid",
+      "mode": "output",
+      "capacity": 8000,
+      "whitelist": [
+        "worldforge:spore_acid"
+      ]
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "biomass",
+      "x": 30,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "water",
+      "x": 8,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "acid",
+      "x": 120,
+      "y": 20
+    }
+  ]
+}
