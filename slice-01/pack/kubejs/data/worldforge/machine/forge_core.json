@@ -15,17 +15,26 @@
     {
       "type": "custommachinery:item",
       "id": "a",
-      "mode": "input"
+      "mode": "input",
+      "whitelist": [
+        "worldforge:forged_stone"
+      ]
     },
     {
       "type": "custommachinery:item",
       "id": "b",
-      "mode": "input"
+      "mode": "input",
+      "whitelist": [
+        "worldforge:ferrous_lode"
+      ]
     },
     {
       "type": "custommachinery:item",
       "id": "c",
-      "mode": "input"
+      "mode": "input",
+      "whitelist": [
+        "worldforge:cupric_lode"
+      ]
     },
     {
       "type": "custommachinery:item",

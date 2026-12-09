@@ -21,7 +21,8 @@ const WF_LOGIC = {
   VANE_SLOTS: [3, 6, 10],               // by tier = 1 + Collector Tuners in the 'tuner' slot
   // Forge Charges
   CHARGE_BUCKET: 200,                   // stamp rounded down to 10 s so Charges made close together stack
-  CHARGE_FRESH: 1200                    // 60 s
+  CHARGE_FRESH: 1200,                   // 60 s
+  STALE_NOTE: 100                       // ticks the Core keeps showing why it threw a Charge away
 }
 
 const wfNow = level => Number(level.levelData.gameTime) // level.gameTime is undefined in KubeJS 2101
@@ -167,7 +168,11 @@ CustomMachineryEvents.recipeFunction('wf_charge_end', ctx => {
 function wfForgeChargeProblem(ctx) {
   let m = ctx.machine, now = wfNow(ctx.block.level)
   let stack = m.getItemStored('charge')
-  if (stack.isEmpty()) return 'Needs a fresh Crust Charge'
+  // After a conversion the slot is empty on the next tick; keep naming the reason for 5 s
+  // (load test 2026-12-09: the stale text otherwise showed for a single tick).
+  if (stack.isEmpty()) return m.data.contains('stale_t') && now - m.data.getLong('stale_t') <= WF_LOGIC.STALE_NOTE
+    ? `Last Crust Charge went stale (older than ${WF_LOGIC.CHARGE_FRESH / 20} s) and turned to Dross`
+    : 'Needs a fresh Crust Charge'
   let t = wfChargeTime(stack)
   if (t >= 0 && now - t <= WF_LOGIC.CHARGE_FRESH) return null
   let dross = m.getItemStored('dross_out')
@@ -176,6 +181,7 @@ function wfForgeChargeProblem(ctx) {
   let n = Math.min(room, stack.count)
   m.removeItemFromSlot('charge', n, false)
   m.addItemToSlot('dross_out', Item.of('worldforge:dross', n), false)
+  m.data.putLong('stale_t', now)
   return `Crust Charge went stale (older than ${WF_LOGIC.CHARGE_FRESH / 20} s) and turned to Dross`
 }
 
@@ -202,6 +208,6 @@ CustomMachineryEvents.recipeFunction('wf_forge_diagnose', ctx => {
     if (total < need[2]) missing.push(`${need[2] - total} ${need[3]}`)
   }
   let charge = wfForgeChargeProblem(ctx)
-  if (charge) missing.push(charge)
+  if (charge) missing.push(charge == 'Needs a fresh Crust Charge' ? '1 fresh Crust Charge' : charge)
   if (missing.length) return ctx.error(Text.of('Waiting for: ' + missing.join(', ')))
 })

@@ -10,7 +10,7 @@ os.makedirs(OUT, exist_ok=True)
 def slot(id, mode, x, y, capacity=None, whitelist=None):
     c = {"type": "custommachinery:item", "id": id, "mode": mode}
     if capacity: c["capacity"] = capacity
-    if whitelist: c["whitelist"] = whitelist  # CM Filter fields sit inline on the component
+    if whitelist: c["whitelist"] = whitelist  # CM Filter fields sit inline on the component (checked on CM 0.10.79)
     return (c, {"type": "custommachinery:slot", "id": id, "x": x, "y": y})
 
 def bar(id, x, y, maximum, tooltip):
@@ -70,7 +70,11 @@ machine('cultivation_planter', 'Cultivation Planter', 'minecraft:composter',
 
 machine('forge_core', 'Forge Core', 'minecraft:beacon',
         ["The heart of the station. Dark.", "Feed it sustained supply to advance a Forge stage."],
-        [kinetic(), slot('a', 'input', 30, 26), slot('b', 'input', 48, 26), slot('c', 'input', 66, 26),
+        [kinetic(),
+         # One item per slot, so hoppers and funnels can't put a Charge (or junk) into a/b/c (load test 2026-12-09).
+         slot('a', 'input', 30, 26, whitelist=['worldforge:forged_stone']),
+         slot('b', 'input', 48, 26, whitelist=['worldforge:ferrous_lode']),
+         slot('c', 'input', 66, 26, whitelist=['worldforge:cupric_lode']),
          slot('charge', 'input', 48, 50, capacity=4, whitelist=['worldforge:crust_charge']),
          slot('dross_out', 'output', 134, 26)])
 
