@@ -69,8 +69,9 @@ quest('jetpack', 14, 3, 'Wings of Breath', 'Flight over the void',
       [item('create_jetpack:jetpack')], deps=['atmo', 'alternator'])
 quest('levitite', 14, 5, 'Lighter Than Air', 'Create Aeronautics',
       ['Mill end stone (Forged Stone + 2 Void Motes + 50 mB Breath in a mixer) into &dend stone powder&r:',
-       'the base of levitite, which lifts flying contraptions. An airship can carry supplies to an outpost platform.'],
-      [item('minecraft:end_stone', 8), item('aeronautics:end_stone_powder', 8)], deps=['atmo'])
+       'the base of levitite blend (powder + zinc nuggets + water, heated). Compact 1000 mB of blend under heat into',
+       '&dlevitite&r, which lifts flying contraptions. An airship can carry supplies to an outpost platform.'],
+      [item('minecraft:end_stone', 8), item('aeronautics:end_stone_powder', 8), item('aeronautics:levitite', 4)], deps=['atmo'])
 quest('certus', 14, 1, 'Certus Quartz', 'Crust and Air, crystallised again',
       ['2 quartz + 1 Storm Charge + 250 mB Cold Vapor in a mixer: 4 &bcertus quartz&r.',
        'No meteorites, no growing crystals: certus is made like everything else here.'],

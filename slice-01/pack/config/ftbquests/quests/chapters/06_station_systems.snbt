@@ -374,6 +374,15 @@
 					}
 					count: 8L
 				}
+				{
+					id: "0164122F6DA1470F"
+					type: "item"
+					item: {
+						count: 1
+						id: "aeronautics:levitite"
+					}
+					count: 4L
+				}
 			]
 			rewards: [ ]
 		}

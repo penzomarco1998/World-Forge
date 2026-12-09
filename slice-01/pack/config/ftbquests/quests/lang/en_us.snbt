@@ -525,7 +525,8 @@
 	quest.46EDB03639345F54.title: "Operator Locker"
 	quest.47DB9E1F0F1F4BB9.quest_desc: [
 		"Mill end stone (Forged Stone + 2 Void Motes + 50 mB Breath in a mixer) into &dend stone powder&r:"
-		"the base of levitite, which lifts flying contraptions. An airship can carry supplies to an outpost platform."
+		"the base of levitite blend (powder + zinc nuggets + water, heated). Compact 1000 mB of blend under heat into"
+		"&dlevitite&r, which lifts flying contraptions. An airship can carry supplies to an outpost platform."
 	]
 	quest.47DB9E1F0F1F4BB9.quest_subtitle: "Create Aeronautics"
 	quest.47DB9E1F0F1F4BB9.title: "Lighter Than Air"

@@ -182,6 +182,8 @@ for q in all_quests.values():
 icon_items = {m['icon']['id'] for m, _ in chapters}
 # Parts added by the station rebuild (multiblock machines); not in older registry dumps.
 PENDING = {W('machine_frame'), W('flux_conduit'), W('grow_lamp'), W('forge_pylon')}
+# Craftable once PR 10 (levitite compacting recipe) merges.
+PENDING |= {'aeronautics:levitite'}
 def load(path): return {l.strip() for l in open(path, encoding='utf-8', errors='replace') if l.strip()}
 if ITEMS_FILE:
     reg = load(ITEMS_FILE)
