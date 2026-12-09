@@ -13,12 +13,12 @@
 const WF_LOGIC = {
   // Collector
   SPACING_XZ: 4, SPACING_Y: 2,          // same box as the old 9x5x9 block check
-  CAP_BY_STAGE: [2, 4, 6],             // index = completed Forge stages: Stage 0-I 2, Stage II 4, Stage III+ 6 (decided 2026-12-09)
+  CAP_BY_STAGE: [2, 4, 6, 6, 8],       // index = completed Forge stages: Stage 0-I 2, II 4, III-IV 6 (decided 2026-12-09), Genesis 8 (docs/stages-2-5.md)
   REGISTRY_TTL: 400,                    // ticks a Collector stays registered without running
   SCAN_TTL: 100,                        // cached exposure/Vane scan, ticks (an errored machine retries every tick)
   BAND: [[110, 50], [100, 30], [0, 15]],// air blocks in the 7x3x7 box -> mB/s (slice-01 numbers)
   VANE_RANGE: 3, VANE_DEPTH: 8, VANE_MB: 10,
-  VANE_SLOTS: [3, 6, 10],               // by tier = 1 + Collector Tuners in the 'tuner' slot
+  VANE_SLOTS: [3, 6, 10, 14],           // by tier: no Tuner / Tuner Mk II / Mk III / Mk IV in the 'tuner' slot (wfCollectorTier)
   // Forge Charges
   CHARGE_BUCKET: 200,                   // stamp rounded down to 10 s so Charges made close together stack
   CHARGE_FRESH: 1200,                   // 60 s
@@ -96,6 +96,7 @@ function wfCollectorScan(ctx, reg) {
 // START: register, check spacing and cap, (re)scan if the cache is old, check tank room.
 CustomMachineryEvents.recipeFunction('wf_collector_start', ctx => {
   let data = ctx.machine.data, now = wfNow(ctx.block.level)
+  if (String(ctx.block.dimension) != 'minecraft:overworld') return ctx.error(Text.of('No void to draw from here: Collectors only work at the station'))
   let reg = wfCollectors(ctx)
 
   for (let o of reg.others) {
@@ -117,7 +118,7 @@ CustomMachineryEvents.recipeFunction('wf_collector_start', ctx => {
 
   if (now - data.getLong('scan_t') > WF_LOGIC.SCAN_TTL) {
     let scan = wfCollectorScan(ctx, reg)
-    let tier = 1 + Math.min(2, ctx.machine.getItemStored('tuner').count)
+    let tier = wfCollectorTier(ctx) // worldforge_stages.js
     let counted = Math.min(scan.vanes, WF_LOGIC.VANE_SLOTS[tier - 1])
     data.putLong('scan_t', now)
     data.putInt('tier', tier)
@@ -197,7 +198,7 @@ CustomMachineryEvents.recipeFunction('wf_forge_start', ctx => {
 const WF_FORGE_NEEDS = [['a', 'worldforge:forged_stone', 6, 'Forged Stone'],
   ['b', 'worldforge:ferrous_lode', 1, 'Ferrous Lode'], ['c', 'worldforge:cupric_lode', 1, 'Cupric Lode']]
 CustomMachineryEvents.recipeFunction('wf_forge_diagnose', ctx => {
-  if (wfStage(ctx) >= 1) return // Stage I done: Core rests
+  if (wfStage(ctx) >= 1) return wfForgeDiagnoseLate(ctx) // Stage II+ and upkeep: worldforge_stages.js
   let missing = []
   for (let need of WF_FORGE_NEEDS) {
     let total = 0

@@ -1,0 +1,13 @@
+{
+  "type": "worldforge:fragment_grove",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:old_growth_spruce_taiga",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

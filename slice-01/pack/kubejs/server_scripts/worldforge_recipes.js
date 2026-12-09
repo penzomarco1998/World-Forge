@@ -129,8 +129,11 @@ ServerEvents.recipes(event => {
   cm('flux_condenser', 40, [suIn(32, 4), fluidIn(WF('void_flux'), 100, 'flux'), itemOut(WF('void_mote'), 1, 'out')])
 
   // Turbine: 25 mB/s -> 64 RPM @ 16 SU/RPM. First run anywhere flips the Stage 0 flag.
-  cm('flux_turbine', 20, [fluidIn(WF('void_flux'), 25, 'flux'), suOut(64, 16),
-    command('/function worldforge:station/turbine_online')])
+  // Grows in place with 0-3 Turbine Stators in its stator slot (check phase picks the matching tier):
+  // 25 mB/s -> 1024 SU, 30 -> 1536, 35 -> 2048, 45 -> 3072 (docs/stages-2-5.md).
+  ;[[25, 64, 16], [30, 128, 12], [35, 128, 16], [45, 256, 12]].forEach(([mb, rpm, su], n) =>
+    cm('flux_turbine', 20, [fn('check', 'wf_stators_' + n), fluidIn(WF('void_flux'), mb, 'flux'), suOut(rpm, su),
+      command('/function worldforge:station/turbine_online')], { priority: n }))
 
   cm('strata_press', 100, [suIn(64, 8), itemIn(WF('inert_matter'), 4),
     itemOut(WF('forged_stone'), 3, 'out1'), itemOut(WF('dross'), 1, 'out2')], { priority: 1 })
@@ -166,11 +169,11 @@ ServerEvents.recipes(event => {
   cm('station_planter', 900, [itemOut('minecraft:oak_log', 1, 'out')])
   cm('condensation_tap', 20, [fluidOut('minecraft:water', 10, 'water')]) // 10 mB/s, aligned with the resource audit
 
-  // Forge Core, Stage I cycle (tuned to ~75% of supply): 30 s, 6 Forged Stone + 1 Ferrous + 1 Cupric
+  // Forge Core, Stage I cycle (tuned to ~80% of supply by tools/balance.py): 40 s x 15 cycles = 10 min, 6 Forged Stone + 1 Ferrous + 1 Cupric
   // + 1 fresh Crust Charge, 32 RPM. The Charge check runs first: a stale Charge becomes Dross and
   // the cycle doesn't start, so a chest stockpile can't pass the stage (decided 2026-12-09).
   // The streak logic lives in data/worldforge/function/forge/cycle_stage1.mcfunction.
-  cm('forge_core', 600, [fn('start', 'wf_forge_start'), Object.assign(suIn(32, 8), { scaling: false }),
+  cm('forge_core', 800, [fn('check', 'wf_forge_gate_1'), fn('start', 'wf_forge_start'), Object.assign(suIn(32, 8), { scaling: false }),
     itemIn(WF('crust_charge'), 1, 'charge'), itemIn(WF('forged_stone'), 6), itemIn(WF('ferrous_lode'), 1),
     itemIn(WF('cupric_lode'), 1), command('/function worldforge:forge/cycle_stage1')], { priority: 1 })
   // Diagnosis: names what the Core is waiting for; steps aside as soon as the cycle could start.

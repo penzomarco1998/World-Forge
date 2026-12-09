@@ -1,0 +1,84 @@
+{
+  "name": "Lode Smelter",
+  "appearance": {
+    "block": "minecraft:blast_furnace"
+  },
+  "tooltips": [
+    "Smelts crushed ore with Biofuel.",
+    "Its waste heat is the Fractional Tower's fuel."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "ore",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "fuel",
+      "mode": "input",
+      "whitelist": [
+        "worldforge:biofuel"
+      ]
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out1",
+      "mode": "output"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "heat",
+      "mode": "output",
+      "capacity": 8000,
+      "whitelist": [
+        "worldforge:residual_heat"
+      ]
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "ore",
+      "x": 30,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "fuel",
+      "x": 30,
+      "y": 50
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out1",
+      "x": 116,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "heat",
+      "x": 140,
+      "y": 20
+    }
+  ]
+}

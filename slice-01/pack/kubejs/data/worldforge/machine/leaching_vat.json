@@ -1,0 +1,130 @@
+{
+  "name": "Leaching Vat",
+  "appearance": {
+    "block": "minecraft:cauldron"
+  },
+  "tooltips": [
+    "Leaches Lodes with Brine for rarer minerals.",
+    "Spore Acid frees gold."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in1",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in2",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "brine",
+      "mode": "input",
+      "capacity": 8000,
+      "whitelist": [
+        "worldforge:brine",
+        "worldforge:deep_brine"
+      ]
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "acid",
+      "mode": "input",
+      "capacity": 4000,
+      "whitelist": [
+        "worldforge:spore_acid"
+      ]
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out1",
+      "mode": "output"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out2",
+      "mode": "output"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out3",
+      "mode": "output"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out4",
+      "mode": "output"
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in1",
+      "x": 30,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in2",
+      "x": 48,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "brine",
+      "x": 8,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "acid",
+      "x": 66,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out1",
+      "x": 116,
+      "y": 18
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out2",
+      "x": 134,
+      "y": 18
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out3",
+      "x": 116,
+      "y": 36
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out4",
+      "x": 134,
+      "y": 36
+    }
+  ]
+}
