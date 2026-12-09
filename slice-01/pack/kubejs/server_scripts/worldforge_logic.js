@@ -95,6 +95,8 @@ function wfCollectorScan(ctx, reg) {
 
 // START: register, check spacing and cap, (re)scan if the cache is old, check tank room.
 CustomMachineryEvents.recipeFunction('wf_collector_start', ctx => {
+  let wfMbErr = wfStructureCheck(ctx, 'void_collector'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
+
   let data = ctx.machine.data, now = wfNow(ctx.block.level)
   if (String(ctx.block.dimension) != 'minecraft:overworld') return ctx.error(Text.of('No void to draw from here: Collectors only work at the station'))
   let reg = wfCollectors(ctx)
@@ -150,6 +152,8 @@ function wfChargeTime(stack) {
 
 // Strata Press, START: the Charge is added by the END function, so check room first.
 CustomMachineryEvents.recipeFunction('wf_charge_start', ctx => {
+  let wfMbErr = wfStructureCheck(ctx, 'strata_press'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
+
   let out = ctx.machine.getItemStored('out1')
   if (!out.isEmpty() && (out.id != 'worldforge:crust_charge' || out.count >= out.maxStackSize))
     return ctx.error(Text.of('Output slot full: take the Charges out'))
@@ -188,6 +192,8 @@ function wfForgeChargeProblem(ctx) {
 
 // Main Stage I cycle, START, before any item input: fresh Charge or no cycle.
 CustomMachineryEvents.recipeFunction('wf_forge_start', ctx => {
+  let wfMbErr = wfStructureCheck(ctx, 'forge_core'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
+
   let problem = wfForgeChargeProblem(ctx)
   if (problem) return ctx.error(Text.of(problem))
 })
@@ -198,6 +204,8 @@ CustomMachineryEvents.recipeFunction('wf_forge_start', ctx => {
 const WF_FORGE_NEEDS = [['a', 'worldforge:forged_stone', 6, 'Forged Stone'],
   ['b', 'worldforge:ferrous_lode', 1, 'Ferrous Lode'], ['c', 'worldforge:cupric_lode', 1, 'Cupric Lode']]
 CustomMachineryEvents.recipeFunction('wf_forge_diagnose', ctx => {
+  let wfMbErr = wfStructureCheck(ctx, 'forge_core'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
+
   if (wfStage(ctx) >= 1) return wfForgeDiagnoseLate(ctx) // Stage II+ and upkeep: worldforge_stages.js
   let missing = []
   for (let need of WF_FORGE_NEEDS) {
@@ -260,6 +268,11 @@ function wfRegisterStructureFn(id) {
     let msg = wfStructureCheck(ctx, id)
     if (msg) return ctx.error(Text.of(msg))
   })
+  // Check-phase gate for the diagnosis recipe: it only runs while the structure is incomplete, so a
+  // complete machine with nothing to do shows plain idle instead of cycling a no-op recipe.
+  CustomMachineryEvents.recipeFunction('wf_mbx_' + id, ctx => {
+    if (!wfStructureCheck(ctx, id)) return ctx.error(Text.of('structure complete'))
+  })
 }
 for (let mbId of Object.keys(global.WF_MULTIBLOCKS)) wfRegisterStructureFn(mbId)
 
@@ -269,6 +282,7 @@ function wfWithStructure(machine, requirements, diagnosis) {
   let mb = global.WF_MULTIBLOCKS[machine]
   if (!mb) return requirements
   let head = [{ type: 'custommachinery:function', phase: 'start', id: 'wf_mb_' + machine }]
+  if (diagnosis == 'structure') head.unshift({ type: 'custommachinery:function', phase: 'check', id: 'wf_mbx_' + machine })
   if (!diagnosis) head.push({ type: 'custommachinery:structure', pattern: mb.layers, keys: mb.key, action: 'check' })
   return head.concat(requirements)
 }

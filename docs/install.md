@@ -17,8 +17,8 @@ How the added mods are tailored to the design: [docs/mod-integration.md](mod-int
 
 ## Build a playable pack
 `python tools/build_instance.py <out-folder>` (needs the Modrinth CDN):
-- `<out>/World-Forge-0.10.0.mrpack`: import in **Prism Launcher** (Add Instance > Import) or the **Modrinth App**.
-- `<out>/World-Forge-0.10.0-curseforge.zip`: **CurseForge app** > Create Custom Profile > Import (all jars inside).
+- `<out>/World-Forge-0.11.0.mrpack`: import in **Prism Launcher** (Add Instance > Import) or the **Modrinth App**.
+- `<out>/World-Forge-0.11.0-curseforge.zip`: **CurseForge app** > Create Custom Profile > Import (all jars inside).
 - `<out>/instance/`: a ready `.minecraft` folder (mods, config, kubejs) for any launcher with NeoForge 21.1.268.
 - `<out>/server/`: server mods + config + kubejs for a dedicated server.
 
