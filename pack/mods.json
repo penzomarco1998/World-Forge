@@ -143,12 +143,6 @@
    "role": "ME/Create bridges for CC dashboards"
   },
   {
-   "slug": "building-gadgets",
-   "side": "both",
-   "stage": "III",
-   "role": "large builds for the outposts, powered by FE"
-  },
-  {
    "slug": "framedblocks",
    "side": "both",
    "stage": "I",
@@ -365,7 +359,7 @@
    "role": "airships to reach and supply the outposts over the void (if available for 1.21.1)"
   },
   {
-   "slug": "bits-n-bobs",
+   "slug": "create-bits-n-bobs",
    "side": "both",
    "stage": "I",
    "role": "small Create helpers (chain pulleys, lights) for the station build"
@@ -383,28 +377,10 @@
    "role": "encased shafts/pipes in station materials"
   },
   {
-   "slug": "ponderjs",
-   "side": "both",
-   "stage": "-",
-   "role": "Ponder scenes for World Forge machines"
-  },
-  {
-   "slug": "almost-unified",
+   "slug": "almostunified",
    "side": "both",
    "stage": "-",
    "role": "one item per material across Create/AE2/Crafts & Additions"
-  },
-  {
-   "slug": "megacells",
-   "side": "both",
-   "stage": "V",
-   "role": "large ME cells for the Genesis stockpile buffer"
-  },
-  {
-   "slug": "elevatorid",
-   "side": "both",
-   "stage": "I",
-   "role": "elevators for a vertical station"
   },
   {
    "slug": "simple-backups",
@@ -443,16 +419,28 @@
    "role": "readable debug screen"
   },
   {
-   "slug": "zoomify",
-   "side": "client",
-   "stage": "-",
-   "role": "zoom to watch the factory and terrain rings"
+   "slug": "effortless-building",
+   "side": "both",
+   "stage": "III",
+   "role": "large builds for outposts and the void edge (Stage III unlock)"
   },
   {
-   "slug": "toastcontrol",
+   "slug": "notenoughanimations",
    "side": "client",
    "stage": "-",
-   "role": "hides spammy toasts"
+   "role": "nicer first-person/third-person animations"
+  },
+  {
+   "slug": "presence-footsteps",
+   "side": "client",
+   "stage": "-",
+   "role": "footstep sounds on station plating"
+  },
+  {
+   "slug": "chat-heads",
+   "side": "client",
+   "stage": "-",
+   "role": "QoL for playing with friends on one station"
   }
  ],
  "local": [
