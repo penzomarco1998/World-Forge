@@ -42,3 +42,23 @@ whole box face instead of tiling, so they can be bigger than 16 px while staying
 
 To add a multiblock: add its shape in `slice-01/tools/multiblocks.py`, add a model function to
 `formed.MODELS`, run `gen_textures.py`.
+
+## Machine GUIs
+
+Every Custom Machinery machine has a purpose-built GUI with one reading order, so players learn it once:
+title (accent rule in the machine's hue), **input bay** on the left, a violet Flux conduit with the progress
+arrow, **output bay** (brass corner brackets) on the right, player inventory below.
+
+- **Status lamp** under the arrow: dim = idle, violet = running, red = stopped with a reason. Hover it to read
+  the reason (Custom Machinery shows the recipe error there, e.g. "Waiting for: 2 Forged Stone").
+- Filtered slots show a ghost of what belongs there (Tuners, Stators, Charges, Rift Keys, Lode types...).
+- Tanks are 18x52 with gauge ticks. Gauges (10x52) show machine data: Collector Vanes, Tower Sections and the
+  Forge Core's gold **stage progress** gauge (sustained cycles, drains when cycles are missed).
+- A side with nothing to show (e.g. the Collector's output-only cousins) shows the machine's own front as a badge.
+- Right-clicking any formed multiblock piece opens the machine's GUI.
+- The top-right corner is left free: inventory-sorting buttons from other mods sit there, so panels widen to keep
+  long titles clear of them.
+
+Geometry lives in `slice-01/tools/gui_layout.py` (called by `gen_machines.py`); art in `tools/textures/gui.py`
+(run by `gen_textures.py`, which paints each panel from the machine JSON, so regenerate machines first).
+Real-client check: `tools/textures/client_test/gui_run.ps1` opens every GUI and saves `screenshots/guitest_<k>.png`.
