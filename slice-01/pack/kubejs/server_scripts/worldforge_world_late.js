@@ -385,6 +385,7 @@ CustomMachineryEvents.recipeFunction('wf_rift_recv_end', ctx => {
     break
   }
   wfRiftSave(server, ch, q)
+  wfQuestFlag(server, 'wf_q_rift') // recv_start only lets a cycle run when something is waiting
 })
 
 // Rift Anchor key match (CHECK phase, silent): only the recipe for the key inside runs.

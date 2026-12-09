@@ -1,0 +1,540 @@
+{
+	id: "5F57E479D91C1738"
+	group: ""
+	order_index: 1
+	filename: "01_crust"
+	icon: {
+		count: 1
+		id: "worldforge:forged_stone"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "5D42E3AD19ADCF25"
+			x: 0.0d
+			y: 0.0d
+			dependencies: [
+				"703990106FB57351"
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "715B6AD9FEA8A6F6"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "429FFE95D93F1F11"
+			x: 2.0d
+			y: 0.0d
+			dependencies: [
+				"5D42E3AD19ADCF25"
+			]
+			tasks: [
+				{
+					id: "7014F8C9A477270D"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:forged_stone"
+					}
+					count: 32L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "5A17925F9838A75D"
+			x: 4.0d
+			y: -3.0d
+			dependencies: [
+				"429FFE95D93F1F11"
+			]
+			tasks: [
+				{
+					id: "795F365582E9F5B1"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:furnace"
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "487F5FB0E79B21F2"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					count: 8
+				}
+			]
+		}
+		{
+			id: "6D289840C7E8C13F"
+			x: 4.0d
+			y: -1.5d
+			dependencies: [
+				"429FFE95D93F1F11"
+			]
+			tasks: [
+				{
+					id: "5D58529742BCABA0"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:andesite"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "7B696E483779AA79"
+			x: 4.0d
+			y: 0.0d
+			dependencies: [
+				"429FFE95D93F1F11"
+			]
+			tasks: [
+				{
+					id: "18907134CD05A4DE"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:ferrous_lode"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "69DCA50F554B9B05"
+			x: 4.0d
+			y: 1.5d
+			dependencies: [
+				"429FFE95D93F1F11"
+			]
+			tasks: [
+				{
+					id: "456E18AFF46242D8"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:cupric_lode"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "52A5F6421F646F81"
+			x: 6.0d
+			y: -0.75d
+			dependencies: [
+				"6D289840C7E8C13F"
+				"7B696E483779AA79"
+			]
+			tasks: [
+				{
+					id: "08F707C40C1249FE"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:crushing_wheel"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "79334A583AB1AF64"
+			x: 8.0d
+			y: -1.5d
+			dependencies: [
+				"52A5F6421F646F81"
+			]
+			tasks: [
+				{
+					id: "2EBFC00715D2E342"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "007E19D465CBE7AE"
+					type: "item"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:barrel"
+					}
+					count: 2
+				}
+			]
+		}
+		{
+			id: "0A442DDC77C75F24"
+			x: 8.0d
+			y: 0.0d
+			dependencies: [
+				"52A5F6421F646F81"
+				"69DCA50F554B9B05"
+			]
+			tasks: [
+				{
+					id: "5E3C298B54345A7D"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:crushed_raw_copper"
+					}
+					count: 4L
+				}
+				{
+					id: "033226FFC08B2F99"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "0E349B20C65132B9"
+			x: 10.0d
+			y: -3.0d
+			dependencies: [
+				"79334A583AB1AF64"
+			]
+			tasks: [
+				{
+					id: "4D270C90AA0AA29B"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:iron_sheet"
+					}
+					count: 4L
+				}
+				{
+					id: "3E011212711BBFAF"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:mechanical_mixer"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "39EBD6912F1006A5"
+			x: 12.0d
+			y: -4.0d
+			dependencies: [
+				"0E349B20C65132B9"
+			]
+			optional: true
+			tasks: [
+				{
+					id: "139DD7B22B4D953C"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:encased_fan"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "5C3380F8F536E249"
+			x: 10.0d
+			y: -1.5d
+			dependencies: [
+				"79334A583AB1AF64"
+			]
+			tasks: [
+				{
+					id: "02AE2065020822B6"
+					type: "item"
+					item: {
+						count: 1
+						id: "toms_storage:storage_terminal"
+					}
+					count: 1L
+				}
+				{
+					id: "653A3B1250336500"
+					type: "item"
+					item: {
+						count: 1
+						id: "toms_storage:inventory_connector"
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "0933D4E8A23F1AB2"
+					type: "item"
+					item: {
+						count: 1
+						id: "toms_storage:inventory_cable"
+					}
+					count: 16
+				}
+			]
+		}
+		{
+			id: "25783D35BC987956"
+			x: 10.0d
+			y: 0.0d
+			dependencies: [
+				"79334A583AB1AF64"
+				"0A442DDC77C75F24"
+			]
+			tasks: [
+				{
+					id: "6F73865E30C38769"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:turbine_stator"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "1A37731D259FE7AD"
+			x: 12.0d
+			y: -0.75d
+			dependencies: [
+				"79334A583AB1AF64"
+				"4EB120E3B7F1D2C0"
+			]
+			tasks: [
+				{
+					id: "573AC184785151C0"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:collector_vane"
+					}
+					count: 3L
+				}
+				{
+					id: "19DE951EED88FF1F"
+					type: "gamestage"
+					stage: "wf_q_vanes"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "35E1861B7382F0CE"
+			x: 6.0d
+			y: 3.0d
+			dependencies: [
+				"429FFE95D93F1F11"
+				"69DCA50F554B9B05"
+			]
+			tasks: [
+				{
+					id: "0032CBF93EEFE0F4"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:grow_lamp"
+					}
+					count: 1L
+				}
+				{
+					id: "46C181777B938821"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:cultivation_planter"
+						}
+					}
+					count: 1L
+					match_components: "fuzzy"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "6C86D5D33C66B45B"
+			x: 8.0d
+			y: 3.0d
+			dependencies: [
+				"35E1861B7382F0CE"
+			]
+			tasks: [
+				{
+					id: "0BD3EB77EBBE250E"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:biofuel"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "6FFF011F5FBEB3D9"
+			x: 10.0d
+			y: 3.0d
+			dependencies: [
+				"6C86D5D33C66B45B"
+			]
+			tasks: [
+				{
+					id: "005A1E8FDEC86217"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:culture_slide_aquatic"
+					}
+					count: 1L
+				}
+				{
+					id: "2A9324CCCB7C5FF0"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:culture_slide_fibrous"
+					}
+					count: 1L
+				}
+				{
+					id: "27A0EC1C3A683F07"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:culture_slide_gelatinous"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "599B552C7660F550"
+			x: 12.0d
+			y: 3.0d
+			dependencies: [
+				"6FFF011F5FBEB3D9"
+			]
+			tasks: [
+				{
+					id: "00776DA0BCCC4055"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:belt_connector"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "354D3FC0D37689D7"
+			x: 12.0d
+			y: 1.5d
+			dependencies: [
+				"429FFE95D93F1F11"
+				"69DCA50F554B9B05"
+			]
+			tasks: [
+				{
+					id: "75CC8ED5C0FA658E"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:charge_mold"
+					}
+					count: 1L
+				}
+				{
+					id: "7B525F7B463D50FA"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:crust_charge"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "310E4B74C4858F47"
+			x: 14.0d
+			y: 0.5d
+			dependencies: [
+				"354D3FC0D37689D7"
+				"25783D35BC987956"
+				"5C3380F8F536E249"
+			]
+			tasks: [
+				{
+					id: "29442B3853826EA8"
+					type: "gamestage"
+					stage: "wf_q_forge_1"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "4374F365FE1F6E4E"
+			x: 16.0d
+			y: 0.5d
+			dependencies: [
+				"310E4B74C4858F47"
+				"1A37731D259FE7AD"
+				"599B552C7660F550"
+				"0E349B20C65132B9"
+			]
+			shape: "gear"
+			size: 2.5d
+			tasks: [
+				{
+					id: "4E1323DC7B1A81AE"
+					type: "gamestage"
+					stage: "wf_stage_1"
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [ ]
+}
