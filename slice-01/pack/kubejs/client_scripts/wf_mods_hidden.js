@@ -9,9 +9,9 @@ RecipeViewerEvents.removeEntries('item', event => {
     'ae2:growth_accelerator', 'ae2:meteorite_compass', 'ae2:mysterious_cube', 'ae2:not_so_mysterious_cube', 'ae2:matter_ball',
     'ae2wtlib:quantum_bridge_card',
     // creative / debug
-    'ae2:creative_energy_cell', 'ae2:creative_item_cell', 'ae2:creative_fluid_cell', 'ae2:debug_card',
+    'ae2:creative_energy_cell', 'ae2:creative_storage_cell', 'ae2:debug_card',
     'createaddition:creative_energy', 'create_connected:creative_fluid_vessel', 'create:creative_motor', 'create:creative_crate',
-    'create:creative_fluid_tank', 'create:creative_blaze_cake', 'simulated:creative_physics_staff',
+    'create:creative_fluid_tank', 'create:creative_blaze_cake', 'titanium:creative_fe_generator',
     'functionalstorage:creative_vending_upgrade', 'sophisticatedstorage:debug_tool',
     'sophisticatedbackpacks:infinity_upgrade', 'sophisticatedbackpacks:survival_infinity_upgrade',
     'sophisticatedstorage:infinity_upgrade', 'sophisticatedstorage:survival_infinity_upgrade',
@@ -20,5 +20,10 @@ RecipeViewerEvents.removeEntries('item', event => {
     // removed duplicates and chunk loading outside Rift Links
     'createaddition:biomass', 'createaddition:biomass_pellet', 'createaddition:biomass_pellet_block',
     'advancedperipherals:chunk_controller'
-  ].forEach(id => event.remove(id))
+  ].forEach(id => {
+    // One unknown id must not abort the whole list (an id that a mod update renames throws here).
+    try { event.remove(id) } catch (err) { console.warn("[World Forge] could not hide " + id + ": " + err) }
+  })
+  // Create Encased's creative-casing variants need creative casing, which has no survival recipe.
+  try { event.remove(/^createcasing:(vertical_)?creative_/) } catch (err) { console.warn("[World Forge] could not hide createcasing creative items: " + err) }
 })
