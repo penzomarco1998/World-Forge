@@ -11,4 +11,4 @@ where the finished factory keeps running while a world grows around the station.
 - `slice-01/tools/`: generators (machines JSON, quest chapters, station NBT). Edit these, not their outputs.
 - `tools/balance.py`: Flux budget per Forge stage (each stage should need ~70-80% of the Flux supply).
 - `tools/headless/`: the headless server test kit and its results, plus the recipe reachability audit.
-- `docs/install.md`: mod list and how to build a playable instance.
+- `docs/install.md`: how to build a playable instance. `docs/mods.md`: the 95-mod list. `docs/mod-integration.md`: how each mod is tailored to the design.

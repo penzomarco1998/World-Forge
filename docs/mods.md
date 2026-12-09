@@ -11,7 +11,7 @@ edit `pack/mods.json`, run `tools/resolve_mods.py`, then this script.
 | [Create](https://modrinth.com/mod/create) | 6.0.10+mc1.21.1 | both | 0 | backbone: kinetics, logistics, processing, the moving look of the factory |
 | [Custom Machinery](https://modrinth.com/mod/custom-machinery) | 1.21.1-0.10.79 | both | 0 | every World Forge machine |
 | [Custom Machinery Create](https://modrinth.com/mod/custom-machinery-create) | 1.21.1-1.2.7 | both | 0 | SU input/output for Custom Machinery |
-| [Skyblock Builder](https://modrinth.com/mod/skyblock-builder) | 21.1.31 | both | 0 | void world + starting station |
+| [Skyblock Builder](https://modrinth.com/mod/skyblock-builder) | 21.1.39 | both | 0 | void world + starting station |
 | [Chipped](https://modrinth.com/mod/chipped) | 4.0.2 | both | I | block variants from Forged Stone, wood and glass |
 | [Create Encased](https://modrinth.com/mod/create-encased) | 1.21.1-1.10.1-fix1 | both | I | encased shafts/pipes in station materials |
 | [Create: Bits 'n' Bobs](https://modrinth.com/mod/create-bits-n-bobs) | 2.3.5 | both | I | small Create helpers (chain pulleys, lights) for the station build |
@@ -62,10 +62,11 @@ edit `pack/mods.json`, run `tools/resolve_mods.py`, then this script.
 | [ImmediatelyFast](https://modrinth.com/mod/immediatelyfast) | 1.6.15+1.21.1-neoforge | client | - | performance: rendering |
 | [Inventory Profiles Next](https://modrinth.com/mod/inventory-profiles-next) | neoforge-1.21.1-2.2.5 | client | - | inventory sorting (early inventory sanity) |
 | [Iris Shaders](https://modrinth.com/mod/iris) | 1.8.14-beta.1+1.21.1-neoforge | client | - | shader support for watching the formed world |
-| [Jade 🔍](https://modrinth.com/mod/jade) | 15.10.6+neoforge | both | - | machine status and idle reasons at a glance |
+| [Jade 🔍](https://modrinth.com/mod/jade) | 15.11.0+neoforge | both | - | machine status and idle reasons at a glance |
 | [Just Enough Items (JEI)](https://modrinth.com/mod/jei) | 19.76.1.484 | client | - | recipe viewer: every custom recipe shows up in it |
 | [KubeJS](https://modrinth.com/mod/kubejs) | 2101.7.2-build.381 | both | - | items, fluids, recipes, world logic |
 | [KubeJS Create](https://modrinth.com/mod/kubejs-create) | 2101.3.1-build.18 | both | - | Create recipe types in KubeJS (re-reciping every addon) |
+| [LibX](https://modrinth.com/mod/libx) | 1.21.1-6.0.15 | both | - | library for Skyblock Builder |
 | [Lithium](https://modrinth.com/mod/lithium) | mc1.21.1-0.15.4-neoforge | both | - | performance: server tick |
 | [LootJS: KubeJS Addon](https://modrinth.com/mod/lootjs) | 1.21.1-3.7.0+neoforge | both | - | Specimen Vat mob drops and block drops tuned to the web |
 | [ModernFix](https://modrinth.com/mod/modernfix) | 5.28.0+mc1.21.1 | both | - | performance: load time and memory |
@@ -89,7 +90,6 @@ edit `pack/mods.json`, run `tools/resolve_mods.py`, then this script.
 | [GuideME](https://modrinth.com/mod/guideme) | 21.1.22 | both | - | library for ae2 |
 | [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) | 5.13.0 | both | - | library for create-jetpack, inventory-profiles-next, libipn |
 | [libIPN](https://modrinth.com/mod/libipn) | neoforge-1.21.1-6.6.3 | client | - | library for inventory-profiles-next |
-| [LibX](https://modrinth.com/mod/libx) | 1.21.1-6.0.9 | both | - | library for skyblock-builder |
 | [MezzConfig](https://modrinth.com/mod/mezzconfig) | 0.7.3 | client | - | library for jei |
 | [Placebo](https://modrinth.com/mod/placebo) | 1.21.1-9.9.4 | both | - | library for fastworkbench, fastfurnace |
 | [Resourceful Lib](https://modrinth.com/mod/resourceful-lib) | 3.0.12 | both | - | library for chipped |

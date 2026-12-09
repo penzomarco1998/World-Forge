@@ -1,36 +1,28 @@
 # Installing World Forge
 
-## Mod list (the exact jars the headless tests ran on, 2026-12-09)
-Minecraft 1.21.1, NeoForge 21.1.268.
+## Mod list
+95 mods for Minecraft 1.21.1, NeoForge 21.1.268: see **[docs/mods.md](mods.md)** (each mod's version, side, the stage
+where it comes in, and its role in the design). The list lives in `pack/mods.json`; exact versions and hashes in
+`pack/mods.lock.json`. The four FTB jars are not on Modrinth: put them in `pack/local-mods/` before building
+(they are not committed).
 
-| Jar | Role |
-|---|---|
-| `CustomMachinery-neoforge-1.21.1-0.10.79.jar` | |
-| `CustomMachineryCreate-1.21.1-1.2.7.jar` | |
-| `Jade-1.21.1-NeoForge-15.11.0.jar` | |
-| `LibX-1.21.1-6.0.15.jar` | |
-| `SkyblockBuilder-21.1.39.jar` | |
-| `architectury-13.0.12-neoforge.jar` | |
-| `create-1.21.1-6.0.10.jar` | |
-| `ftb-library-neoforge-2101.1.41.jar` | |
-| `ftb-quests-neoforge-2101.1.41.jar` | |
-| `ftb-teams-neoforge-2101.1.12.jar` | |
-| `ftb-xmod-compat-neoforge-21.1.15.jar` | |
-| `kubejs-neoforge-2101.7.2-build.381.jar` | |
-| `rhino-2101.2.7-build.85.jar` | |
-| `sophisticatedcore-1.21.1-1.5.49.2524.jar` | |
-| `sophisticatedstorage-1.21.1-1.6.27.2261.jar` | |
-| `toms_storage-1.21-2.4.2.jar` | |
-| JEI (newest NeoForge 1.21.1 release, client only) | recipe viewer: every custom recipe shows up in it |
+How the added mods are tailored to the design: [docs/mod-integration.md](mod-integration.md).
 
-Roles: Create = kinetics, logistics and processing; Custom Machinery (+ Create addon) = every World Forge machine; KubeJS + Rhino = items, fluids, recipes, world logic; FTB Library/Teams/Quests (+ XMod Compat) = the quest book; Skyblock Builder (+ LibX) = the void world and the starting station; Sophisticated Storage/Core + Tom's Simple Storage = early storage; Jade = machine status and error text at a glance; Architectury = library.
+## Change the mod list
+1. Edit `pack/mods.json` (slug, side, stage, role; `"version"` pins a tested build).
+2. `python tools/resolve_mods.py` (needs api.modrinth.com): resolves the newest NeoForge 1.21.1 release of each mod
+   plus every required dependency into `pack/mods.lock.json`. It exits with an error list if a slug is missing, a
+   dependency can't be met, two mods are incompatible or a client-only mod is listed for the server.
+3. `python tools/mods_table.py` regenerates `docs/mods.md`.
 
-## Build a playable instance
-`tools/build_instance.py <tested-server-folder> <out-folder>` (Python 3, needs internet to api.modrinth.com):
-- `<out>/World-Forge-0.9.0.mrpack`: import it in **Prism Launcher** (Add Instance > Import) or the **Modrinth App**.
+## Build a playable pack
+`python tools/build_instance.py <out-folder>` (needs the Modrinth CDN):
+- `<out>/World-Forge-0.10.0.mrpack`: import in **Prism Launcher** (Add Instance > Import) or the **Modrinth App**.
+- `<out>/World-Forge-0.10.0-curseforge.zip`: **CurseForge app** > Create Custom Profile > Import (all jars inside).
 - `<out>/instance/`: a ready `.minecraft` folder (mods, config, kubejs) for any launcher with NeoForge 21.1.268.
-- `<out>/server/`: config + kubejs overrides for a dedicated server.
+- `<out>/server/`: server mods + config + kubejs for a dedicated server.
 
 ## New world
 Create a world with the world type **Skyblock** (Skyblock Builder). The station spawns with you; open the quest book (the
-operator terminal, or the FTB Quests key) and start at "Operator, Wake Up". Give Minecraft at least 6 GB of memory.
+operator terminal, or the FTB Quests key) and start at "Operator, Wake Up". Give Minecraft at least 8 GB of memory
+(6 GB minimum) with the full mod list.
