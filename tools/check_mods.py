@@ -60,18 +60,20 @@ def scan(data, outer, mods, deps):
 # Packages of mods that others hook into with mixins/compat code. A reference into one of these packages to a class the
 # set does not contain means two mods were built against different versions (e.g. Iris 1.8.12 vs Sodium 0.8.13: crash
 # on joining a world). FML does not check this; it only fails at runtime.
+OWN = {}
 API_PREFIXES = [b'net/caffeinemc/mods/sodium/', b'net/irisshaders/', b'foundry/veil/', b'com/simibubi/create/',
                 b'dev/engine_room/flywheel/', b'appeng/', b'dev/latvian/mods/kubejs/']
 
-def class_refs(z, name, classes, refs):
+def class_refs(z, name, classes, refs, own=None):
+    own = own if own is not None else OWN.setdefault(name, set())
     pats = [re.compile(re.escape(p) + rb'[A-Za-z0-9_/$]*[A-Za-z0-9_$]') for p in API_PREFIXES]
     for n in z.namelist():
         if n.endswith('.class'):
-            classes.add(n[:-6]); data = z.read(n)
+            classes.add(n[:-6]); own.add('/'.join(n.split('/')[:4])); data = z.read(n)
             for p in pats:
                 for m in p.finditer(data): refs.setdefault(name, set()).add(m.group(0).decode())
         elif n.endswith('.jar'):
-            class_refs(zipfile.ZipFile(io.BytesIO(z.read(n))), name, classes, refs)
+            class_refs(zipfile.ZipFile(io.BytesIO(z.read(n))), name, classes, refs, own)
 
 def check(folder, side='CLIENT', loader='21.1.268', mc='1.21.1'):
     mods, deps = {}, []
@@ -98,7 +100,7 @@ def check(folder, side='CLIENT', loader='21.1.268', mc='1.21.1'):
         provided = [p for p in API_PREFIXES if any(c.startswith(p.decode()) for c in classes)]
         miss = sorted(c for c in r if c not in classes and c not in packages and '$$' not in c and not c.endswith('package')
                       and any(c.startswith(p.decode()) for p in provided) and not c.split('/')[-1].endswith('$')
-                      and not (c.split('$')[0] in classes and c.endswith('$Impl')) and j.split('-')[0] not in c)
+                      and not (c.split('$')[0] in classes and c.endswith('$Impl')) and '/'.join(c.split('/')[:4]) not in OWN.get(j, ()))
         if miss: errors.append('CLASS        %s references %d missing classes, e.g. %s' % (j, len(miss), ', '.join(miss[:3])))
     return mods, errors, warnings
 
