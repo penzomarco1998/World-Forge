@@ -97,10 +97,12 @@ def resolve(manifest, old, update):
         for bad in e.get('incompatible', []):
             if bad in by_pid:
                 errors.append('INCOMPATIBLE %s declares %s incompatible' % (e['slug'], by_pid[bad]['slug']))
-    # a mod Modrinth says is client-only must not go on the server
+    # a mod Modrinth says is client-only must not go on the server: a dependency is moved to the client,
+    # a listed mod is an error in the manifest
     for e in entries:
         if e['side'] != 'client' and e.get('server_side') == 'unsupported':
-            errors.append('SIDE %s is client-only on Modrinth but listed for %s' % (e['slug'], e['side']))
+            if e['needed_by'] and e['role'] == 'dependency': e['side'] = 'client'
+            else: errors.append('SIDE %s is client-only on Modrinth but listed for %s' % (e['slug'], e['side']))
     entries.sort(key=lambda e: e['slug'])
     return entries, errors
 
