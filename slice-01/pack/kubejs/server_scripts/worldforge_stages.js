@@ -85,6 +85,8 @@ for (let n = 0; n <= 3; n++) {
 }
 
 CustomMachineryEvents.recipeFunction('wf_turbine_diagnose', ctx => {
+  let wfMbErr = wfStructureCheck(ctx, 'flux_turbine'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
+
   let n = Math.min(3, ctx.machine.getItemStored('stator').count), need = [25, 30, 35, 45][n]
   if (ctx.machine.getFluidStored('flux').amount < need) return ctx.error(Text.of(`Needs ${need} mB Void Flux per second (${n} Stators)`))
 })
@@ -240,6 +242,8 @@ for (let s = 1; s <= 6; s++) {
 for (let s = 2; s <= 5; s++) {
   let st = s
   CustomMachineryEvents.recipeFunction('wf_forge_charge_' + st, ctx => {
+  let wfMbErr = wfStructureCheck(ctx, 'forge_core'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
+
     let p = wf2ChargeProblem(ctx, st)
     if (p) return wf2Err(ctx, p)
   })

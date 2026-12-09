@@ -20,9 +20,11 @@
       "type": "custommachinery:item",
       "id": "tuner",
       "mode": "input",
-      "capacity": 2,
+      "capacity": 1,
       "whitelist": [
-        "worldforge:collector_tuner"
+        "worldforge:collector_tuner",
+        "worldforge:collector_tuner_storm",
+        "worldforge:collector_tuner_resonant"
       ]
     }
   ],

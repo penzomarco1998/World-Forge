@@ -32,51 +32,84 @@ Everything marked **[GUESS]** is my call where the design doc is silent. Everyth
 
 ## 2. The starting station
 
-17 × 17 deck plus a 3 × 3 Collector overhang (structure 22 × 7 × 19), floating at the Skyblock Builder island height. Built from custom decorative blocks (vanilla textures, drop only themselves, used by no recipe) so tearing the station apart gives nothing useful.
+41 × 41 deck plus two 3 × 3 Collector pads hanging over the void off the east edge (structure 46 × 9 × 41), floating at the Skyblock Builder island height (rebuilt 2026-12-09, Marco: bigger station, multiblock machines). The world around it is pure void: Skyblock Builder's generator makes empty chunks, and Distant Horizons ships with its distant generator off (`config/DistantHorizons.toml`: `generatorPlan = "DISABLED"`, `chunkGeneratorMode = "PRE_EXISTING_ONLY"`), because its own surface generator drew fake overworld terrain in the distance. DH still renders LODs of chunks that exist, so the forming world shows from afar.
 
-Top-down map, generated from the actual structure file by `tools/preview_station.py` (north is up, the void is east):
+Shell blocks are custom decorative blocks (drop only themselves, used by no recipe). Machines are **multiblocks**: shapes in `tools/multiblocks.py` (generates `startup_scripts/worldforge_multiblocks.js`, `global.WF_MULTIBLOCKS`), checked by tag, all rotation-symmetric (facing never matters). Every recipe of a multiblock carries a start function that names missing parts ("Structure incomplete: needs 3 Machine Frame") and a Custom Machinery structure requirement so JEI shows the shape.
+
+Top-down map, generated from the structure file by `tools/preview_station.py` (north is up, the void is east):
 
 ```
-. . . . . . . . . . . . . . . . . . . . . .
-. * = = = = = = = = = = = = = = = * . . . .
-. =           b b b b b           # . . . .
-. =           b b b b b           # . . . .
-. =           b b b b b           # # # # .
-. =               !             x * # C # .
-. =                               # # # # .
-. = b b b     * d d d *           # . . . .
-. = b b b     d d d d d   b b b b # . . . .
-. = b b b !   d d O d d ! b b b b * . . . .
-. = b b b     d d d d d   b b b b # . . . .
-. = b b b     * d d d *   b b b b # . . . .
-. =                               # . . . .
-. = H H H               b b b b b * . . . .
-. =                   ! b b b b b # . . . .
-. = P   W         @     b b b b b # . . . .
-. =       s s s s T w c b b b b b # . . . .
-. * = = = = = = = = = = = = = = = * . . . .
-. . . . . . . . . . . . . . . . . . . . . .
+* = = = = = = = = = = = = = = = = = = = * = = = = = = = = = = = = = = = = = = = * . . . . .
+=                                       #                                       = . . . . .
+=                                       #                                       = . . . . .
+=                                       #                                       = . . . . .
+=                                 b b b b b b b                                 = . . . . .
+=                                 b b b b b b b                                 = . . . . .
+=                                 b b b b b b b                                 = . . . . .
+=                                 b b b b b b b                                 = . . . . .
+=                                 b b b b b b b                                 = . . . . .
+=                                       !                                       = . . . . .
+=                                       #                                       = . . . . .
+=       l f l     f f f                 #                                     ! = . . . . .
+=       f H f     f l f                 *                   o f o               = . . # # #
+=       l f l     f f f                 #               !   f x f               # # # # o #
+=                         !             #                   o f o               = . . # # #
+=       l f l     o f o                 #                                       = . . . . .
+=       f H f     f o f         * d d d d d d d *                               = . . . . .
+=       l f l     o f o         d d d d d d d d d                               = . . . . .
+=                               d d o o o o o d d                               = . . . . .
+=       l f l                   d d o d d d o d d           o f o               = . . . . .
+* # # # f H f # * f f f * # # # d d o d O d o d d # # # ! # f f f # # # * # # # * . . . . .
+=       l f l     f f f   !     d d o d d d o d d           o f o               = . . . . .
+=                 f f f         d d o o o o o d d                               = . . . . .
+=                               d d d d d d d d d                               = . . . . .
+=                               * d d d d d d d *                               = . . . . .
+=                                       #                                     ! = . . . . .
+=                                       #                                       = . . # # #
+=                                       #                                       # # # # f #
+=                                       *                                       = . . # # #
+=                                       #                 f f f                 = . . . . .
+=                                       #             !   f f f                 = . . . . .
+=                                       #                 f f f                 = . . . . .
+=                                       *                                       = . . . . .
+=                                     ! #                                       = . . . . .
+=                                       #                                       = . . . . .
+=                                       @                                       = . . . . .
+=                                       *                                       = . . . . .
+=                                       #                                       = . . . . .
+=                             s s s s T w c                                     = . . . . .
+=                                       #                                       = . . . . .
+* = = = = = = = = = = = = = = = = = = = * = = = = = = = = = = = = = = = = = = = * . . . . .
 ```
-Legend: `#` trim, blank = plating, `=` railing, `*` station light (unlit), `d` Forge dais, `O` Forge Core, `b` module bay frames (north AIR, west LIFE, east FLOW, south-east CRUST), `!` bay signs, `C` Seed Collector on the east overhang, `x` hand crank on the Flux Condenser, `H` Hydroponic Beds, `P` Station Planter, `W` Condensation Tap, `s` storage barrels, `T` operator terminal (lectern), `w` crafting table, `c` Operator Locker (kit), `@` spawn. Corner pylons are 4 high with a light on top.
+Legend: `#` trim (edge + walkways), blank = plating, `=` railing, `*` station light (unlit), `d` Forge dais, `O` Forge Core, `p` pylon / `o` Flux Conduit / `f` Machine Frame / `l` Grow Lamp (multiblock parts, topmost shown), `b` AIR bay (offline), `!` signs, `C` seed Collector (pad A), `x` hand crank on the Flux Condenser, `H` Hydroponic Beds, `P` Station Planter, `W` Condensation Tap, `s` barrels, `T` lectern, `w` crafting table, `c` Operator Locker, `@` spawn (facing north, toward the Core). Corner and mid-edge pylons are 5 high with a light on top.
+
+| Multiblock | Shape (around the controller) | Parts | At start |
+|---|---|---|---|
+| Forge Core | 5×5 dais floor, 4 pylon posts 2 high at the corners, 5×5 conduit halo on top | 25 Dais, 8 Pylon, 16 Conduit | built, formed |
+| Void Collector | frame under, conduit on top | 1 Frame, 1 Conduit | pad A built; pad B has the frame |
+| Flux Condenser | 3×3 frame base, conduits on the 4 corners | 9 Frame, 4 Conduit | built, crank on top |
+| Flux Turbine | 3×3 frame base, 4 conduit corners, roof (5 frames + 4 conduits) | 14 Frame, 8 Conduit | casing built in the FLOW bay, no controller |
+| Strata Press | 3×3 frame base, 4 frame corners, 3×3 roof (8 frames + conduit centre) | 21 Frame, 1 Conduit | 3×3 foundation in the CRUST bay; the kit holds the other 12 Frames + Conduit |
+| Cultivation Planter | 3×3 frame base, 4 frame corners, Grow Lamp on top | 13 Frame, 1 Lamp | 3×3 foundation in the LIFE bay |
+| Hydroponic Bed ×3, Station Planter, Condensation Tap | 3×3 frame base + lamps / frames / conduits | see multiblocks.py | built, running (no controller recipe) |
+
+Part recipes (Stage 0-makeable): Machine Frame ×4 = 4 Inert Matter + 1 Andesite Alloy; Flux Conduit ×4 = 4 Inert Matter + 1 Flux Coil; Grow Lamp = 4 Void Motes + 1 Forged Stone; Forge Pylon = Forged Stone / Flux Conduit / Forged Stone.
 
 **Working at start**
-- **Seed Collector** on a 3×3 overhang off the east edge, open void below and on three sides. Produces Void Flux into its own tank.
-- **Flux Condenser** beside it with a **hand crank** already attached.
-- **Condensation Tap**: 10 mB/s water (600 mB/min), 4 buckets buffer. Aligned with the resource audit thread.
-- **3 Hydroponic Beds**: one wheat, carrot, potato item every 60 s each. **[GUESS]**
-- **Station Planter**: 1 oak log every 45 s. **[GUESS]**
-- 4 Sophisticated Storage barrels, a crafting table, the **Operator Locker** (starter kit, below).
-- **Station lights** (unlit). They switch on when Stage 0 completes.
+- **Seed Collector** on pad A, two blocks off the deck: open void on every side (~134 open blocks in its band, 50 mB/s).
+- **Flux Condenser** in the FLOW gallery with a **hand crank** on top.
+- **Condensation Tap**: 10 mB/s water. **3 Hydroponic Beds**: one wheat/carrot/potato every 60 s each. **Station Planter**: 1 oak log every 45 s.
+- 4 barrels, a crafting table, the **Operator Locker** (kit, below). **Station lights** (unlit) switch on when Stage 0 completes.
 
-**Visible goals (dark from minute one)**
-- **Forge Core** on a 5×5 dais in the middle.
-- Four **module bays** (Crust, Flow, Air, Life): empty 4×3 floor frames with an "OFFLINE" frame block and a sign. Crust bay is next to the spawn, so it reads as "next".
-- East edge has no railing: the obvious way to grow is out into the void, which is also where Collectors want to be.
+**Visible goals**
+- **Forge Core** in the middle, dark. **FLOW bay**: a finished Turbine casing waiting for its controller (Stage 0's goal). **CRUST bay** and **LIFE bay**: laid foundations with signs naming what to build. **Pad B**: a foundation frame for the second Collector. **AIR bay**: offline floor until Stage III.
+- The NW, NE and SW quadrants are empty factory floor.
 
 **Operator Locker (starter kit)** **[GUESS]**
 | Item | Qty | Why |
 |---|---|---|
 | create:shaft | 24 | first kinetic network |
+| worldforge:machine_frame / flux_conduit | 12 / 4 | with the CRUST foundation, exactly one Strata Press; spare Conduits for pad B |
 | create:cogwheel / large_cogwheel | 8 / 4 | speed changes |
 | create:gearbox | 2 | |
 | create:mechanical_press + create:basin | 1 + 1 | Mote → Inert Matter compacting |

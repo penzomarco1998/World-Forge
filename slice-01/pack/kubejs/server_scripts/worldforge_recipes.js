@@ -42,6 +42,13 @@ ServerEvents.recipes(event => {
   // ---------------------------------------------------------------- crafting
   event.shaped(WF('flux_coil'), [' M ', 'MCM', ' M '], { M: WF('void_mote'), C: 'minecraft:copper_ingot' })
 
+  // Multiblock parts (shapes: tools/multiblocks.py). Stage 0-makeable, so the Turbine and Strata Press
+  // can be built from the Flux line alone; the kit also carries 12 Frames and 4 Conduits.
+  event.shaped(Item.of(WF('machine_frame'), 4), [' M ', 'MAM', ' M '], { M: WF('inert_matter'), A: 'create:andesite_alloy' })
+  event.shaped(Item.of(WF('flux_conduit'), 4), [' M ', 'MCM', ' M '], { M: WF('inert_matter'), C: WF('flux_coil') })
+  event.shaped(WF('grow_lamp'), [' M ', 'MFM', ' M '], { M: WF('void_mote'), F: WF('forged_stone') })
+  event.shaped(WF('forge_pylon'), ['F', 'C', 'F'], { F: WF('forged_stone'), C: WF('flux_conduit') })
+
   event.shaped(machineItem('flux_turbine'), ['CPC', 'SKS', 'CAC'], {
     C: WF('flux_coil'), P: 'create:fluid_pipe', S: 'create:shaft',
     K: 'create:copper_casing', A: 'create:andesite_casing' })
@@ -107,7 +114,8 @@ ServerEvents.recipes(event => {
   // CM 1.21 reads slots/tanks as lists ("Couldn't parse List<String>" for a bare string).
   const wfList = v => v === undefined ? [] : (Array.isArray(v) ? v : [v])
   const cm = (machine, time, requirements, extra) => event.custom(Object.assign(
-    { type: 'custommachinery:custom_machine', machine: WF(machine), time: time, requirements: requirements }, extra || {}))
+    { type: 'custommachinery:custom_machine', machine: WF(machine), time: time,
+      requirements: wfWithStructure(machine, requirements, (extra || {}).diagnosis) }, wfRecipeExtra(extra)))
   const itemIn = (id, n, slots) => ({ type: 'custommachinery:item', mode: 'input', ingredient: { item: id, count: n || 1 }, slots: wfList(slots) })
   const itemOut = (id, n, slots, chance) => ({ type: 'custommachinery:item', mode: 'output', ingredient: { item: id, count: n || 1 }, slots: wfList(slots), chance: chance === undefined ? 1 : chance })
   const fluidIn = (id, mb, tanks) => ({ type: 'custommachinery:fluid', mode: 'input', ingredient: { fluid: id, amount: mb }, tanks: wfList(tanks) })
@@ -135,7 +143,7 @@ ServerEvents.recipes(event => {
     cm('flux_turbine', 20, [fn('check', 'wf_stators_' + n), fluidIn(WF('void_flux'), mb, 'flux'), suOut(rpm, su),
       command('/function worldforge:station/turbine_online')], { priority: n }))
   // Diagnosis (lowest priority): names the missing Flux instead of a plain idle (Marco: real errors).
-  cm('flux_turbine', 1, [fn('start', 'wf_turbine_diagnose')], { priority: -1 })
+  cm('flux_turbine', 1, [fn('start', 'wf_turbine_diagnose')], { priority: -1, diagnosis: true })
 
   cm('strata_press', 100, [suIn(64, 8), itemIn(WF('inert_matter'), 4),
     itemOut(WF('forged_stone'), 3, 'out1'), itemOut(WF('dross'), 1, 'out2')], { priority: 1 })
@@ -171,6 +179,12 @@ ServerEvents.recipes(event => {
   cm('station_planter', 900, [itemOut('minecraft:oak_log', 1, 'out')])
   cm('condensation_tap', 20, [fluidOut('minecraft:water', 10, 'water')]) // 10 mB/s, aligned with the resource audit
 
+  // Multiblock diagnosis (lowest priority, no inputs): names missing structure parts instead of a plain
+  // idle. Turbine and Forge Core carry the structure check in their own diagnosis recipes above/below.
+  ;['void_collector', 'flux_condenser', 'strata_press', 'cultivation_planter', 'hydroponic_bed_wheat',
+    'hydroponic_bed_carrot', 'hydroponic_bed_potato', 'station_planter', 'condensation_tap']
+    .forEach(id => cm(id, 10, [], { priority: -10, diagnosis: 'structure' }))
+
   // Forge Core, Stage I cycle (tuned to ~80% of supply by tools/balance.py): 40 s x 15 cycles = 10 min, 6 Forged Stone + 1 Ferrous + 1 Cupric
   // + 1 fresh Crust Charge, 32 RPM. The Charge check runs first: a stale Charge becomes Dross and
   // the cycle doesn't start, so a chest stockpile can't pass the stage (decided 2026-12-09).
@@ -179,5 +193,5 @@ ServerEvents.recipes(event => {
     itemIn(WF('crust_charge'), 1, 'charge'), itemIn(WF('forged_stone'), 6), itemIn(WF('ferrous_lode'), 1),
     itemIn(WF('cupric_lode'), 1), command('/function worldforge:forge/cycle_stage1')], { priority: 1 })
   // Diagnosis: names what the Core is waiting for; steps aside as soon as the cycle could start.
-  cm('forge_core', 1, [fn('start', 'wf_forge_diagnose')], { priority: 0 })
+  cm('forge_core', 1, [fn('start', 'wf_forge_diagnose')], { priority: 0, diagnosis: true })
 })

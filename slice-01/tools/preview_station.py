@@ -7,9 +7,10 @@ grid = [['.'] * sx for _ in range(sz)]
 CH = {'worldforge:station_plating': ' ', 'worldforge:station_trim': '#', 'worldforge:dais_plating': 'd',
       'worldforge:bay_frame': 'b', 'worldforge:station_light_off': '*', 'worldforge:station_railing': '=',
       'minecraft:oak_sign': '!', 'sophisticatedstorage:barrel': 's', 'minecraft:crafting_table': 'w',
-      'minecraft:lectern': 'T', 'minecraft:chest': 'c', 'create:hand_crank': 'x'}
+      'minecraft:lectern': 'T', 'minecraft:chest': 'c', 'create:hand_crank': 'x',
+      'worldforge:machine_frame': 'f', 'worldforge:flux_conduit': 'o', 'worldforge:grow_lamp': 'l', 'worldforge:forge_pylon': 'p'}
 MACH = {'forge_core': 'O', 'void_collector': 'C', 'flux_condenser': 'X', 'hydroponic_bed_wheat': 'H',
-        'hydroponic_bed_carrot': 'H', 'hydroponic_bed_potato': 'H', 'station_planter': 'P', 'condensation_tap': 'W'}
+        'hydroponic_bed_carrot': 'H', 'hydroponic_bed_potato': 'H', 'station_planter': 'P', 'condensation_tap': 'W', 'cultivation_planter': 'V', 'flux_turbine': 'U', 'strata_press': 'S'}
 best = {}
 for b in f['blocks']:
     x, y, z = [int(v) for v in b['pos']]
@@ -22,5 +23,5 @@ for b in f['blocks']:
         best[(x, z)] = ((prio, y), ch)
 for (x, z), (_, ch) in best.items():
     grid[z][x] = ch
-grid[15][9] = '@'
+grid[35][20] = '@'
 print('\n'.join(' '.join(r) for r in grid))
