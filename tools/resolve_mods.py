@@ -11,6 +11,7 @@ Rules:
   An already locked version is kept unless --update is given, so builds are reproducible.
 - Every required dependency is added (recursively) with the side of the mod that needed it, widened if
   two mods need it on different sides. Optional deps are ignored. Incompatible deps are reported as errors.
+- "version" in a manifest entry pins that build (matched in the version number or file name).
 - Exit code 1 if any slug is missing or a dependency can't be met: the report says which.
 """
 import argparse, hashlib, json, os, shutil, sys, urllib.request, urllib.parse, urllib.error
@@ -52,6 +53,7 @@ def resolve(manifest, old, update):
     mc, loader = manifest['minecraft'], manifest['loader']
     old_by_pid = {e['project_id']: e for e in (old or {}).get('mods', [])}
     entries, errors, by_pid = [], [], {}
+    pins = {m['slug']: m['version'] for m in manifest['mods'] if m.get('version')}
     queue = [(m['slug'], set(SIDES[m['side']]), m.get('role', ''), m.get('stage', '-'), None) for m in manifest['mods']]
     while queue:
         ref, sides, role, stage, needed_by = queue.pop(0)
@@ -67,7 +69,12 @@ def resolve(manifest, old, update):
             if needed_by and needed_by not in e['needed_by']: e['needed_by'].append(needed_by)
             continue
         v = None
-        if not update and pid in old_by_pid:
+        pin = pins.get(ref) or pins.get(proj['slug'])
+        if pin:  # pinned: the exact build the headless tests ran on (matched in version number or file name)
+            allv = get('%s/project/%s/version' % (API, pid)) or []
+            v = next((x for x in allv if pin in x['version_number'] or any(pin in f['filename'] for f in x['files'])), None)
+            if not v: errors.append('PIN %s %s not found' % (proj['slug'], pin))
+        if not v and not update and pid in old_by_pid:
             v = get('%s/version/%s' % (API, old_by_pid[pid]['version_id']))
         if not v:
             v = pick(versions_for(pid, mc, loader))

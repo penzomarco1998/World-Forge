@@ -47,10 +47,18 @@
    "role": "Specimen Vat mob drops and block drops tuned to the web"
   },
   {
+   "slug": "libx",
+   "side": "both",
+   "stage": "-",
+   "role": "library for Skyblock Builder",
+   "version": "6.0.15"
+  },
+  {
    "slug": "skyblock-builder",
    "side": "both",
    "stage": "0",
-   "role": "void world + starting station"
+   "role": "void world + starting station",
+   "version": "21.1.39"
   },
   {
    "slug": "sophisticated-storage",
@@ -260,7 +268,8 @@
    "slug": "jade",
    "side": "both",
    "stage": "-",
-   "role": "machine status and idle reasons at a glance"
+   "role": "machine status and idle reasons at a glance",
+   "version": "15.11.0"
   },
   {
    "slug": "appleskin",
