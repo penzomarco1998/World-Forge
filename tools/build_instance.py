@@ -7,7 +7,8 @@ e.g. python tools/build_instance.py "D:/claude-projects/World Forge/slice01-test
 What it does (stdlib only):
 1. Takes every jar in <server>/mods (the exact versions the headless tests ran on) and looks each one up on
    Modrinth by SHA-1. Found jars go into the .mrpack as downloads; jars Modrinth doesn't know go into overrides/mods.
-2. Adds the client-only mods in CLIENT_MODS (recipe viewer), newest release for NeoForge 1.21.1.
+2. Adds the client-only mods in CLIENT_MODS (recipe viewer), newest release for NeoForge 1.21.1,
+   plus their required Modrinth dependencies (JEI needs mezz_config).
 3. Copies the pack overrides (slice-01/pack/config + kubejs) next to them.
 4. Writes <out>/World-Forge-<version>.mrpack (import in Prism Launcher or the Modrinth App) and
    <out>/instance/ (a ready .minecraft folder: mods/, config/, kubejs/) and <out>/server/ (server overrides).
@@ -16,7 +17,7 @@ import hashlib, json, os, shutil, sys, urllib.request, urllib.parse, zipfile
 
 PACK_VERSION = '0.9.0'
 MC, LOADER, LOADER_VERSION = '1.21.1', 'neoforge', '21.1.268'
-CLIENT_MODS = ['jei']          # Modrinth slugs, client side only
+CLIENT_MODS = ['jei']          # Modrinth slugs, client side only; required deps are added too
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OVERRIDES = os.path.join(REPO, 'slice-01', 'pack')
 API = 'https://api.modrinth.com/v2'
@@ -60,12 +61,28 @@ def main(server, out):
             report.append('modrinth  ' + name)
         else:
             local_only.append(name); report.append('LOCAL     ' + name + ' (not on Modrinth: shipped in overrides)')
-    for slug in CLIENT_MODS:
-        q = urllib.parse.urlencode({'loaders': json.dumps([LOADER]), 'game_versions': json.dumps([MC])})
-        vs = get('%s/project/%s/version?%s' % (API, slug, q)) or []
-        vs = [v for v in vs if v['version_type'] == 'release'] or vs
-        if not vs: report.append('MISSING   ' + slug); continue
-        f = next((x for x in vs[0]['files'] if x['primary']), vs[0]['files'][0])
+    # client mods plus their required dependencies (e.g. JEI 19.2x+ needs mezz_config)
+    have = {f['path'] for f in files}
+    queue, seen = [('slug', s) for s in CLIENT_MODS], set()
+    while queue:
+        kind, ref = queue.pop(0)
+        if ref in seen: continue
+        seen.add(ref)
+        if kind == 'version':
+            v = get('%s/version/%s' % (API, ref))
+        else:
+            q = urllib.parse.urlencode({'loaders': json.dumps([LOADER]), 'game_versions': json.dumps([MC])})
+            vs = get('%s/project/%s/version?%s' % (API, ref, q)) or []
+            vs = [x for x in vs if x['version_type'] == 'release'] or vs
+            v = vs[0] if vs else None
+        if not v: report.append('MISSING   ' + ref); continue
+        for d in v.get('dependencies') or []:
+            if d.get('dependency_type') != 'required': continue
+            if d.get('version_id'): queue.append(('version', d['version_id']))
+            elif d.get('project_id'): queue.append(('slug', d['project_id']))
+        f = next((x for x in v['files'] if x['primary']), v['files'][0])
+        if 'mods/' + f['filename'] in have: continue
+        have.add('mods/' + f['filename'])
         path = os.path.join(mods_dir, f['filename'])
         download(f['url'], path)
         sha1, sha512, size = hashes(path)
