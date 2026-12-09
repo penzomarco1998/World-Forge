@@ -47,43 +47,83 @@
   ],
   "gui": [
     {
-      "type": "custommachinery:progress",
-      "x": 80,
-      "y": 35
+      "type": "custommachinery:background",
+      "texture": "worldforge:textures/gui/machine/rift_link_receive.png",
+      "width": 176,
+      "height": 171
     },
     {
-      "type": "custommachinery:player_inventory",
+      "type": "custommachinery:text",
       "x": 8,
-      "y": 84
+      "y": 6,
+      "text": {
+        "text": "Rift Link (receive)",
+        "color": "#F2D79B"
+      }
     },
     {
       "type": "custommachinery:status",
-      "x": 156,
-      "y": 6
+      "x": 82,
+      "y": 62,
+      "width": 12,
+      "height": 12,
+      "texture_idle": "worldforge:textures/gui/status_idle.png",
+      "texture_running": "worldforge:textures/gui/status_running.png",
+      "texture_errored": "worldforge:textures/gui/status_errored.png"
     },
     {
-      "type": "custommachinery:slot",
-      "id": "key",
-      "x": 8,
-      "y": 50
+      "type": "custommachinery:progress",
+      "x": 76,
+      "y": 41,
+      "width": 24,
+      "height": 16,
+      "texture_empty": "worldforge:textures/gui/progress_empty.png",
+      "texture_filled": "worldforge:textures/gui/progress_filled.png"
     },
     {
-      "type": "custommachinery:slot",
-      "id": "items",
-      "x": 48,
-      "y": 35
-    },
-    {
-      "type": "custommachinery:fluid",
-      "id": "fluid",
-      "x": 98,
-      "y": 20
+      "type": "custommachinery:player_inventory",
+      "x": 7,
+      "y": 88,
+      "texture": "worldforge:textures/gui/inventory.png"
     },
     {
       "type": "custommachinery:fluid",
       "id": "flux",
-      "x": 134,
-      "y": 20
+      "x": 12,
+      "y": 23,
+      "width": 18,
+      "height": 52,
+      "texture": "worldforge:textures/gui/tank.png"
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "key",
+      "x": 34,
+      "y": 40,
+      "texture": "worldforge:textures/gui/slot.png",
+      "ghost": {
+        "items": [
+          {
+            "item": "worldforge:rift_key"
+          }
+        ]
+      }
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "items",
+      "x": 124,
+      "y": 40,
+      "texture": "worldforge:textures/gui/slot_out.png"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "fluid",
+      "x": 146,
+      "y": 23,
+      "width": 18,
+      "height": 52,
+      "texture": "worldforge:textures/gui/tank.png"
     }
   ]
 }

@@ -3,30 +3,34 @@ Run: python3 gen_machines.py <pack_dir>
 [SPIKE] Component/GUI property names follow the CM 1.20/1.21 docs; verify on first load.
 """
 import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 OUT = os.path.join(sys.argv[1] if len(sys.argv) > 1 else '../pack', 'kubejs/data/worldforge/machine')
 os.makedirs(OUT, exist_ok=True)
 
-def slot(id, mode, x, y, capacity=None, whitelist=None):
+from gui_layout import layout  # auto GUI layout (inputs | progress | outputs), art from tools/textures/gui.py
+
+def slot(id, mode, x=None, y=None, capacity=None, whitelist=None):
     c = {"type": "custommachinery:item", "id": id, "mode": mode}
     if capacity: c["capacity"] = capacity
     if whitelist: c["whitelist"] = whitelist  # CM Filter fields sit inline on the component (checked on CM 0.10.79)
-    return (c, {"type": "custommachinery:slot", "id": id, "x": x, "y": y})
+    return (c, {"type": "custommachinery:slot", "id": id})
 
-def bar(id, x, y, maximum, tooltip):
-    # Bound to a number in the machine's data (ctx.machine.data), written by worldforge_logic.js.
-    return (None, {"type": "custommachinery:bar", "id": id, "x": x, "y": y, "width": 10, "height": 52,
-                   "min": 0, "max": maximum, "tooltips": [tooltip]})
+def bar(id, x=None, y=None, maximum=10, tooltip=None, fill='void', side='in'):
+    # Bound to a number in the machine's data (ctx.machine.data), written by the KubeJS logic.
+    g = {"type": "custommachinery:bar", "id": id, "min": 0, "max": maximum, "_fill": fill, "_side": side}
+    if tooltip: g["tooltips"] = [tooltip]
+    return (None, g)
 
-def tank(id, mode, cap, x, y, only=None):
+def tank(id, mode, cap, x=None, y=None, only=None):
     c = {"type": "custommachinery:fluid", "id": id, "mode": mode, "capacity": cap}
     if only: c["whitelist"] = only   # CM Filter fields inline, as for item slots
-    return (c, {"type": "custommachinery:fluid", "id": id, "x": x, "y": y})
+    return (c, {"type": "custommachinery:fluid", "id": id})
 
 def fslot(id, mode, x, y, only, capacity=None):
     c = {"type": "custommachinery:item", "id": id, "mode": mode, "whitelist": only}
     if capacity: c["capacity"] = capacity
-    return (c, {"type": "custommachinery:slot", "id": id, "x": x, "y": y})
+    return (c, {"type": "custommachinery:slot", "id": id})
 
 def chunkload(r=1):
     return ({"type": "custommachinery:chunkload", "radius": r}, None)
@@ -36,14 +40,13 @@ def kinetic(sides=None, idle=0):
     return (c, None)
 
 def machine(id, name, block, tooltips, parts):
-    # The status element's tooltip shows the error reason (CM sets it when a start-phase
-    # function requirement fails; confirmed in the 2026-12-09 spike).
-    comps, gui = [], [{"type": "custommachinery:progress", "x": 80, "y": 35},
-                      {"type": "custommachinery:player_inventory", "x": 8, "y": 84},
-                      {"type": "custommachinery:status", "x": 156, "y": 6}]
+    comps, gui = [], []
     for c, g in parts:
         if c: comps.append(c)
         if g: gui.append(g)
+    # GUI: Forgeworks panel per machine (inputs left, progress arrow, outputs right, status lamp top right;
+    # its tooltip carries the idle reason). Art: tools/textures/gui.py -> textures/gui/machine/<id>.png.
+    gui = layout(id, name, comps, gui)
     # Look: worldforge:machine/<id>(_on) models from tools/textures (the vanilla `block` arg is only a
     # fallback note now). Running swaps to the lit front.
     appearance = {"block": f"worldforge:machine/{id}", "running": {"block": f"worldforge:machine/{id}_on"}}
@@ -58,7 +61,7 @@ machine('void_collector', 'Void Collector', 'minecraft:respawn_anchor',
          "Will not run within 4 blocks of another Collector."],
         [tank('flux', 'output', 8000, 120, 20),
          slot('tuner', 'input', 30, 35, capacity=1, whitelist=['worldforge:collector_tuner', 'worldforge:collector_tuner_storm', 'worldforge:collector_tuner_resonant']),
-         bar('vanes', 60, 20, 10, 'Vanes counted (max 3 / 6 / 10 by tier)')])
+         bar('vanes', maximum=10, tooltip='Collector Vanes counted (max 3 / 6 / 10 by Tuner tier)')])
 
 machine('flux_condenser', 'Flux Condenser', 'minecraft:crafter',
         ["Condenses Void Flux into Void Motes.", "Needs rotation (32 RPM)."],
@@ -99,7 +102,8 @@ machine('forge_core', 'Forge Core', 'minecraft:beacon',
          tank('water', 'input', 8000, 100, 8, ['minecraft:water']),
          tank('magma', 'input', 8000, 118, 8, ['minecraft:lava']),
          tank('breath', 'input', 8000, 136, 8, ['worldforge:breath']),
-         slot('dross_out', 'output', 154, 62), chunkload(1)])
+         slot('dross_out', 'output', 154, 62), chunkload(1),
+         bar('forge_pct', maximum=100, tooltip='Forge stage progress: cycles sustained (missed cycles decay it)', fill='genesis', side='out')])
 
 for crop, name in [('wheat', 'Wheat'), ('carrot', 'Carrot'), ('potato', 'Potato')]:
     machine('hydroponic_bed_' + crop, 'Hydroponic Bed (%s)' % name, 'minecraft:moss_block',
@@ -132,7 +136,7 @@ machine('fractional_tower', 'Fractional Tower', 'minecraft:copper_bulb',
          tank('brine', 'output', 8000, 116, 20, [F('brine')]),
          tank('vapor', 'output', 8000, 134, 20, [F('vapor')]),
          tank('magma', 'output', 8000, 152, 20, ['minecraft:lava']),
-         bar('sections', 66, 20, 6, 'Tower Sections counted')])
+         bar('sections', maximum=6, tooltip='Tower Sections counted (1-6)', fill='air')])
 
 machine('leaching_vat', 'Leaching Vat', 'minecraft:cauldron',
         ["Leaches Lodes with Brine for rarer minerals.", "Spore Acid frees gold."],

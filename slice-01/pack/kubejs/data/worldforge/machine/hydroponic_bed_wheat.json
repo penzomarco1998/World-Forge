@@ -18,25 +18,51 @@
   ],
   "gui": [
     {
-      "type": "custommachinery:progress",
-      "x": 80,
-      "y": 35
+      "type": "custommachinery:background",
+      "texture": "worldforge:textures/gui/machine/hydroponic_bed_wheat.png",
+      "width": 193,
+      "height": 171
     },
     {
-      "type": "custommachinery:player_inventory",
+      "type": "custommachinery:text",
       "x": 8,
-      "y": 84
+      "y": 6,
+      "text": {
+        "text": "Hydroponic Bed (Wheat)",
+        "color": "#F2D79B"
+      }
     },
     {
       "type": "custommachinery:status",
-      "x": 156,
-      "y": 6
+      "x": 97,
+      "y": 62,
+      "width": 12,
+      "height": 12,
+      "texture_idle": "worldforge:textures/gui/status_idle.png",
+      "texture_running": "worldforge:textures/gui/status_running.png",
+      "texture_errored": "worldforge:textures/gui/status_errored.png"
+    },
+    {
+      "type": "custommachinery:progress",
+      "x": 91,
+      "y": 41,
+      "width": 24,
+      "height": 16,
+      "texture_empty": "worldforge:textures/gui/progress_empty.png",
+      "texture_filled": "worldforge:textures/gui/progress_filled.png"
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 15,
+      "y": 88,
+      "texture": "worldforge:textures/gui/inventory.png"
     },
     {
       "type": "custommachinery:slot",
       "id": "out",
-      "x": 120,
-      "y": 35
+      "x": 163,
+      "y": 40,
+      "texture": "worldforge:textures/gui/slot_out.png"
     }
   ]
 }
