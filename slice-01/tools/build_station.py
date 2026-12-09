@@ -1,6 +1,6 @@
 """Builds the World Forge starting station as a vanilla structure NBT for Skyblock Builder.
 
-Run:  pip install nbtlib && python3 build_station.py <out.nbt>
+Run:  pip install nbtlib && python3 build_station.py ../pack/config/skyblockbuilder/templates/islands/world_forge_station.nbt
 Edit the layout below and re-run; the .nbt is a build artefact.
 
 Coordinates: x 0..21 (west -> east), y 0..6, z 0..18 (north -> south).

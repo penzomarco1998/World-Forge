@@ -72,18 +72,18 @@ ServerEvents.recipes(event => {
     I: 'minecraft:iron_ingot', C: WF('flux_coil'), S: 'create:shaft' })
 
   // Tom's Simple Storage as the Stage I network, Stage I items only (no redstone/glass/diamond).
-  // Agreed with the resource audit thread. [SPIKE] confirm item ids for the mod version shipped.
-  event.remove({ output: 'toms_storage:ts.storage_terminal' })
-  event.remove({ output: 'toms_storage:ts.inventory_connector' })
-  event.remove({ output: 'toms_storage:ts.inventory_cable_connector' })
-  event.remove({ output: 'toms_storage:ts.inventory_interface' })
-  event.shaped('toms_storage:ts.storage_terminal', ['PCP', 'KXK', 'PFP'], {
+  // Agreed with the resource audit thread. Ids checked against Tom's Simple Storage 1.21-2.4.2 (no 'ts.' prefix).
+  event.remove({ output: 'toms_storage:storage_terminal' })
+  event.remove({ output: 'toms_storage:inventory_connector' })
+  event.remove({ output: 'toms_storage:inventory_cable_connector' })
+  event.remove({ output: 'toms_storage:inventory_interface' })
+  event.shaped('toms_storage:storage_terminal', ['PCP', 'KXK', 'PFP'], {
     P: '#minecraft:planks', X: 'minecraft:chest', K: 'minecraft:copper_ingot', F: WF('forged_stone'), C: WF('forged_stone') })
-  event.shaped('toms_storage:ts.inventory_connector', ['PIP', 'MXM', 'PIP'], {
+  event.shaped('toms_storage:inventory_connector', ['PIP', 'MXM', 'PIP'], {
     P: '#minecraft:planks', X: 'minecraft:chest', I: 'minecraft:iron_ingot', M: WF('inert_matter') })
-  event.shaped('toms_storage:ts.inventory_cable_connector', [' C ', 'IMI'], {
-    C: 'toms_storage:ts.inventory_cable', I: 'minecraft:iron_ingot', M: WF('inert_matter') })
-  event.shaped('toms_storage:ts.inventory_interface', ['PIP', 'MXM', 'PPP'], {
+  event.shaped('toms_storage:inventory_cable_connector', [' C ', 'IMI'], {
+    C: 'toms_storage:inventory_cable', I: 'minecraft:iron_ingot', M: WF('inert_matter') })
+  event.shaped('toms_storage:inventory_interface', ['PIP', 'MXM', 'PPP'], {
     P: '#minecraft:planks', X: 'minecraft:chest', I: 'minecraft:iron_ingot', M: WF('inert_matter') })
 
   // ---------------------------------------------------------------- Create processing
@@ -104,12 +104,14 @@ ServerEvents.recipes(event => {
     results: [{ id: 'minecraft:water', amount: 250 }] })
 
   // ---------------------------------------------------------------- Custom Machinery
+  // CM 1.21 reads slots/tanks as lists ("Couldn't parse List<String>" for a bare string).
+  const wfList = v => v === undefined ? [] : (Array.isArray(v) ? v : [v])
   const cm = (machine, time, requirements, extra) => event.custom(Object.assign(
     { type: 'custommachinery:custom_machine', machine: WF(machine), time: time, requirements: requirements }, extra || {}))
-  const itemIn = (id, n, slots) => ({ type: 'custommachinery:item', mode: 'input', ingredient: { item: id, count: n || 1 }, slots: slots })
-  const itemOut = (id, n, slots, chance) => ({ type: 'custommachinery:item', mode: 'output', ingredient: { item: id, count: n || 1 }, slots: slots, chance: chance === undefined ? 1 : chance })
-  const fluidIn = (id, mb, tanks) => ({ type: 'custommachinery:fluid', mode: 'input', ingredient: { fluid: id, amount: mb }, tanks: tanks })
-  const fluidOut = (id, mb, tanks) => ({ type: 'custommachinery:fluid', mode: 'output', ingredient: { fluid: id, amount: mb }, tanks: tanks })
+  const itemIn = (id, n, slots) => ({ type: 'custommachinery:item', mode: 'input', ingredient: { item: id, count: n || 1 }, slots: wfList(slots) })
+  const itemOut = (id, n, slots, chance) => ({ type: 'custommachinery:item', mode: 'output', ingredient: { item: id, count: n || 1 }, slots: wfList(slots), chance: chance === undefined ? 1 : chance })
+  const fluidIn = (id, mb, tanks) => ({ type: 'custommachinery:fluid', mode: 'input', ingredient: { fluid: id, amount: mb }, tanks: wfList(tanks) })
+  const fluidOut = (id, mb, tanks) => ({ type: 'custommachinery:fluid', mode: 'output', ingredient: { fluid: id, amount: mb }, tanks: wfList(tanks) })
   const suIn = (rpm, stress) => ({ type: 'custommachinery:contraption', mode: 'input', speed: rpm, stress: stress, scaling: true })
   const suOut = (rpm, stress) => ({ type: 'custommachinery:contraption', mode: 'output', speed: rpm, stress: stress })
   const command = cmd => ({ type: 'custommachinery:command', command: cmd, permissionlevel: 2 })
@@ -141,14 +143,14 @@ ServerEvents.recipes(event => {
   // Crust Charge (Forge-only, fresh for 60 s): needs a Charge Mold in the mold slot, so a press
   // only makes Charges when the player dedicates it. The stamped Charge is added by wf_charge_end.
   cm('strata_press', 100, [fn('start', 'wf_charge_start'), suIn(64, 8),
-    { type: 'custommachinery:durability', mode: 'input', ingredient: { item: WF('charge_mold') }, amount: 1, slots: 'mold' },
+    { type: 'custommachinery:durability', mode: 'input', ingredient: { item: WF('charge_mold') }, amount: 1, slots: ['mold'] },
     itemIn(WF('forged_stone'), 2), fluidIn(WF('void_flux'), 100, 'fluid'), fn('end', 'wf_charge_end')], { priority: 4 })
   // [GUESS] Priority means a press fed with Forged Stone + Inert Matter makes andesite, not more
   // Forged Stone. Players steer it by what they pipe in. Revisit if this feels fiddly.
 
   // Cultivation Planter (seed Life). [SPIKE] durability requirement JSON.
   const slideUse = id => ({ type: 'custommachinery:durability', mode: 'input',
-    ingredient: { item: WF(id) }, amount: 1, slots: 'slide' })
+    ingredient: { item: WF(id) }, amount: 1, slots: ['slide'] })
   const grow = (slideId, outId, n) => cm('cultivation_planter', 200, [suIn(32, 4),
     itemIn(WF('dross'), 1, 'dross'), itemIn(WF('biomass'), 1, 'biomass_in'),
     fluidIn('minecraft:water', 250, 'water'), slideUse(slideId), itemOut(outId, n, 'out1')], { priority: 2 })

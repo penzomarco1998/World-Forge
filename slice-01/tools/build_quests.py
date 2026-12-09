@@ -6,7 +6,7 @@ Text lives here so it can be edited and diffed; IDs are stable hashes of the que
 open the book once in edit mode and save so the files are rewritten in the current format.
 [SPIKE] Machine-item tasks match on the custommachinery:machine data component.
 """
-import hashlib, os, sys
+import hashlib, os, re, sys
 
 PACK = sys.argv[1] if len(sys.argv) > 1 else '../pack'
 OUT = os.path.join(PACK, 'config/ftbquests/quests/chapters/wake_and_crust.snbt')
@@ -17,6 +17,9 @@ def qid(key):
 # ---------------------------------------------------------------- tiny SNBT writer
 class D(float): pass      # double
 class L(int): pass        # long
+def key(k):
+    # Bare keys only for plain names; component ids like custommachinery:machine must be quoted.
+    return k if re.fullmatch(r'[A-Za-z0-9_.+-]+', k) else snbt(k)
 def snbt(v, ind=0):
     pad, pad1 = '\t' * ind, '\t' * (ind + 1)
     if isinstance(v, bool): return 'true' if v else 'false'
@@ -29,7 +32,7 @@ def snbt(v, ind=0):
         return '[\n' + '\n'.join(pad1 + snbt(x, ind + 1) for x in v) + '\n' + pad + ']'
     if isinstance(v, dict):
         if not v: return '{ }'
-        return '{\n' + '\n'.join('%s%s: %s' % (pad1, k, snbt(x, ind + 1)) for k, x in v.items()) + '\n' + pad + '}'
+        return '{\n' + '\n'.join('%s%s: %s' % (pad1, key(k), snbt(x, ind + 1)) for k, x in v.items()) + '\n' + pad + '}'
     raise TypeError(v)
 
 # ---------------------------------------------------------------- task / reward helpers
@@ -157,8 +160,8 @@ quest('iron', 22, -1, 'First Iron', 'Smelt, or wash for nuggets',
 quest('storage', 24, -2, 'Sorted Storage', 'One screen for everything',
       ['Chests everywhere is how stations die. Tom\'s Simple Storage: an &eInventory Connector&r ties your barrels and chests together, a &eStorage Terminal&r shows them all.',
        'Both are made from planks, chests, iron, copper and strata. No rare parts.'],
-      [item('toms_storage:ts.storage_terminal'), item('toms_storage:ts.inventory_connector')],
-      deps=['iron'], rewards=[r_item('toms_storage:ts.inventory_cable', 16)])
+      [item('toms_storage:storage_terminal'), item('toms_storage:inventory_connector')],
+      deps=['iron'], rewards=[r_item('toms_storage:inventory_cable', 16)])
 
 quest('cupric', 20, 1, 'Cupric Lode', 'Water is short',
       ['2 Forged Stone + 1 Inert Matter + 250 mB Water press into a &6Cupric Lode&r.',

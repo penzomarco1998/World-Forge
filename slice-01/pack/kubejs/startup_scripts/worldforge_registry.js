@@ -1,5 +1,5 @@
 // World Forge — Slice 01 registry (KubeJS 7, MC 1.21.1 NeoForge)
-// [SPIKE] Builder method names follow the KubeJS 6/7 API; confirm on first load and fix any that error.
+// Builder method names checked against KubeJS 2101.7.2 on the slice01 test server (2026-12-09).
 // Placeholder art: vanilla textures + tint, so the slice runs with no asset work.
 
 StartupEvents.registry('item', event => {
@@ -37,8 +37,8 @@ StartupEvents.registry('item', event => {
 
   // Forge Charges: Forge-only items, fresh for 60 s after they are made (stamp written by
   // worldforge_logic.js). The Core refuses stale ones and turns them into Dross.
+  // Tooltip: client_scripts/worldforge_tooltips.js (KubeJS 7 item builders have no .tooltip()).
   item('crust_charge', 'Crust Charge', 'minecraft:item/amethyst_shard', 0xC98A4A)
-    .tooltip(Text.of('Fresh for 60 s after it is made. The Forge Core only takes fresh Charges.').gray())
   // Reusable catalyst for the Strata Press Charge recipe (wears out like Culture Slides).
   event.create('worldforge:charge_mold').displayName('Charge Mold').texture('minecraft:item/brick')
     .color(0, 0xC98A4A).maxDamage(256).unstackable()
@@ -48,7 +48,7 @@ StartupEvents.registry('block', event => {
   // Station shell: decorative, drops itself, used by no recipe.
   const shell = (id, name, tex) => event.create('worldforge:' + id)
     .displayName(name).soundType('metal').hardness(3.0).resistance(6.0)
-    .requiresTool(true).tagBlock('minecraft:mineable/pickaxe').textureAll(tex)
+    .requiresTool(true).tagBlock('minecraft:mineable/pickaxe').texture(tex)
 
   shell('station_plating', 'Station Plating', 'minecraft:block/polished_deepslate')
   shell('station_trim', 'Station Trim', 'minecraft:block/deepslate_tiles')
@@ -56,7 +56,7 @@ StartupEvents.registry('block', event => {
   shell('bay_frame', 'Module Bay Frame (Offline)', 'minecraft:block/gray_glazed_terracotta')
   event.create('worldforge:station_railing', 'wall').displayName('Station Railing')
     .soundType('metal').hardness(3.0).tagBlock('minecraft:mineable/pickaxe')
-    .textureAll('minecraft:block/polished_deepslate')
+    .texture('minecraft:block/polished_deepslate')
 
   // Lights: swapped off -> on when Stage 0 completes (see data/worldforge/function/station/lights_on).
   shell('station_light_off', 'Station Light (Unpowered)', 'minecraft:block/redstone_lamp')
@@ -65,7 +65,7 @@ StartupEvents.registry('block', event => {
   // Stage terrain: decorative, drops nothing, so visuals never shortcut the web.
   event.create('worldforge:barren_rock').displayName('Barren Rock')
     .soundType('stone').hardness(1.5).tagBlock('minecraft:mineable/pickaxe')
-    .textureAll('minecraft:block/tuff').noDrops()
+    .texture('minecraft:block/tuff').noDrops()
     .tagBlock('worldforge:void_transparent') // stage terrain never lowers Collector output (design s7)
 
   // Collector Vane: placed within 3 blocks of a Collector, over open void, adds Flux (see worldforge_logic.js).
@@ -74,16 +74,15 @@ StartupEvents.registry('block', event => {
     .soundType('metal').hardness(2.0).resistance(6.0).requiresTool(true)
     .tagBlock('minecraft:mineable/pickaxe').tagBlock('worldforge:collector_vane')
     .tagBlock('worldforge:void_transparent')
-    .textureAll('minecraft:block/amethyst_block').notSolid()
+    .texture('minecraft:block/amethyst_block').notSolid()
 
   // Forged Stone is placeable and acts as the pack's "stone" for tools and furnaces (tags in server script).
   event.create('worldforge:forged_stone').displayName('Forged Stone')
     .soundType('stone').hardness(1.5).resistance(6.0).requiresTool(true)
-    .tagBlock('minecraft:mineable/pickaxe').textureAll('minecraft:block/smooth_basalt')
+    .tagBlock('minecraft:mineable/pickaxe').texture('minecraft:block/smooth_basalt')
 })
 
 StartupEvents.registry('fluid', event => {
-  // [SPIKE] KubeJS 7 fluid builder: thinTexture/bucketColor existed in 6; adjust if renamed.
-  event.create('worldforge:void_flux').displayName('Void Flux')
-    .thinTexture(0x5A2FBF).bucketColor(0x5A2FBF)
+  // KubeJS 7: tint() colours the default water-like textures and the bucket.
+  event.create('worldforge:void_flux').displayName('Void Flux').tint(0x5A2FBF)
 })

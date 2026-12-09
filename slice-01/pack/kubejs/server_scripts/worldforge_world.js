@@ -54,41 +54,65 @@ function wfFindCore(server) {
 }
 
 function wfBuildRing(server, stage) {
-  const ring = WF_RINGS[stage]
-  const core = wfFindCore(server)
+  // 'let', not 'let': Rhino rejects a let re-declared in a loop body ("redeclaration of var").
+  let ring = WF_RINGS[stage]
+  let core = wfFindCore(server)
   if (!ring || !core) { server.tell(Text.red('[World Forge] Forge Core marker not found; ring skipped.')); return }
-  const positions = []
+  let positions = []
   for (let dx = -ring.outer; dx <= ring.outer; dx++) {
     for (let dz = -ring.outer; dz <= ring.outer; dz++) {
-      const r = Math.sqrt(dx * dx + dz * dz)
+      let r = Math.sqrt(dx * dx + dz * dz)
       if (r < ring.inner || r > ring.outer) continue
-      const n = wfNoise(dx, dz, stage)
+      let n = wfNoise(dx, dz, stage)
       // thicker in the middle of the band, ragged at the edges
-      const mid = 1 - Math.abs((r - ring.inner) / (ring.outer - ring.inner) * 2 - 1)
-      const thick = Math.max(1, Math.round(ring.depth * mid * (0.6 + 0.4 * n)))
+      let mid = 1 - Math.abs((r - ring.inner) / (ring.outer - ring.inner) * 2 - 1)
+      let thick = Math.max(1, Math.round(ring.depth * mid * (0.6 + 0.4 * n)))
       if (mid < 0.15 && n < 0.5) continue
       for (let dy = 0; dy < thick; dy++) positions.push([core.x + dx, core.y + ring.top - dy, core.z + dz, r])
     }
   }
   positions.sort((a, b) => a[3] - b[3]) // grow outward from the inner edge
   let i = 0
-  const step = () => {
-    const end = Math.min(i + WF_PER_TICK, positions.length)
+  let step = () => {
+    let end = Math.min(i + WF_PER_TICK, positions.length)
     for (; i < end; i++) {
-      const p = positions[i]
-      const b = core.level.getBlock(p[0], p[1], p[2])
+      let p = positions[i]
+      let b = core.level.getBlock(p[0], p[1], p[2])
       if (b.id == 'minecraft:air') b.set(ring.block)
     }
     if (i < positions.length) server.scheduleInTicks(1, step)
-    else server.tell(Text.gold('[Station log] A ring of rock now circles the station.'))
+    else {
+      server.tell(Text.gold('[Station log] A ring of rock now circles the station.'))
+      console.info(`[World Forge] Stage ${stage} ring done: ${positions.length} positions around ${core.x},${core.y},${core.z}`)
+    }
   }
   step()
 }
+
+// Station-wide stages (Forge progress belongs to the station, not to whoever was online).
+function wfStationStages(server) {
+  try { return JSON.parse(server.persistentData.getString('wf_stages') || '[]') } catch (e) { return [] }
+}
+PlayerEvents.loggedIn(event => {
+  wfStationStages(event.server).forEach(name => { if (!event.player.stages.has(name)) event.player.stages.add(name) })
+})
 
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event
   event.register(Commands.literal('worldforge')
     .requires(src => src.hasPermission(2))
+    // /worldforge stage <name>: grants a station-wide stage to every player, now and on later logins.
+    // Used by the mcfunctions instead of "kubejs stages add", which fails to load inside a function
+    // file (its permission check needs a server, NPE at datapack load; seen 2026-12-09).
+    .then(Commands.literal('stage')
+      .then(Commands.argument('name', Arguments.WORD.create(event))
+        .executes(ctx => {
+          const server = ctx.source.server, name = Arguments.WORD.getResult(ctx, 'name')
+          const list = wfStationStages(server)
+          if (!list.includes(name)) { list.push(name); server.persistentData.putString('wf_stages', JSON.stringify(list)) }
+          server.players.forEach(p => p.stages.add(name))
+          return 1
+        })))
     .then(Commands.literal('ring')
       .then(Commands.argument('stage', Arguments.INTEGER.create(event))
         .executes(ctx => {
