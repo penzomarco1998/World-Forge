@@ -84,6 +84,10 @@ ServerEvents.recipes(event => {
   // --- Life odds and ends (Stage I-II)
   compact(flat([I('minecraft:string', 2), I(WF('biomass'))]), [out('minecraft:feather', 2)])
   mix(flat([I('minecraft:sugar', 2), I(WF('biomass')), [F('minecraft:water', 250)]]), [out('minecraft:honeycomb', 1)], 'heated')
+  // --- Amethyst (Stage II-III): quartz grown in Breath around a lapis seed (spyglass, pulse timer, sensors, tinted glass).
+  mix(flat([I('minecraft:quartz', 2), I('minecraft:lapis_lazuli'), [F(WF('breath'), 100)]]), [out('minecraft:amethyst_shard', 2)])
+  // --- Basalt (decorative): Forged Stone quenched in lava by Cold Vapor (no in-world basalt generator: no soul soil).
+  mix(flat([I(WF('forged_stone')), [F('minecraft:lava', 50)], [F(WF('cold_vapor'), 50)]]), [out('minecraft:basalt', 1)])
   // --- Air (Stage III): ice and snow from Cold Vapor
   mix(flat([[F('minecraft:water', 250)], [F(WF('cold_vapor'), 100)]]), [out('minecraft:ice', 1)])
   mix(flat([[F('minecraft:water', 100)], [F(WF('cold_vapor'), 50)]]), [out('minecraft:snowball', 4)])
@@ -109,12 +113,19 @@ ServerEvents.recipes(event => {
 
   // ================================================================ Crafts & Additions (Stage III power: FE only from SU)
   // FE is a Stage III tool (for AE2 and the charger): the alternator and electric motor need a Storm Charge.
-  event.replaceInput({ output: 'createaddition:alternator' }, 'minecraft:redstone', WF('storm_charge'))
-  event.replaceInput({ output: 'createaddition:electric_motor' }, 'minecraft:redstone', WF('storm_charge'))
+  event.remove({ id: 'createaddition:mechanical_crafting/alternator' })
+  event.remove({ id: 'createaddition:mechanical_crafting/electric_motor' })
+  event.shaped('createaddition:alternator', ['SCS', 'RQR', 'SCS'], {
+    S: 'create:iron_sheet', C: 'createaddition:copper_spool', R: 'createaddition:iron_rod', Q: WF('storm_charge') })
+  event.shaped('createaddition:electric_motor', ['SCS', 'RQR', 'SKS'], {
+    S: 'create:brass_sheet', C: 'createaddition:copper_spool', R: 'createaddition:iron_rod', Q: WF('storm_charge'), K: 'createaddition:capacitor' })
 
   // ================================================================ Create Jetpack (Stage III: flight is an Air-line reward)
-  event.replaceInput({ output: 'create_jetpack:jetpack' }, 'minecraft:elytra', WF('condenser_fin'))
-  event.replaceInput({ output: 'create_jetpack:netherite_jetpack' }, 'minecraft:elytra', WF('condenser_fin'))
+  // (mechanical crafting ignores replaceInput, so the recipes are rebuilt; the netherite jetpack has no route)
+  event.remove({ id: 'create_jetpack:jetpack' })
+  event.remove({ id: 'create_jetpack:netherite_jetpack' })
+  event.shaped('create_jetpack:jetpack', ['BPB', 'FTF', 'C C'], {
+    B: 'create:brass_sheet', P: 'create:precision_mechanism', F: WF('condenser_fin'), T: 'create:copper_backtank', C: 'create:chute' })
 
   // ================================================================ Sophisticated Backpacks (Stage I inventory sanity)
   // Leather is Stage II (Hide slide); the first backpack is woven from string and Inert Matter.
@@ -122,6 +133,7 @@ ServerEvents.recipes(event => {
 
   // ================================================================ Functional Storage (Stage I drawers, Stage II controller)
   event.replaceInput({ output: 'functionalstorage:storage_controller' }, 'minecraft:quartz_block', WF('flux_coil'))
+  event.replaceInput({ output: 'functionalstorage:configuration_tool' }, 'minecraft:emerald', 'minecraft:lapis_lazuli')
 
   // ================================================================ Advanced Peripherals: no chunk loading outside Rift Links
   event.remove({ output: 'advancedperipherals:chunk_controller' })

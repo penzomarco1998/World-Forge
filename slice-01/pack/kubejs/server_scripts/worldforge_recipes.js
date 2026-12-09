@@ -36,7 +36,7 @@ ServerEvents.recipes(event => {
   ;['iron', 'copper'].forEach(m => {
     event.custom({ type: 'create:splashing',
       ingredients: [{ item: `create:crushed_raw_${m}` }],
-      results: [{ id: `minecraft:${m}_nugget`, count: 9 }] })
+      results: [{ id: m === 'copper' ? 'create:copper_nugget' : `minecraft:${m}_nugget`, count: 9 }] })
   })
 
   // ---------------------------------------------------------------- crafting
