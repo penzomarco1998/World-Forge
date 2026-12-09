@@ -19,6 +19,11 @@ ServerEvents.recipes(event => {
   ;['create:empty_blaze_burner', 'create:blaze_cake', 'create:blaze_cake_base'].forEach(id => event.remove({ output: id }))
   event.remove({ type: 'create:filling', output: 'create:blaze_cake' })
 
+  // Forged Stone is the pack's stone: recipes that ask for cobblestone or stone by item id take it instead
+  // (levers, pistons, observers, repeaters, Sophisticated Storage barrels...). Found by the reachability audit.
+  event.replaceInput({ input: 'minecraft:cobblestone' }, 'minecraft:cobblestone', WF('forged_stone'))
+  event.replaceInput({ input: 'minecraft:stone' }, 'minecraft:stone', WF('forged_stone'))
+
   // ---------------------------------------------------------------- machines (crafting)
   event.shaped(M('lode_smelter'), ['FFF', 'FKF', 'CBC'], { F: WF('forged_stone'), K: 'minecraft:furnace', C: WF('flux_coil'), B: 'minecraft:iron_block' })
   event.shaped(M('fractional_tower'), ['CPC', 'KTK', 'CPC'], { C: WF('flux_coil'), P: 'create:fluid_pipe', K: 'create:copper_casing', T: 'create:fluid_tank' })

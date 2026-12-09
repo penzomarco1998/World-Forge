@@ -272,32 +272,37 @@ for (let k of Object.keys(WF_FRAGMENTS)) {
 }
 
 // Travel: sneak + use the Rift Anchor (key inside, fragment open); use a Return Anchor to come home.
-BlockEvents.rightClicked(event => {
-  let { block, player, server } = event
-  if (!player || event.hand != 'MAIN_HAND') return
+// wfRiftTravel returns the status text shown to the player (null = travelled).
+function wfRiftTravel(server, player, block) {
   let id = String(block.id)
   if (id == 'worldforge:return_anchor') {
     let p = (server.persistentData.getString('wf_anchor_pos') || '').split(',')
-    let pos = p.length == 3 ? `${Number(p[0]) + 0.5} ${Number(p[1]) + 1} ${Number(p[2]) + 0.5}` : '~ ~ ~'
-    if (p.length != 3) { let s = server.overworld().sharedSpawnPos; pos = `${s.x} ${s.y} ${s.z}` }
+    let pos
+    if (p.length == 3) pos = `${Number(p[0]) + 0.5} ${Number(p[1]) + 1} ${Number(p[2]) + 0.5}`
+    else { let s = server.overworld().sharedSpawnPos; pos = `${s.x} ${s.y} ${s.z}` }
     server.runCommandSilent(`execute in minecraft:overworld run tp ${player.username} ${pos}`)
-    event.cancel(); return
+    return null
   }
-  if (id != 'custommachinery:custom_machine_block' || !player.isShiftKeyDown()) return
-  let be = block.entity
-  if (!be || String(be.getId ? be.getId() : '') != 'worldforge:rift_anchor') return
-  let key = String(be.getComponentManager ? '' : '')
-  let stack = null
-  try { stack = be.getComponentManager().getComponentHandler('custommachinery:item').get().getComponentForID('key').get().getItemStack() } catch (e) { stack = null }
-  let k = stack ? wfFragByKey(String(stack.id)) : null
-  if (!k) { player.setStatusMessage(Text.of('Put an Attuned Rift Key in the Anchor').color(0xAA88FF)); event.cancel(); return }
-  if (!wfFragOpen(server, k)) { player.setStatusMessage(Text.of(`${WF_FRAGMENTS[k].name} is not open yet`).color(0xAA88FF)); event.cancel(); return }
+  let m = CustomMachine.of(block)
+  if (!m || String(m.getId()) != 'worldforge:rift_anchor') return 'skip'
+  let k = wfFragByKey(String(m.getItemStored('key').id))
+  if (!k) return 'Put an Attuned Rift Key in the Anchor'
+  if (!wfFragOpen(server, k)) return `${WF_FRAGMENTS[k].name} is not open yet`
   server.persistentData.putString('wf_anchor_pos', `${block.x},${block.y},${block.z}`)
   server.runCommandSilent(`execute in ${WF_FRAGMENTS[k].dim} run tp ${player.username} 0.5 61 2.5`)
   wfTellLore(server, player, k)
+  return null
+}
+BlockEvents.rightClicked(event => {
+  let { block, player, server } = event
+  if (!player || String(event.hand) != 'MAIN_HAND') return
+  let id = String(block.id)
+  if (id != 'worldforge:return_anchor' && !(id == 'custommachinery:custom_machine_block' && player.isShiftKeyDown())) return
+  let msg = wfRiftTravel(server, player, block)
+  if (msg == 'skip') return
+  if (msg) player.setStatusMessage(Text.of(msg).color(0xAA88FF))
   event.cancel()
 })
-
 
 // Ashen Field: an endless storm (fragments share the overworld's weather, so it is scripted).
 function wfFragmentWeather(server) {
