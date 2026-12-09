@@ -1,0 +1,40 @@
+{
+  "name": "Flux Turbine",
+  "appearance": {
+    "block": "minecraft:blast_furnace"
+  },
+  "tooltips": [
+    "Burns Void Flux to make rotation.",
+    "Every mB you burn is a mB you don't build with."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "mode": "input",
+      "capacity": 4000
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "x": 30,
+      "y": 20
+    }
+  ]
+}

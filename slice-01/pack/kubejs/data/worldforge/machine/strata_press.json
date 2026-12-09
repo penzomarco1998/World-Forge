@@ -1,0 +1,84 @@
+{
+  "name": "Strata Press",
+  "appearance": {
+    "block": "minecraft:lodestone"
+  },
+  "tooltips": [
+    "Presses Inert Matter into strata.",
+    "Needs rotation (64 RPM). Faster with more."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in1",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "in2",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "fluid",
+      "mode": "input",
+      "capacity": 4000
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out1",
+      "mode": "output"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "out2",
+      "mode": "output"
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in1",
+      "x": 30,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "in2",
+      "x": 48,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "fluid",
+      "x": 8,
+      "y": 20
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out1",
+      "x": 116,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out2",
+      "x": 134,
+      "y": 26
+    }
+  ]
+}

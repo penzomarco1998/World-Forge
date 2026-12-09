@@ -1,0 +1,61 @@
+{
+  "name": "Forge Core",
+  "appearance": {
+    "block": "minecraft:beacon"
+  },
+  "tooltips": [
+    "The heart of the station. Dark.",
+    "Feed it sustained supply to advance a Forge stage."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:contraption",
+      "stress_impact": 0
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "a",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "b",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "c",
+      "mode": "input"
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "a",
+      "x": 30,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "b",
+      "x": 48,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "c",
+      "x": 66,
+      "y": 26
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Void Collector",
+  "appearance": {
+    "block": "minecraft:respawn_anchor"
+  },
+  "tooltips": [
+    "Draws Void Flux from open void.",
+    "More open air around and below = more Flux.",
+    "Will not run within 4 blocks of another Collector."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "mode": "output",
+      "capacity": 8000
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:fluid",
+      "id": "flux",
+      "x": 120,
+      "y": 20
+    }
+  ]
+}

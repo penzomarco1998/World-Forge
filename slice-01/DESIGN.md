@@ -1,0 +1,182 @@
+# World Forge — Slice 01: Starting station + Stage 0–I
+
+First playable slice (target: the first ~12 hours, Stage 0 Wake and Stage I Crust).
+Everything marked **[GUESS]** is my call where the design doc is silent. Everything marked **[SPIKE]** depends on a mod behaving the way I expect and must be load-tested before more content is built on it.
+
+## How to use these files
+- `pack/` drops into the instance root: `config/skyblockbuilder/` (station template), `config/ftbquests/quests/chapters/` (the chapter), `kubejs/` (registry, recipes, world rules, Custom Machinery machines, functions).
+- Mods this slice assumes: Create 6, Custom Machinery + Custom Machinery Create, KubeJS 7 (+ FTB XMod Compat for stage tasks), FTB Quests/Library/Teams, Skyblock Builder, Sophisticated Storage, Tom's Simple Storage.
+- `tools/` regenerates the outputs (`pip install nbtlib`):
+  - `build_station.py` → station `.nbt`; `preview_station.py` prints its top-down map.
+  - `build_quests.py` → chapter `.snbt` (quest text is edited there).
+  - `gen_machines.py` → Custom Machinery machine JSON.
+- Versions the prototype thread ran its headless test on (2026-12-09): NeoForge 21.1.268, Create 6.0.10, Custom Machinery 0.10.79, CM Create 1.2.7, KubeJS 2101.7.2-build.381. Pin these.
+- This slice itself has not been loaded in a game yet. JS passes a syntax check, JSON parses, the NBT round-trips.
+
+---
+
+## 1. Pillar decisions this slice takes
+
+| Risk from the review | What this slice does | Status |
+|---|---|---|
+| Free Create power | Water wheel, large water wheel, windmill bearing, steam engine recipes removed. Hand crank kept (Stage 0 tutorial only, it can't run unattended). Flux Turbine is the only real SU source. | **Decided by Marco 2026-12-09** |
+| Mob farms under dusk | Natural spawning off (`doMobSpawning false`, decided by Marco 2026-12-09). Mobs exist only when the factory makes them: a **Specimen Vat** turns Life-line inputs into a mob and spawns it next to the machine, where the player's own killing setup (Create crushing wheels, deployers) harvests the drops. See section 7. | **Decided** |
+| Infinite water | `waterSourceConversion false` (plus doInsomnia, doTraderSpawning, doPatrolSpawning false). Placing kelp, sugar cane, bamboo, cactus and saplings is blocked. No pre-placed water source blocks. Water only from the Condensation Tap or the Flux Dew route. | **[GUESS]** |
+| Automatable tree | No real tree. The Station Planter is a pre-placed machine that makes logs slowly and has no crafting recipe, so it can't be copied. No saplings exist. | **[GUESS]** |
+| Collector spam | Collectors refuse to run if another Collector is within 4 blocks (9×5×9 box). Output scales with open air below/around. Growth comes from building out into the void, later from upgrades. | **[GUESS]** + **[SPIKE]** |
+| Create crushing/washing chains | Cobble→gravel→sand, gravel/sand washing, and milling of stone removed. Create crushing is used once: Lode → crushed metal. | done in script |
+| Starting food | Hydroponic Beds are pre-placed machines, slow, no recipe. Food only, not a production source. | **[GUESS]** |
+
+## 2. The starting station
+
+17 × 17 deck plus a 3 × 3 Collector overhang (structure 22 × 7 × 19), floating at the Skyblock Builder island height. Built from custom decorative blocks (vanilla textures, drop only themselves, used by no recipe) so tearing the station apart gives nothing useful.
+
+Top-down map, generated from the actual structure file by `tools/preview_station.py` (north is up, the void is east):
+
+```
+. . . . . . . . . . . . . . . . . . . . . .
+. * = = = = = = = = = = = = = = = * . . . .
+. =           b b b b b           # . . . .
+. =           b b b b b           # . . . .
+. =           b b b b b           # # # # .
+. =               !             x * # C # .
+. =                               # # # # .
+. = b b b     * d d d *           # . . . .
+. = b b b     d d d d d   b b b b # . . . .
+. = b b b !   d d O d d ! b b b b * . . . .
+. = b b b     d d d d d   b b b b # . . . .
+. = b b b     * d d d *   b b b b # . . . .
+. =                               # . . . .
+. = H H H               b b b b b * . . . .
+. =                   ! b b b b b # . . . .
+. = P   W         @     b b b b b # . . . .
+. =       s s s s T w c b b b b b # . . . .
+. * = = = = = = = = = = = = = = = * . . . .
+. . . . . . . . . . . . . . . . . . . . . .
+```
+Legend: `#` trim, blank = plating, `=` railing, `*` station light (unlit), `d` Forge dais, `O` Forge Core, `b` module bay frames (north AIR, west LIFE, east FLOW, south-east CRUST), `!` bay signs, `C` Seed Collector on the east overhang, `x` hand crank on the Flux Condenser, `H` Hydroponic Beds, `P` Station Planter, `W` Condensation Tap, `s` storage barrels, `T` operator terminal (lectern), `w` crafting table, `c` Operator Locker (kit), `@` spawn. Corner pylons are 4 high with a light on top.
+
+**Working at start**
+- **Seed Collector** on a 3×3 overhang off the east edge, open void below and on three sides. Produces Void Flux into its own tank.
+- **Flux Condenser** beside it with a **hand crank** already attached.
+- **Condensation Tap**: 10 mB/s water (600 mB/min), 4 buckets buffer. Aligned with the resource audit thread.
+- **3 Hydroponic Beds**: one wheat, carrot, potato item every 60 s each. **[GUESS]**
+- **Station Planter**: 1 oak log every 45 s. **[GUESS]**
+- 4 Sophisticated Storage barrels, a crafting table, the **Operator Locker** (starter kit, below).
+- **Station lights** (unlit). They switch on when Stage 0 completes.
+
+**Visible goals (dark from minute one)**
+- **Forge Core** on a 5×5 dais in the middle.
+- Four **module bays** (Crust, Flow, Air, Life): empty 4×3 floor frames with an "OFFLINE" frame block and a sign. Crust bay is next to the spawn, so it reads as "next".
+- East edge has no railing: the obvious way to grow is out into the void, which is also where Collectors want to be.
+
+**Operator Locker (starter kit)** **[GUESS]**
+| Item | Qty | Why |
+|---|---|---|
+| create:shaft | 24 | first kinetic network |
+| create:cogwheel / large_cogwheel | 8 / 4 | speed changes |
+| create:gearbox | 2 | |
+| create:mechanical_press + create:basin | 1 + 1 | Mote → Inert Matter compacting |
+| create:fluid_pipe / mechanical_pump / fluid_tank | 16 / 1 / 1 | Flux plumbing |
+| create:andesite_casing | 2 | one for the Turbine, one for the Strata Press |
+| create:andesite_alloy | 16 | |
+| copper ingot / iron ingot / iron block | 16 / 8 / 1 | enough for Turbine, 1 Collector, Strata Press, then the web takes over |
+| create:wrench, create:goggles | 1 each | |
+| minecraft:dried_kelp | 18 | first belts before the Life seed exists (aligned with the audit) |
+| bread | 16 | |
+
+## 3. Stage 0–I resource graph and numbers
+
+All rates assume 64 RPM unless noted; Custom Machinery recipes use `scaling: true`, so 128 RPM runs twice as fast.
+
+```
+Void (exposure) ─► Collector ─► Void Flux ─┬─► Flux Condenser ─► Void Mote ─► compacting ─► Inert Matter
+                                           ├─► Flux Turbine ─► SU (everything kinetic)
+                                           └─► mixing w/ Inert Matter ─► Water (expensive "Flux Dew")
+Inert Matter ─► Strata Press ─┬─► Forged Stone + Dross
+                              ├─► Andesite            (Create andesite alloy)
+                              ├─► Ferrous Lode  (+ Flux) ─► crushing ─► crushed iron (+ Dross) ─► iron
+                              └─► Cupric Lode   (+ Water)─► crushing ─► crushed copper (+ Dross) ─► copper
+Dross + Water ─► Cultivation Planter (seed Life) ─► Biomass ─► kelp / string / slime (with Culture Slides)
+                                                        └─► compacting ─► Biofuel (furnace + campfire heat)
+```
+
+| Machine | Recipe | Time | Power | Notes |
+|---|---|---|---|---|
+| Void Collector | → 15 / 30 / 50 mB Flux per second | 1 s | none | band by air blocks in a 7×3×7 box (floor layer to one above the machine, 147 blocks): <100, ≥100, ≥110. Solid floor ≈97 air → 15; overhang/thin walkway → 50; the station's own Collector ≈121 → 50. Idle if another Collector within 4 blocks (NBT-filtered, so other machines don't count; confirmed against CM source). **[GUESS] thresholds** |
+| Flux Condenser | 100 mB Flux → 1 Void Mote | 2 s | 32 RPM, 4 SU/RPM | hand crank can run it |
+| Create compacting | 2 Void Mote → 1 Inert Matter | Create default | press | |
+| Flux Turbine | 25 mB/s Flux → 64 RPM, 16 SU/RPM (1024 SU) | 1 s | outputs | Turbine Stator upgrade in place: +50% speed per stator, max 2 **[SPIKE: CM upgrades]** |
+| Strata Press | 4 Inert Matter → 3 Forged Stone + 1 Dross | 5 s | 64 RPM, 8 SU/RPM | |
+| Strata Press | 2 Forged Stone + 1 Inert Matter → 2 Andesite | 5 s | same | |
+| Strata Press | 2 Forged Stone + 2 Inert Matter + 100 mB Flux → 1 Ferrous Lode | 10 s | same | |
+| Strata Press | 2 Forged Stone + 1 Inert Matter + 250 mB Water → 1 Cupric Lode | 10 s | same | water is the Stage I squeeze |
+| Create crushing | Ferrous Lode → 2 crushed raw iron + 50% Dross | | | the only crushing step |
+| Create crushing | Cupric Lode → 2 crushed raw copper + 50% Dross | | | |
+| Create mixing | 1000 mB Flux + 1 Inert Matter → 250 mB Water | | | 2nd water route, expensive by design **[GUESS]** |
+| Cultivation Planter | 1 Dross + 250 mB Water → 2 Biomass | 10 s | 32 RPM | runs when no slide/biomass match |
+| Cultivation Planter | 1 Dross + 1 Biomass + 250 mB Water + slide (1 durability) → 2 kelp / 1 string / 1 slimeball | 10 s | 32 RPM | Culture Slides wear out (64 uses) **[GUESS]** |
+| Create compacting | 4 Biomass → 1 Biofuel | | | Biofuel burns 1600 ticks (8 items) |
+
+**Stage I Forge requirement** **[GUESS]**: every 30 s cycle the Core takes 6 Forged Stone + 1 Ferrous Lode + 1 Cupric Lode and needs 32 RPM. 20 back-to-back cycles (10 minutes) complete the stage. A gap of more than 7 s between cycles resets the streak.
+Sustained demand: 12 Forged Stone, 2 Ferrous, 2 Cupric per minute → about 33 Inert Matter/min → about 6.7 B/min of Flux (112 mB/s, ~75% of 3 Collectors at 50 mB/s, per Marco's Forge tuning rule), plus ~1.5 B/min for the Turbine. That needs 3 well-exposed Collectors, which forces the player to build platforms out into the void, and the single Strata Press needs ~128 RPM to keep up (first Turbine Stator). Water: 500 mB/min for Cupric, the Tap gives 600, and the Planter wants some too. Tight on purpose: Flux Dew covers the gap at a cost, and it foreshadows Flow.
+
+## 4. Quest chapter: "Wake & Crust" (24 quests)
+
+No fetch quests: every task is "make it", "build it" or "run it". Rewards are small and never skip a step. Lore voice: the station's log, addressed to "Operator".
+
+**Stage 0 — Wake (0–3 h)**
+1. **Operator, wake up** (checkmark) — premise, the void, the dark Core.
+2. **What's still running** (observe the Seed Collector) — Flux, exposure explained.
+3. **Turn the crank** — 8 Void Motes. Reward: 8 bread.
+4. **Matter from nothing** — 4 Inert Matter (press + basin, crank-powered).
+5. **Flux Coil** — 4 Flux Coils.
+6. **Flux Turbine** — craft one. Reward: 8 fluid pipes.
+7. **Station power restored** — stage task `wf_turbine_online` (set the first time a Turbine runs). Reward: lights turn on (command).
+8. **Let it run** — 64 Void Motes (only sane with the turbine on the condenser).
+9. **Edge of nothing** — craft a second Void Collector. Description teaches exposure bands and the 4-block spacing rule.
+10. **Strata Press** — place one. Stage 0 complete.
+
+**Stage I — Crust (3–12 h)**
+11. **Forged Stone** — 32 Forged Stone. Dross appears.
+12. **Andesite from strata** — 16 Andesite Alloy.
+13. **Ferrous Lode** — 4 Ferrous Lode.
+14. **The one crusher** — 2 crushing wheels (only Lodes are crushable, said in text).
+15. **First iron** — 16 iron ingots. Reward: 2 Sophisticated Storage barrels.
+15b. **Sorted Storage** — Tom's Simple Storage terminal + connector, re-reciped with Stage I items only (agreed with the resource audit). Reward: 16 cables.
+16. **Cupric Lode** — 4 Cupric Lode (water squeeze introduced).
+17. **Flux Dew** — 1 B of Water from mixing (shows the expensive route).
+18. **Dross has a use** — place a Cultivation Planter.
+19. **Biomass and Biofuel** — 4 Biofuel.
+20. **Culture Slides** — one of each slide.
+21. **Belts at last** — 8 belt connectors (kelp from Life seed).
+22. **Turbine Stator** — install one (anti-spam: grow in place).
+23. **Forge Stage I: Crust** — stage task `wf_stage_1`. Reward: the rock ring forms (command).
+
+## 5. Open questions for Marco
+1. ~~Mob spawning~~: decided (natural off, crafted mobs via Specimen Vat).
+2. ~~Starter kit~~: generous, confirmed.
+3. ~~Stage I Forge~~: 10 minutes sustained, confirmed.
+
+## 6. Spike list (must test in game before building on it)
+1. ~~CM block requirement~~ and ~~machineID key~~ and ~~command source~~: confirmed against CM 1.21 source by the prototype thread (not yet in game). The command runs at the machine's block with no entity, which the Forge function already handles.
+2. CM `command` requirement: what position/source it runs as (the Forge streak function needs the Core's position; I use a marker entity as fallback).
+3. CM machine item in KubeJS crafting output (`custommachinery:custom_machine_item` + machine component id).
+4. CM upgrades (Turbine Stator) on 1.21.1.
+5. KubeJS 7 builder method names (fluid builder, light level, sound type).
+6. Create 6 JSON fluid ingredient format for mixing.
+7. FTB Quests 1.21 SNBT import (text may migrate to lang files on first load; open and re-save in the editor).
+8. Skyblock Builder places structure entities (the core marker) and block entities (locker contents, signs).
+
+## 7. Crafted mobs: the Specimen Vat (decided 2026-12-09, after this slice)
+
+Marco's rule: natural mob spawning is off, but the player can **make mobs in the factory and spawn them to kill**.
+Proposal for when the Life line becomes the focus (first version Stage II, full in Stage IV):
+- **Specimen Template** (item, reusable, wears out like Culture Slides): one per mob kind, crafted from Life-line products. The Hollow Grove fragment later unlocks richer templates.
+- **Specimen Vat** (Custom Machinery): Biomass + Living-line fluid + Flux + template durability → after the grow time, a `custommachinery:command` requirement runs `summon <mob> ~ ~1 ~` at the machine (confirmed: the command runs at the machine's block). The mob gets a tag (`wf_specimen`) and no AI-driven wandering beyond a small pen.
+- The **player builds the kill floor** (crushing wheels, deployers with swords, fans). That's an automation puzzle, not a free farm, because every mob costs inputs.
+- It's a **second route** for mob materials (bone, gunpowder, leather, ender pearls later), next to the Planter route. Each route has its own trade-off: specimens give several drops at once but cost Flux and need a kill floor.
+- Cap: one mob alive per Vat at a time (block/entity check before spawning), so lag stays low and spam isn't worth it.
+- Specimen roster (from the resource audit): spider (string), cow (leather), slime in Stage II; skeleton, creeper, zombie (bone, gunpowder) in Stages III–IV.
+- Anti-free-source rules for crafted mobs (from the resource audit, to script with the Vat): no breeding, no chicken eggs, no wool regrowth after shearing, no slime splitting, no zombie conversion, despawn after ~10 minutes if not killed.
+Not in slice-01 files yet; Stage 0–I needs no mob drops.

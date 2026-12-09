@@ -1,0 +1,24 @@
+{
+  // World Forge starting station. Regenerate the .nbt with tools/build_station.py.
+  "spawns": {
+    "world_forge_station": {
+      // [GUESS] direction key = facing on spawn; the player should face north, toward the Forge Core.
+      "north": [ [ 9, 1, 15 ] ],
+      "south": [],
+      "east": [],
+      "west": []
+    }
+  },
+  "spreads": {},
+  "surroundingBlocks": {},
+  "templates": [
+    {
+      "name": "World Forge Station",
+      "desc": "A dark station in the void. Build a world out of nothing.",
+      "file": "world_forge_station.nbt",
+      "spawns": "world_forge_station",
+      "direction": "south",
+      "offset": [ 0, 0, 0 ]
+    }
+  ]
+}

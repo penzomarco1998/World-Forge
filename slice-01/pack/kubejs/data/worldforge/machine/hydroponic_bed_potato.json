@@ -1,0 +1,34 @@
+{
+  "name": "Hydroponic Bed (Potato)",
+  "appearance": {
+    "block": "minecraft:moss_block"
+  },
+  "tooltips": [
+    "Station life support. Slow. Cannot be rebuilt."
+  ],
+  "components": [
+    {
+      "type": "custommachinery:item",
+      "id": "out",
+      "mode": "output"
+    }
+  ],
+  "gui": [
+    {
+      "type": "custommachinery:progress",
+      "x": 80,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:player_inventory",
+      "x": 8,
+      "y": 84
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "out",
+      "x": 120,
+      "y": 35
+    }
+  ]
+}
