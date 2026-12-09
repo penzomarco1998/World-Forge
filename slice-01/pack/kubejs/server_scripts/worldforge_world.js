@@ -92,7 +92,10 @@ ServerEvents.commandRegistry(event => {
     .then(Commands.literal('ring')
       .then(Commands.argument('stage', Arguments.INTEGER.create(event))
         .executes(ctx => {
-          wfBuildRing(ctx.source.server, Arguments.INTEGER.getResult(ctx, 'stage'))
+          const server = ctx.source.server, stage = Arguments.INTEGER.getResult(ctx, 'stage')
+          // Completed Forge stages: read by worldforge_logic.js (Collector cap, Forge diagnosis).
+          if (stage > server.persistentData.getInt('wf_stage')) server.persistentData.putInt('wf_stage', stage)
+          wfBuildRing(server, stage)
           return 1
         }))))
 })

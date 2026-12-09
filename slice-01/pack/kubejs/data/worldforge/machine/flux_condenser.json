@@ -36,6 +36,11 @@
       "y": 84
     },
     {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
       "type": "custommachinery:fluid",
       "id": "flux",
       "x": 30,

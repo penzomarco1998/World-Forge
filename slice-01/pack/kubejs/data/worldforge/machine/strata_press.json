@@ -30,6 +30,11 @@
     },
     {
       "type": "custommachinery:item",
+      "id": "mold",
+      "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
       "id": "out1",
       "mode": "output"
     },
@@ -51,6 +56,11 @@
       "y": 84
     },
     {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
       "type": "custommachinery:slot",
       "id": "in1",
       "x": 30,
@@ -67,6 +77,12 @@
       "id": "fluid",
       "x": 8,
       "y": 20
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "mold",
+      "x": 39,
+      "y": 50
     },
     {
       "type": "custommachinery:slot",

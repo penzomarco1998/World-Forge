@@ -23,7 +23,9 @@ Everything marked **[GUESS]** is my call where the design doc is silent. Everyth
 | Mob farms under dusk | Natural spawning off (`doMobSpawning false`, decided by Marco 2026-12-09). Mobs exist only when the factory makes them: a **Specimen Vat** turns Life-line inputs into a mob and spawns it next to the machine, where the player's own killing setup (Create crushing wheels, deployers) harvests the drops. See section 7. | **Decided** |
 | Infinite water | `waterSourceConversion false` (plus doInsomnia, doTraderSpawning, doPatrolSpawning false). Placing kelp, sugar cane, bamboo, cactus and saplings is blocked. No pre-placed water source blocks. Water only from the Condensation Tap or the Flux Dew route. | **[GUESS]** |
 | Automatable tree | No real tree. The Station Planter is a pre-placed machine that makes logs slowly and has no crafting recipe, so it can't be copied. No saplings exist. | **[GUESS]** |
-| Collector spam | Collectors refuse to run if another Collector is within 4 blocks (9×5×9 box). Output scales with open air below/around. Growth comes from building out into the void, later from upgrades. | **[GUESS]** + **[SPIKE]** |
+| Collector spam | Collectors stop if another Collector is within 4 blocks (9×5×9 box), and only 2/4/6 run by Forge stage (Stage 0–I / II / III+). Output = exposure band + **Collector Vanes** over open void (+10 mB/s each, 3/6/10 per Collector by tier). Growth is in place: Vanes and Collector Tuners, not copies. | **Decided by Marco 2026-12-09**, spike passed |
+| Forge stockpiling | Each stage cycle needs one **Forge Charge** that is fresh for 60 s after it is made (Stage I: Crust Charge). Stale Charges turn into Dross in the Core. A chest stockpile can't pass a stage. | **Decided by Marco 2026-12-09**, spike passed |
+| Silent idle machines | Checks run at recipe start, so a stopped machine shows the reason as an error (GUI status tooltip, Jade). The Forge Core has a diagnosis recipe that names what it waits for. | **Decided by Marco 2026-12-09**, spike passed |
 | Create crushing/washing chains | Cobble→gravel→sand, gravel/sand washing, and milling of stone removed. Create crushing is used once: Lode → crushed metal. | done in script |
 | Starting food | Hydroponic Beds are pre-placed machines, slow, no recipe. Food only, not a production source. | **[GUESS]** |
 
@@ -103,7 +105,8 @@ Dross + Water ─► Cultivation Planter (seed Life) ─► Biomass ─► kelp 
 
 | Machine | Recipe | Time | Power | Notes |
 |---|---|---|---|---|
-| Void Collector | → 15 / 30 / 50 mB Flux per second | 1 s | none | band by air blocks in a 7×3×7 box (floor layer to one above the machine, 147 blocks): <100, ≥100, ≥110. Solid floor ≈97 air → 15; overhang/thin walkway → 50; the station's own Collector ≈121 → 50. Idle if another Collector within 4 blocks (NBT-filtered, so other machines don't count; confirmed against CM source). **[GUESS] thresholds** |
+| Void Collector | → 15 / 30 / 50 mB Flux per second + 10 mB/s per Vane | 1 s | none | band by open blocks (air or `worldforge:void_transparent`) in a 7×3×7 box (floor layer to one above the machine, 147 blocks): <100, ≥100, ≥110. Solid floor ≈97 → 15; overhang/thin walkway → 50; the station's own Collector ≈121 → 50. **Vanes**: `worldforge:collector_vane` blocks within 3 blocks with 8 open blocks below; a shared Vane counts for the nearer Collector; max 3 / 6 / 10 by tier (1 + Collector Tuners in the tuner slot, 0–2). Errors: another Collector within 4 blocks, stage cap (2/4/6, oldest Collectors keep running), Flux tank full. Scan cached 100 ticks. Logic: `worldforge_logic.js`. **[GUESS] thresholds** |
+| Collector Vane (craft) | 1 iron + 3 Forged Stone + 1 Flux Coil → 1 Vane | | | Mk II/III Tuner recipes come with Stages II/III (Flow product, Storm Charge). **[GUESS]** |
 | Flux Condenser | 100 mB Flux → 1 Void Mote | 2 s | 32 RPM, 4 SU/RPM | hand crank can run it |
 | Create compacting | 2 Void Mote → 1 Inert Matter | Create default | press | |
 | Flux Turbine | 25 mB/s Flux → 64 RPM, 16 SU/RPM (1024 SU) | 1 s | outputs | Turbine Stator upgrade in place: +50% speed per stator, max 2 **[SPIKE: CM upgrades]** |
@@ -113,15 +116,16 @@ Dross + Water ─► Cultivation Planter (seed Life) ─► Biomass ─► kelp 
 | Strata Press | 2 Forged Stone + 1 Inert Matter + 250 mB Water → 1 Cupric Lode | 10 s | same | water is the Stage I squeeze |
 | Create crushing | Ferrous Lode → 2 crushed raw iron + 50% Dross | | | the only crushing step |
 | Create crushing | Cupric Lode → 2 crushed raw copper + 50% Dross | | | |
+| Strata Press | Charge Mold (1 durability) + 2 Forged Stone + 100 mB Flux → 1 **Crust Charge** | 5 s | same | priority 4, only with a mold in the mold slot. Charge stamped with game time (rounded to 10 s) in `minecraft:custom_data` `wf_t`; fresh for 60 s. Press errors "Output slot full" instead of losing a Charge. Mold: 4 Forged Stone + 4 Dross, 256 uses. **[GUESS]** |
 | Create mixing | 1000 mB Flux + 1 Inert Matter → 250 mB Water | | | 2nd water route, expensive by design **[GUESS]** |
 | Cultivation Planter | 1 Dross + 250 mB Water → 2 Biomass | 10 s | 32 RPM | runs when no slide/biomass match |
 | Cultivation Planter | 1 Dross + 1 Biomass + 250 mB Water + slide (1 durability) → 2 kelp / 1 string / 1 slimeball | 10 s | 32 RPM | Culture Slides wear out (64 uses) **[GUESS]** |
 | Create compacting | 4 Biomass → 1 Biofuel | | | Biofuel burns 1600 ticks (8 items) |
 
-**Stage I Forge requirement** **[GUESS]**: every 30 s cycle the Core takes 6 Forged Stone + 1 Ferrous Lode + 1 Cupric Lode and needs 32 RPM. 20 back-to-back cycles (10 minutes) complete the stage. A gap of more than 7 s between cycles resets the streak.
-Sustained demand: 12 Forged Stone, 2 Ferrous, 2 Cupric per minute → about 33 Inert Matter/min → about 6.7 B/min of Flux (112 mB/s, ~75% of 3 Collectors at 50 mB/s, per Marco's Forge tuning rule), plus ~1.5 B/min for the Turbine. That needs 3 well-exposed Collectors, which forces the player to build platforms out into the void, and the single Strata Press needs ~128 RPM to keep up (first Turbine Stator). Water: 500 mB/min for Cupric, the Tap gives 600, and the Planter wants some too. Tight on purpose: Flux Dew covers the gap at a cost, and it foreshadows Flow.
+**Stage I Forge requirement** **[GUESS]**: every 30 s cycle the Core takes 6 Forged Stone + 1 Ferrous Lode + 1 Cupric Lode + **1 fresh Crust Charge** and needs 32 RPM. 20 back-to-back cycles (10 minutes) complete the stage. A gap of more than 7 s between cycles resets the streak. The Charge is checked first: a stale one becomes Dross in the Core's Dross slot (only if there's room) and the cycle doesn't start. A lowest-priority diagnosis recipe shows "Waiting for: …" while inputs are missing and steps aside once the cycle can start.
+Sustained demand: 14 Forged Stone, 2 Ferrous, 2 Cupric, 2 Charges per minute → about 35 Inert Matter/min → about 7.5 B/min of Flux (≈125 mB/s, ~78% of 2 Collectors with 3 Vanes each at 80 mB/s, per Marco's Forge tuning rule), plus ~1.5 B/min for the Turbine (≈150 mB/s total of 160). That forces the player to build Vane platforms out into the void, and the presses need ~128 RPM to keep up (first Turbine Stator). Tight: if playtests show it's too tight, raise Vanes to +12 mB/s before raising the cap. Water: 500 mB/min for Cupric, the Tap gives 600, and the Planter wants some too. Tight on purpose: Flux Dew covers the gap at a cost, and it foreshadows Flow.
 
-## 4. Quest chapter: "Wake & Crust" (24 quests)
+## 4. Quest chapter: "Wake & Crust" (26 quests)
 
 No fetch quests: every task is "make it", "build it" or "run it". Rewards are small and never skip a step. Lore voice: the station's log, addressed to "Operator".
 
@@ -134,7 +138,7 @@ No fetch quests: every task is "make it", "build it" or "run it". Rewards are sm
 6. **Flux Turbine** — craft one. Reward: 8 fluid pipes.
 7. **Station power restored** — stage task `wf_turbine_online` (set the first time a Turbine runs). Reward: lights turn on (command).
 8. **Let it run** — 64 Void Motes (only sane with the turbine on the condenser).
-9. **Edge of nothing** — craft a second Void Collector. Description teaches exposure bands and the 4-block spacing rule.
+9. **Edge of nothing** — craft a second Void Collector. Description teaches exposure bands, the 4-block spacing rule and the 2-Collector limit.
 10. **Strata Press** — place one. Stage 0 complete.
 
 **Stage I — Crust (3–12 h)**
@@ -151,7 +155,9 @@ No fetch quests: every task is "make it", "build it" or "run it". Rewards are sm
 20. **Culture Slides** — one of each slide.
 21. **Belts at last** — 8 belt connectors (kelp from Life seed).
 22. **Turbine Stator** — install one (anti-spam: grow in place).
-23. **Forge Stage I: Crust** — stage task `wf_stage_1`. Reward: the rock ring forms (command).
+22b. **Collector Vanes** — 3 Vanes (after First Iron).
+22c. **Crust Charge** — 1 Crust Charge; teaches the 60 s freshness.
+23. **Forge Stage I: Crust** — stage task `wf_stage_1`, now also needs Vanes and Charge. Reward: the rock ring forms (command).
 
 ## 5. Open questions for Marco
 1. ~~Mob spawning~~: decided (natural off, crafted mobs via Specimen Vat).
@@ -167,6 +173,13 @@ No fetch quests: every task is "make it", "build it" or "run it". Rewards are sm
 6. Create 6 JSON fluid ingredient format for mixing.
 7. FTB Quests 1.21 SNBT import (text may migrate to lang files on first load; open and re-save in the editor).
 8. Skyblock Builder places structure entities (the core marker) and block entities (locker contents, signs).
+
+## 6b. Proven on 2026-12-09 (headless spike, `worldforge-spike2-server/RESULTS.md` on Marco's PC)
+- Start-phase function requirements show their text as an error (GUI status, Jade); check-phase (`requireFunctionToStart`) only shows idle. Checks go **before** item inputs (else one item is held during the error).
+- A diagnosis recipe must succeed whenever another recipe could start, or it blocks them. Don't use `resetOnError` with it (hides the message).
+- Charge stamps survive hoppers, funnels and belts and stack per 200-tick window. **Still to confirm in a normal game:** a belt delivering stamped Charges into a chest.
+- Vane counting, shared Vanes and tier-by-item-count work; 10 Collectors ≈ 0.5 ms/tick. Errored machines retry every tick, hence the 100-tick scan cache.
+- **Not yet tested in game:** these slice-01 files themselves. The KubeJS stamp read uses `stack.customData` with a fallback on the item string.
 
 ## 7. Crafted mobs: the Specimen Vat (decided 2026-12-09, after this slice)
 

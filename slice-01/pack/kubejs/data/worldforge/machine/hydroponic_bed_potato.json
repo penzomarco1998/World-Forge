@@ -25,6 +25,11 @@
       "y": 84
     },
     {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
       "type": "custommachinery:slot",
       "id": "out",
       "x": 120,

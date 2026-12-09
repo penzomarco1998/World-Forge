@@ -26,6 +26,20 @@
       "type": "custommachinery:item",
       "id": "c",
       "mode": "input"
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "charge",
+      "mode": "input",
+      "capacity": 4,
+      "whitelist": [
+        "worldforge:crust_charge"
+      ]
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "dross_out",
+      "mode": "output"
     }
   ],
   "gui": [
@@ -38,6 +52,11 @@
       "type": "custommachinery:player_inventory",
       "x": 8,
       "y": 84
+    },
+    {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
     },
     {
       "type": "custommachinery:slot",
@@ -55,6 +74,18 @@
       "type": "custommachinery:slot",
       "id": "c",
       "x": 66,
+      "y": 26
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "charge",
+      "x": 48,
+      "y": 50
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "dross_out",
+      "x": 134,
       "y": 26
     }
   ]

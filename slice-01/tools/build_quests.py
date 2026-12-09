@@ -71,6 +71,7 @@ quest('collector', 2, 0, 'What Still Runs', 'The void is not empty',
        '',
        'The more open air around and below a Collector, the more Flux it pulls: 15, 30 or 50 mB per second.',
        'Two Collectors closer than 4 blocks interfere and stop. Growth means building out, not packing in.',
+       'If a machine stops, its status light (top right of its screen, or Jade) says why.',
        '',
        'Look at the Collector.'],
       [observe('custommachinery:custom_machine_block')], deps=['wake'])
@@ -114,7 +115,8 @@ quest('edge', 12, 1, 'Edge of Nothing', 'Build outward',
       ['One Collector will not feed a Forge. Build a platform out into the void and place a second Collector there.',
        '',
        '&eExposure&r: open air in a 7x3x7 box around it, from the floor layer up. Overhangs and thin walkways beat solid floor.',
-       '&eSpacing&r: at least 4 blocks from any other Collector.'],
+       '&eSpacing&r: at least 4 blocks from any other Collector.',
+       '&eLimit&r: 2 Collectors until the Crust stage is done (4 in Flow, 6 after). Grow them with Vanes instead.'],
       [machine('void_collector')], deps=['power'])
 
 quest('strata_press', 14, 0, 'Strata Press', 'Stage 0 complete',
@@ -194,14 +196,27 @@ quest('stator', 24, 0, 'Turbine Stator', 'Grow in place',
        'A &5Turbine Stator&r in a Turbine raises its speed by half. Two fit.'],
       [item('worldforge:turbine_stator')], deps=['iron', 'cupric'])
 
-quest('forge1', 27, 1, 'Forge Stage I: Crust', 'Sustain it',
-      ['Feed the &6Forge Core&r every 30 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r, at 32 RPM.',
+quest('vane', 26, -1, 'Collector Vanes', 'Reach into the void',
+      ['A &5Collector Vane&r within 3 blocks of a Collector adds &e10 mB/s&r, if there are 8 blocks of open void under it.',
+       'A Mk I Collector uses up to 3 Vanes. A Vane between two Collectors counts for the nearer one only.',
+       '',
+       'Two Collectors with 3 Vanes each make 160 mB/s: enough for the Crust stage. Later Tuners raise the limit to 6 and 10.'],
+      [item('worldforge:collector_vane', 3)], deps=['iron'])
+
+quest('charge', 26, 3, 'Crust Charge', 'Still warm from the void',
+      ['The Forge only takes matter that was just made. A &6Charge Mold&r in a Strata Press turns 2 Forged Stone + 100 mB Flux into a &6Crust Charge&r.',
+       '',
+       'A Charge stays fresh for &e60 seconds&r. The Core turns stale ones into Dross. Make them while the Forge runs, not before.'],
+      [item('worldforge:crust_charge', 1)], deps=['forged_stone', 'cupric'])
+
+quest('forge1', 28, 1, 'Forge Stage I: Crust', 'Sustain it',
+      ['Feed the &6Forge Core&r every 30 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r and &61 fresh Crust Charge&r, at 32 RPM.',
        '',
        'It needs &e20 cycles in a row&r (10 minutes). If a cycle starts more than 7 seconds late, the count starts over.',
-       'You cannot stockpile your way through this. Build the line, then watch it run.',
+       'You cannot stockpile your way through this: Charges go stale in a minute. Build the line, then watch it run.',
        '',
        'When it holds, the Forge will shape the first ground around the station.'],
-      [stage('wf_stage_1')], deps=['stator', 'belts', 'dew'], shape='gear', size=2.5)
+      [stage('wf_stage_1')], deps=['stator', 'belts', 'dew', 'vane', 'charge'], shape='gear', size=2.5)
 
 chapter = {
     'id': qid('chapter/wake_and_crust'),

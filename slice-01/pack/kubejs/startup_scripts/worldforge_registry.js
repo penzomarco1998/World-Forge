@@ -31,6 +31,17 @@ StartupEvents.registry('item', event => {
 
   // Upgrades
   item('turbine_stator', 'Turbine Stator', 'minecraft:item/iron_ingot', 0xB07CFF).maxStackSize(2)
+  // Collector tier, upgraded in place: 0 Tuners = Mk I (3 Vanes), 1 = Mk II (6), 2 = Mk III (10).
+  // No recipe in this slice: Stage II adds Mk II (needs a Flow product), Stage III adds Mk III (Storm Charge).
+  item('collector_tuner', 'Collector Tuner', 'minecraft:item/echo_shard', 0x8A5CFF).maxStackSize(2)
+
+  // Forge Charges: Forge-only items, fresh for 60 s after they are made (stamp written by
+  // worldforge_logic.js). The Core refuses stale ones and turns them into Dross.
+  item('crust_charge', 'Crust Charge', 'minecraft:item/amethyst_shard', 0xC98A4A)
+    .tooltip(Text.of('Fresh for 60 s after it is made. The Forge Core only takes fresh Charges.').gray())
+  // Reusable catalyst for the Strata Press Charge recipe (wears out like Culture Slides).
+  event.create('worldforge:charge_mold').displayName('Charge Mold').texture('minecraft:item/brick')
+    .color(0, 0xC98A4A).maxDamage(256).unstackable()
 })
 
 StartupEvents.registry('block', event => {
@@ -55,6 +66,15 @@ StartupEvents.registry('block', event => {
   event.create('worldforge:barren_rock').displayName('Barren Rock')
     .soundType('stone').hardness(1.5).tagBlock('minecraft:mineable/pickaxe')
     .textureAll('minecraft:block/tuff').noDrops()
+    .tagBlock('worldforge:void_transparent') // stage terrain never lowers Collector output (design s7)
+
+  // Collector Vane: placed within 3 blocks of a Collector, over open void, adds Flux (see worldforge_logic.js).
+  // Tagged void_transparent so it never lowers a Collector's exposure band.
+  event.create('worldforge:collector_vane').displayName('Collector Vane')
+    .soundType('metal').hardness(2.0).resistance(6.0).requiresTool(true)
+    .tagBlock('minecraft:mineable/pickaxe').tagBlock('worldforge:collector_vane')
+    .tagBlock('worldforge:void_transparent')
+    .textureAll('minecraft:block/amethyst_block').notSolid()
 
   // Forged Stone is placeable and acts as the pack's "stone" for tools and furnaces (tags in server script).
   event.create('worldforge:forged_stone').displayName('Forged Stone')

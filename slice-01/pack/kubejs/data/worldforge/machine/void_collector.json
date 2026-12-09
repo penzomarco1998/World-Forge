@@ -6,6 +6,7 @@
   "tooltips": [
     "Draws Void Flux from open void.",
     "More open air around and below = more Flux.",
+    "Collector Vanes over open void within 3 blocks add more.",
     "Will not run within 4 blocks of another Collector."
   ],
   "components": [
@@ -14,6 +15,15 @@
       "id": "flux",
       "mode": "output",
       "capacity": 8000
+    },
+    {
+      "type": "custommachinery:item",
+      "id": "tuner",
+      "mode": "input",
+      "capacity": 2,
+      "whitelist": [
+        "worldforge:collector_tuner"
+      ]
     }
   ],
   "gui": [
@@ -28,10 +38,34 @@
       "y": 84
     },
     {
+      "type": "custommachinery:status",
+      "x": 156,
+      "y": 6
+    },
+    {
       "type": "custommachinery:fluid",
       "id": "flux",
       "x": 120,
       "y": 20
+    },
+    {
+      "type": "custommachinery:slot",
+      "id": "tuner",
+      "x": 30,
+      "y": 35
+    },
+    {
+      "type": "custommachinery:bar",
+      "id": "vanes",
+      "x": 60,
+      "y": 20,
+      "width": 10,
+      "height": 52,
+      "min": 0,
+      "max": 10,
+      "tooltips": [
+        "Vanes counted (max 3 / 6 / 10 by tier)"
+      ]
     }
   ]
 }

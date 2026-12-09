@@ -63,6 +63,11 @@ ServerEvents.recipes(event => {
   event.shaped(WF('culture_slide_fibrous'), ['MPM', 'WWW'], { M: WF('void_mote'), P: '#minecraft:planks', W: 'minecraft:wheat' })
   event.shaped(WF('culture_slide_gelatinous'), ['MPM', 'BTB'], { M: WF('void_mote'), P: '#minecraft:planks', B: WF('biomass'), T: 'minecraft:potato' })
 
+  // Collector Vane (Stage I cost; Mk II/III Tuners add other lines' products later). [GUESS] numbers.
+  event.shaped(WF('collector_vane'), [' I ', 'FCF', ' F '], {
+    I: 'minecraft:iron_ingot', F: WF('forged_stone'), C: WF('flux_coil') })
+  event.shaped(WF('charge_mold'), ['FDF', 'D D', 'FDF'], { F: WF('forged_stone'), D: WF('dross') })
+
   event.shaped(WF('turbine_stator'), ['ICI', 'CSC', 'ICI'], {
     I: 'minecraft:iron_ingot', C: WF('flux_coil'), S: 'create:shaft' })
 
@@ -109,20 +114,15 @@ ServerEvents.recipes(event => {
   const suOut = (rpm, stress) => ({ type: 'custommachinery:contraption', mode: 'output', speed: rpm, stress: stress })
   const command = cmd => ({ type: 'custommachinery:command', command: cmd, permissionlevel: 2 })
 
-  // Void Collector: exposure bands + spacing rule. [SPIKE] block requirement counting air / machines.
-  // Spacing: CM block filters match block-entity NBT partially, so this counts only Collectors
-  // (itself included, hence "== 1"). Confirmed against CM 1.21 source by the prototype thread.
-  const spacing = { type: 'custommachinery:block', mode: 'input', action: 'check',
-    pos: [-4, -2, -4, 4, 2, 4], filter: ['custommachinery:custom_machine_block{machineID:"worldforge:void_collector"}'],
-    whitelist: true, amount: 1, comparator: '==' }
-  // Exposure: air in a 7x3x7 box from the floor layer up to one above the machine (147 blocks).
-  // Not counting below the floor, so a Collector on a solid floor (~97 air) rates low and
-  // one on an overhang or thin walkway (110+) rates high. [GUESS] thresholds.
-  const airBelow = n => ({ type: 'custommachinery:block', mode: 'input', action: 'check',
-    pos: [-3, -1, -3, 3, 1, 3], filter: ['minecraft:air'], whitelist: true, amount: n, comparator: '>=' })
-  cm('void_collector', 20, [spacing, airBelow(110), fluidOut(WF('void_flux'), 50, 'flux')], { priority: 3 })
-  cm('void_collector', 20, [spacing, airBelow(100), fluidOut(WF('void_flux'), 30, 'flux')], { priority: 2 })
-  cm('void_collector', 20, [spacing, fluidOut(WF('void_flux'), 15, 'flux')], { priority: 1 })
+  // Function requirements (logic in worldforge_logic.js). Phase "start" so a failed check shows
+  // its reason as an error in the GUI and Jade; always listed BEFORE item inputs, so nothing is
+  // taken while the machine is errored (spike 2, 2026-12-09).
+  const fn = (phase, id) => ({ type: 'custommachinery:function', phase: phase, id: id })
+
+  // Void Collector: exposure band (15/30/50 mB/s) + 10 mB/s per Collector Vane over open void,
+  // Vane slots 3/6/10 by tier (Collector Tuners), 4-block spacing and the 2/4/6 stage cap.
+  // One recipe; the amount is worked out at start and added at the end of each 1 s cycle.
+  cm('void_collector', 20, [fn('start', 'wf_collector_start'), fn('end', 'wf_collector_end')])
 
   cm('flux_condenser', 40, [suIn(32, 4), fluidIn(WF('void_flux'), 100, 'flux'), itemOut(WF('void_mote'), 1, 'out')])
 
@@ -138,6 +138,11 @@ ServerEvents.recipes(event => {
     fluidIn(WF('void_flux'), 100, 'fluid'), itemOut(WF('ferrous_lode'), 1, 'out1')], { priority: 3 })
   cm('strata_press', 200, [suIn(64, 8), itemIn(WF('forged_stone'), 2), itemIn(WF('inert_matter'), 1),
     fluidIn('minecraft:water', 250, 'fluid'), itemOut(WF('cupric_lode'), 1, 'out1')], { priority: 3 })
+  // Crust Charge (Forge-only, fresh for 60 s): needs a Charge Mold in the mold slot, so a press
+  // only makes Charges when the player dedicates it. The stamped Charge is added by wf_charge_end.
+  cm('strata_press', 100, [fn('start', 'wf_charge_start'), suIn(64, 8),
+    { type: 'custommachinery:durability', mode: 'input', ingredient: { item: WF('charge_mold') }, amount: 1, slots: 'mold' },
+    itemIn(WF('forged_stone'), 2), fluidIn(WF('void_flux'), 100, 'fluid'), fn('end', 'wf_charge_end')], { priority: 4 })
   // [GUESS] Priority means a press fed with Forged Stone + Inert Matter makes andesite, not more
   // Forged Stone. Players steer it by what they pipe in. Revisit if this feels fiddly.
 
@@ -159,8 +164,13 @@ ServerEvents.recipes(event => {
   cm('station_planter', 900, [itemOut('minecraft:oak_log', 1, 'out')])
   cm('condensation_tap', 20, [fluidOut('minecraft:water', 10, 'water')]) // 10 mB/s, aligned with the resource audit
 
-  // Forge Core, Stage I cycle (tuned to ~75% of 3 Collectors' Flux): 30 s, 6 Forged Stone + 1 Ferrous + 1 Cupric, 32 RPM.
-  // The streak logic lives in data/worldforge/function/forge/cycle.mcfunction.
-  cm('forge_core', 600, [Object.assign(suIn(32, 8), { scaling: false }), itemIn(WF('forged_stone'), 6), itemIn(WF('ferrous_lode'), 1),
-    itemIn(WF('cupric_lode'), 1), command('/function worldforge:forge/cycle_stage1')])
+  // Forge Core, Stage I cycle (tuned to ~75% of supply): 30 s, 6 Forged Stone + 1 Ferrous + 1 Cupric
+  // + 1 fresh Crust Charge, 32 RPM. The Charge check runs first: a stale Charge becomes Dross and
+  // the cycle doesn't start, so a chest stockpile can't pass the stage (decided 2026-12-09).
+  // The streak logic lives in data/worldforge/function/forge/cycle_stage1.mcfunction.
+  cm('forge_core', 600, [fn('start', 'wf_forge_start'), Object.assign(suIn(32, 8), { scaling: false }),
+    itemIn(WF('crust_charge'), 1, 'charge'), itemIn(WF('forged_stone'), 6), itemIn(WF('ferrous_lode'), 1),
+    itemIn(WF('cupric_lode'), 1), command('/function worldforge:forge/cycle_stage1')], { priority: 1 })
+  // Diagnosis: names what the Core is waiting for; steps aside as soon as the cycle could start.
+  cm('forge_core', 1, [fn('start', 'wf_forge_diagnose')], { priority: 0 })
 })

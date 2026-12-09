@@ -47,6 +47,7 @@
 				""
 				"The more open air around and below a Collector, the more Flux it pulls: 15, 30 or 50 mB per second."
 				"Two Collectors closer than 4 blocks interfere and stop. Growth means building out, not packing in."
+				"If a machine stops, its status light (top right of its screen, or Jade) says why."
 				""
 				"Look at the Collector."
 			]
@@ -256,6 +257,7 @@
 				""
 				"&eExposure&r: open air in a 7x3x7 box around it, from the floor layer up. Overhangs and thin walkways beat solid floor."
 				"&eSpacing&r: at least 4 blocks from any other Collector."
+				"&eLimit&r: 2 Collectors until the Crust stage is done (4 in Flow, 6 after). Grow them with Vanes instead."
 			]
 			dependencies: [
 				"EA4DA3F530E860D4"
@@ -698,16 +700,72 @@
 			rewards: [ ]
 		}
 		{
+			id: "9A37731D259FE7AD"
+			x: 26.0d
+			y: -1.0d
+			title: "Collector Vanes"
+			subtitle: "Reach into the void"
+			description: [
+				"A &5Collector Vane&r within 3 blocks of a Collector adds &e10 mB/s&r, if there are 8 blocks of open void under it."
+				"A Mk I Collector uses up to 3 Vanes. A Vane between two Collectors counts for the nearer one only."
+				""
+				"Two Collectors with 3 Vanes each make 160 mB/s: enough for the Crust stage. Later Tuners raise the limit to 6 and 10."
+			]
+			dependencies: [
+				"F9334A583AB1AF64"
+			]
+			tasks: [
+				{
+					id: "573AC184785151C0"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:collector_vane"
+					}
+					count: 3L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "354D3FC0D37689D7"
+			x: 26.0d
+			y: 3.0d
+			title: "Crust Charge"
+			subtitle: "Still warm from the void"
+			description: [
+				"The Forge only takes matter that was just made. A &6Charge Mold&r in a Strata Press turns 2 Forged Stone + 100 mB Flux into a &6Crust Charge&r."
+				""
+				"A Charge stays fresh for &e60 seconds&r. The Core turns stale ones into Dross. Make them while the Forge runs, not before."
+			]
+			dependencies: [
+				"429FFE95D93F1F11"
+				"E9DCA50F554B9B05"
+			]
+			tasks: [
+				{
+					id: "F5CC8ED5C0FA658E"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:crust_charge"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
 			id: "4374F365FE1F6E4E"
-			x: 27.0d
+			x: 28.0d
 			y: 1.0d
 			title: "Forge Stage I: Crust"
 			subtitle: "Sustain it"
 			description: [
-				"Feed the &6Forge Core&r every 30 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r, at 32 RPM."
+				"Feed the &6Forge Core&r every 30 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r and &61 fresh Crust Charge&r, at 32 RPM."
 				""
 				"It needs &e20 cycles in a row&r (10 minutes). If a cycle starts more than 7 seconds late, the count starts over."
-				"You cannot stockpile your way through this. Build the line, then watch it run."
+				"You cannot stockpile your way through this: Charges go stale in a minute. Build the line, then watch it run."
 				""
 				"When it holds, the Forge will shape the first ground around the station."
 			]
@@ -715,6 +773,8 @@
 				"25783D35BC987956"
 				"D99B552C7660F550"
 				"8E349B20C65132B9"
+				"9A37731D259FE7AD"
+				"354D3FC0D37689D7"
 			]
 			shape: "gear"
 			size: 2.5d
