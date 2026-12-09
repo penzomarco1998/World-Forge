@@ -61,7 +61,7 @@ edit `pack/mods.json`, run `tools/resolve_mods.py`, then this script.
 | [FerriteCore](https://modrinth.com/mod/ferrite-core) | 7.0.3-neoforge | both | - | performance: memory |
 | [ImmediatelyFast](https://modrinth.com/mod/immediatelyfast) | 1.6.15+1.21.1-neoforge | client | - | performance: rendering |
 | [Inventory Profiles Next](https://modrinth.com/mod/inventory-profiles-next) | neoforge-1.21.1-2.2.5 | client | - | inventory sorting (early inventory sanity) |
-| [Iris Shaders](https://modrinth.com/mod/iris) | 1.8.12+1.21.1-neoforge | client | - | shader support for watching the formed world; pinned to the build matching Sodium 0.8.13 |
+| [Iris Shaders](https://modrinth.com/mod/iris) | 1.8.14-beta.1+1.21.1-neoforge | client | - | shader support for watching the formed world; 1.8.14-beta.1 is the Iris whose Sodium mixins match Sodium 0.8.13 (1.8.12 crashes joining a world) |
 | [Jade 🔍](https://modrinth.com/mod/jade) | 15.11.0+neoforge | both | - | machine status and idle reasons at a glance |
 | [Just Enough Items (JEI)](https://modrinth.com/mod/jei) | 19.76.1.484 | client | - | recipe viewer: every custom recipe shows up in it |
 | [KubeJS](https://modrinth.com/mod/kubejs) | 2101.7.2-build.381 | both | - | items, fluids, recipes, world logic |

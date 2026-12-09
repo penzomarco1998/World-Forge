@@ -11,7 +11,7 @@ RecipeViewerEvents.removeEntries('item', event => {
     // creative / debug
     'ae2:creative_energy_cell', 'ae2:creative_storage_cell', 'ae2:debug_card',
     'createaddition:creative_energy', 'create_connected:creative_fluid_vessel', 'create:creative_motor', 'create:creative_crate',
-    'create:creative_fluid_tank', 'create:creative_blaze_cake', 'titanium:creative_fe_generator',
+    'create:creative_fluid_tank', 'create:creative_blaze_cake',
     'functionalstorage:creative_vending_upgrade', 'sophisticatedstorage:debug_tool',
     'sophisticatedbackpacks:infinity_upgrade', 'sophisticatedbackpacks:survival_infinity_upgrade',
     'sophisticatedstorage:infinity_upgrade', 'sophisticatedstorage:survival_infinity_upgrade',
