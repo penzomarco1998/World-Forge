@@ -23,7 +23,7 @@ ClientEvents.tick(e => {
     if (gtStep == 70) {
       if (!mc.screen) { console.info('[GUITEST] no screen, skipped'); gtStep = -1; return }
       let k = gtShots++
-      console.info('[GUITEST] screen ' + k + ' = ' + (mc.screen ? String(mc.screen) : 'none'))
+      console.info('[GUITEST] screen ' + k + ' = ' + mc.screen.getTitle().getString())
       GT_Screenshot.grab(mc.gameDirectory, 'guitest_' + k + '.png', mc.getMainRenderTarget(), m => console.info('[GUITEST] shot ' + k))
     }
     if (gtStep == 85) { if (mc.screen) mc.screen.onClose(); gtStep = -1; if (gtShots >= GT_N) gtStep = -1000 }
