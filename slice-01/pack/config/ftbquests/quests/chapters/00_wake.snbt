@@ -1,5 +1,5 @@
 {
-	id: "AD456DBB9BCB8CE6"
+	id: "2D456DBB9BCB8CE6"
 	group: ""
 	order_index: 0
 	filename: "00_wake"
@@ -19,14 +19,14 @@
 			size: 2.0d
 			tasks: [
 				{
-					id: "9A6BCDD55304BAF9"
+					id: "1A6BCDD55304BAF9"
 					type: "checkmark"
 				}
 			]
 			rewards: [ ]
 		}
 		{
-			id: "ACAA8503192B8693"
+			id: "2CAA8503192B8693"
 			x: -2.0d
 			y: -2.0d
 			dependencies: [
@@ -35,7 +35,7 @@
 			shape: "square"
 			tasks: [
 				{
-					id: "BD4C5C286E6AA392"
+					id: "3D4C5C286E6AA392"
 					type: "checkmark"
 				}
 			]
@@ -50,7 +50,7 @@
 			]
 			tasks: [
 				{
-					id: "E88DB6A4EB8994B5"
+					id: "688DB6A4EB8994B5"
 					type: "item"
 					item: {
 						count: 1
@@ -88,7 +88,7 @@
 			]
 			tasks: [
 				{
-					id: "D43DE5E343499355"
+					id: "543DE5E343499355"
 					type: "item"
 					item: {
 						count: 1
@@ -118,7 +118,7 @@
 			]
 			tasks: [
 				{
-					id: "BF388C896E114A1B"
+					id: "3F388C896E114A1B"
 					type: "item"
 					item: {
 						count: 1
@@ -150,7 +150,7 @@
 			rewards: [ ]
 		}
 		{
-			id: "D5B4A14C834ECB5A"
+			id: "55B4A14C834ECB5A"
 			x: 8.0d
 			y: -1.0d
 			dependencies: [
@@ -191,16 +191,16 @@
 			rewards: [ ]
 		}
 		{
-			id: "9D2F0D88DA57F423"
+			id: "1D2F0D88DA57F423"
 			x: 10.0d
 			y: 0.0d
 			dependencies: [
-				"D5B4A14C834ECB5A"
+				"55B4A14C834ECB5A"
 				"2C3977A14C53A27F"
 			]
 			tasks: [
 				{
-					id: "9CF0792FB365C5EA"
+					id: "1CF0792FB365C5EA"
 					type: "item"
 					item: {
 						count: 1
@@ -226,11 +226,11 @@
 			]
 		}
 		{
-			id: "EA4DA3F530E860D4"
+			id: "6A4DA3F530E860D4"
 			x: 12.0d
 			y: 0.0d
 			dependencies: [
-				"9D2F0D88DA57F423"
+				"1D2F0D88DA57F423"
 			]
 			shape: "hexagon"
 			size: 1.5d
@@ -244,11 +244,11 @@
 			rewards: [ ]
 		}
 		{
-			id: "99AD8E3A8FB45E46"
+			id: "19AD8E3A8FB45E46"
 			x: 14.0d
 			y: -1.0d
 			dependencies: [
-				"EA4DA3F530E860D4"
+				"6A4DA3F530E860D4"
 			]
 			tasks: [
 				{
@@ -268,11 +268,11 @@
 			x: 14.0d
 			y: 1.0d
 			dependencies: [
-				"EA4DA3F530E860D4"
+				"6A4DA3F530E860D4"
 			]
 			tasks: [
 				{
-					id: "B216156067C017E8"
+					id: "3216156067C017E8"
 					type: "item"
 					item: {
 						count: 1
@@ -288,18 +288,18 @@
 			rewards: [ ]
 		}
 		{
-			id: "F03990106FB57351"
+			id: "703990106FB57351"
 			x: 16.0d
 			y: 0.0d
 			dependencies: [
-				"99AD8E3A8FB45E46"
+				"19AD8E3A8FB45E46"
 				"4EB120E3B7F1D2C0"
 			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [
 				{
-					id: "9C12BFBFE2A20465"
+					id: "1C12BFBFE2A20465"
 					type: "item"
 					item: {
 						count: 1

@@ -1,5 +1,5 @@
 {
-	id: "980277E0ACCA1A8C"
+	id: "180277E0ACCA1A8C"
 	group: ""
 	order_index: 5
 	filename: "05_genesis"
@@ -15,7 +15,7 @@
 			x: 0.0d
 			y: 0.0d
 			dependencies: [
-				"D46CB4DB608A0931"
+				"546CB4DB608A0931"
 			]
 			shape: "gear"
 			size: 2.0d
@@ -52,7 +52,7 @@
 			]
 			tasks: [
 				{
-					id: "C01252212F7A9593"
+					id: "401252212F7A9593"
 					type: "item"
 					item: {
 						count: 1
@@ -80,7 +80,7 @@
 			rewards: [ ]
 		}
 		{
-			id: "FFADFA3319BB642F"
+			id: "7FADFA3319BB642F"
 			x: 6.0d
 			y: 0.0d
 			dependencies: [
@@ -103,7 +103,7 @@
 			x: 8.0d
 			y: 0.0d
 			dependencies: [
-				"FFADFA3319BB642F"
+				"7FADFA3319BB642F"
 			]
 			shape: "heart"
 			size: 2.0d
@@ -117,7 +117,7 @@
 			rewards: [ ]
 		}
 		{
-			id: "D24526407725E14E"
+			id: "524526407725E14E"
 			x: 10.0d
 			y: 0.0d
 			dependencies: [

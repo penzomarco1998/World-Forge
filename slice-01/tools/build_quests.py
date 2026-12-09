@@ -34,7 +34,11 @@ QDIR = os.path.join(PACK, 'config/ftbquests/quests')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def qid(key):
-    return hashlib.sha1(('worldforge:' + key).encode()).hexdigest()[:16].upper()
+    # FTB Quests parses ids with Long.parseLong(hex): anything from 8000000000000000 up overflows, is read as 0
+    # and silently replaced by a random id on every load (titles, deps and progress then point at nothing).
+    # Clearing the top bit keeps every id a positive long; ids that were already valid do not change.
+    h = int(hashlib.sha1(('worldforge:' + key).encode()).hexdigest()[:16], 16) & 0x7FFFFFFFFFFFFFFF
+    return '%016X' % max(h, 2)
 
 # ---------------------------------------------------------------- tiny SNBT writer
 class D(float): pass      # double
@@ -130,6 +134,13 @@ for k, q in all_quests.items():
             err('%s: machine task without component matching' % k)
     for r in q['rewards']:
         if r['type'] not in REWARD_TYPES: err('%s: reward type %s' % (k, r['type']))
+ids = {}
+for meta, qs in chapters:
+    for o in [meta] + qs + [x for q in qs for x in q['tasks'] + q['rewards']]:
+        i = o['id']
+        if int(i, 16) >= 1 << 63 or int(i, 16) < 2: err('id %s does not fit a positive long' % i)
+        if i in ids: err('duplicate id %s' % i)
+        ids[i] = True
 # cycles + reachability from the root (first quest with no deps in the first chapter)
 roots = [q['_key'] for q in chapters[0][1] if not q['_deps']]
 if len(roots) != 1: err('expected exactly one root quest, got %s' % roots)

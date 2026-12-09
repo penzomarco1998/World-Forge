@@ -11,11 +11,11 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
-			id: "E7EDBD99F5A5B3E1"
+			id: "67EDBD99F5A5B3E1"
 			x: 0.0d
 			y: 0.0d
 			dependencies: [
-				"ACA38EE296561418"
+				"2CA38EE296561418"
 			]
 			shape: "gear"
 			size: 2.0d
@@ -28,11 +28,11 @@
 			rewards: [ ]
 		}
 		{
-			id: "9F6BD20A2AA741F3"
+			id: "1F6BD20A2AA741F3"
 			x: 2.0d
 			y: -1.0d
 			dependencies: [
-				"E7EDBD99F5A5B3E1"
+				"67EDBD99F5A5B3E1"
 			]
 			tasks: [
 				{
@@ -61,15 +61,15 @@
 			rewards: [ ]
 		}
 		{
-			id: "F1292619CFB6AAAD"
+			id: "71292619CFB6AAAD"
 			x: 4.0d
 			y: -1.0d
 			dependencies: [
-				"9F6BD20A2AA741F3"
+				"1F6BD20A2AA741F3"
 			]
 			tasks: [
 				{
-					id: "85E1AF1AD3697AF4"
+					id: "05E1AF1AD3697AF4"
 					type: "item"
 					item: {
 						count: 1
@@ -91,11 +91,11 @@
 			rewards: [ ]
 		}
 		{
-			id: "9ABC0C13C4EE0950"
+			id: "1ABC0C13C4EE0950"
 			x: 6.0d
 			y: -2.0d
 			dependencies: [
-				"F1292619CFB6AAAD"
+				"71292619CFB6AAAD"
 			]
 			tasks: [
 				{
@@ -128,7 +128,7 @@
 			x: 8.0d
 			y: 0.0d
 			dependencies: [
-				"9ABC0C13C4EE0950"
+				"1ABC0C13C4EE0950"
 			]
 			tasks: [
 				{
@@ -145,7 +145,7 @@
 					match_components: "fuzzy"
 				}
 				{
-					id: "B62A6586FC0E4B30"
+					id: "362A6586FC0E4B30"
 					type: "item"
 					item: {
 						count: 1
@@ -161,7 +161,7 @@
 			x: 8.0d
 			y: 2.0d
 			dependencies: [
-				"9ABC0C13C4EE0950"
+				"1ABC0C13C4EE0950"
 			]
 			tasks: [
 				{
@@ -174,7 +174,7 @@
 					count: 1L
 				}
 				{
-					id: "DC01D55B368DDC01"
+					id: "5C01D55B368DDC01"
 					type: "item"
 					item: {
 						count: 1
@@ -206,7 +206,7 @@
 			rewards: [ ]
 		}
 		{
-			id: "D7898F024572F958"
+			id: "57898F024572F958"
 			x: 10.0d
 			y: -1.0d
 			dependencies: [
@@ -226,7 +226,7 @@
 			rewards: [ ]
 		}
 		{
-			id: "BA1A92D367C12023"
+			id: "3A1A92D367C12023"
 			x: 10.0d
 			y: 1.0d
 			dependencies: [
@@ -250,11 +250,11 @@
 			x: 12.0d
 			y: 1.5d
 			dependencies: [
-				"BA1A92D367C12023"
+				"3A1A92D367C12023"
 			]
 			tasks: [
 				{
-					id: "C8B844696B1AA799"
+					id: "48B844696B1AA799"
 					type: "gamestage"
 					stage: "wf_q_forge_4"
 				}
@@ -262,12 +262,12 @@
 			rewards: [ ]
 		}
 		{
-			id: "D46CB4DB608A0931"
+			id: "546CB4DB608A0931"
 			x: 14.0d
 			y: 0.0d
 			dependencies: [
 				"0EE469787371CC7E"
-				"D7898F024572F958"
+				"57898F024572F958"
 				"14359318EC454474"
 				"0D4F577B18C685B3"
 			]
