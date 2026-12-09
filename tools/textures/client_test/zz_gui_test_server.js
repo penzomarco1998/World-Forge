@@ -13,13 +13,19 @@ ServerEvents.tick(e => {
   if (gtT < 0) return
   let t = ++gtT, server = e.server
   try {
+    if (t == 40) { // far chunks must be loaded or fill/setblock silently do nothing
+      server.runCommandSilent(`forceload add ${GX - 4} ${GZ - 6} ${GX + GT_MS.length * 3 + 4} ${GZ + 4}`)
+      server.runCommandSilent('gamemode creative @a')
+      server.runCommandSilent(`tp @a ${GX} ${GY + 3} ${GZ - 2}`)
+      server.runCommandSilent('effect give @a minecraft:slow_falling 600 1 true')
+    }
     if (t == 100) {
       server.runCommandSilent('gamemode creative @a')
       server.runCommandSilent('time set 6000')
       server.runCommandSilent(`fill ${GX - 2} ${GY - 1} ${GZ - 4} ${GX + GT_MS.length * 3 + 2} ${GY - 1} ${GZ + 2} worldforge:station_plating`)
       GT_MS.forEach((m, i) => server.runCommandSilent(`setblock ${GX + i * 3} ${GY} ${GZ} custommachinery:custom_machine_block{machineID:"worldforge:${m}"}`))
       server.runCommandSilent('clear @a')
-      gtLog('setup done')
+      gtLog('setup done, first controller: ' + server.overworld().getBlock(GX, GY, GZ).id)
     }
     // one machine every 160 ticks: tp in front, looking at it; the client opens + shoots when it sees the move
     if (t >= 200 && (t - 200) % 160 == 0) {

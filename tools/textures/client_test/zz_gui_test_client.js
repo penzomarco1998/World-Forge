@@ -22,7 +22,7 @@ ClientEvents.tick(e => {
     }
     if (gtStep == 70) {
       let k = gtShots++
-      console.info('[GUITEST] screen ' + k + ' = ' + (mc.screen ? mc.screen.getClass().getName() : 'none'))
+      console.info('[GUITEST] screen ' + k + ' = ' + (mc.screen ? String(mc.screen) : 'none'))
       GT_Screenshot.grab(mc.gameDirectory, 'guitest_' + k + '.png', mc.getMainRenderTarget(), m => console.info('[GUITEST] shot ' + k))
     }
     if (gtStep == 85) { if (mc.screen) mc.player.closeContainer(); gtStep = -1; if (gtShots >= GT_N) gtStep = -1000 }
