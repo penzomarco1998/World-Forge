@@ -9,7 +9,7 @@ Everything marked **[GUESS]** is my call where the design doc is silent. Everyth
 - Load-tested together (headless server, 2026-12-09) with: FTB Library 2101.1.41, FTB Teams 2101.1.12, FTB Quests 2101.1.41, FTB XMod Compat 21.1.15, Architectury 13.0.12, Skyblock Builder 21.1.39 + LibX 1.21.1-6.0.15, Sophisticated Core 1.21.1-1.5.49.2524 + Storage 1.21.1-1.6.27.2261, Tom's Simple Storage 1.21-2.4.2, Jade 15.11.0.
 - `tools/` regenerates the outputs (`pip install nbtlib`):
   - `build_station.py` → station `.nbt`; `preview_station.py` prints its top-down map.
-  - `build_quests.py` → chapter `.snbt` (quest text is edited there).
+  - `build_quests.py` → the quest book (chapters + lang file); chapter text lives in `quests_early.py`, `quests_late.py`, `quests_mods.py`. See `docs/quests.md`.
   - `gen_machines.py` → Custom Machinery machine JSON.
 - Versions the prototype thread ran its headless test on (2026-12-09): NeoForge 21.1.268, Create 6.0.10, Custom Machinery 0.10.79, CM Create 1.2.7, KubeJS 2101.7.2-build.381. Pin these.
 - Loaded on a headless server on 2026-12-09: clean boot (0 KubeJS errors, 0 Custom Machinery warnings), station spawns, mechanics checked (see 6b). Not yet opened in a game client.

@@ -126,6 +126,7 @@ CustomMachineryEvents.recipeFunction('wf_collector_start', ctx => {
     data.putInt('tier', tier)
     data.putDouble('vanes', counted) // GUI bar
     data.putInt('vanes_found', scan.vanes)
+    if (counted > 0) wfQuestFlag(ctx.block.level.server, 'wf_q_vanes')
     data.putInt('cycle_mb', scan.base + WF_LOGIC.VANE_MB * counted)
   }
   let mb = data.getInt('cycle_mb')
