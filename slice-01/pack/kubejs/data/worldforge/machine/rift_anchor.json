@@ -1,7 +1,10 @@
 {
   "name": "Rift Anchor",
   "appearance": {
-    "block": "minecraft:respawn_anchor"
+    "block": "worldforge:block/machine/rift_anchor",
+    "running": {
+      "block": "worldforge:block/machine/rift_anchor_on"
+    }
   },
   "tooltips": [
     "Opens a World Fragment for its Attuned Rift Key.",

@@ -1,7 +1,10 @@
 {
   "name": "Rift Link (receive)",
   "appearance": {
-    "block": "minecraft:end_portal_frame"
+    "block": "worldforge:block/machine/rift_link_receive",
+    "running": {
+      "block": "worldforge:block/machine/rift_link_receive_on"
+    }
   },
   "tooltips": [
     "Pairs with every Rift Link holding a Rift Key of the same name, in any dimension.",

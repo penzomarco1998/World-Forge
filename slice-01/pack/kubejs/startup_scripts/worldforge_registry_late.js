@@ -1,86 +1,85 @@
 // World Forge — Stages II to V registry (KubeJS 2101, MC 1.21.1 NeoForge).
-// Spec: docs/stages-2-5.md. Placeholder art = tinted vanilla textures (no asset work needed to play).
+// Spec: docs/stages-2-5.md. Art: kubejs/assets/worldforge/textures (tools/textures).
 
 StartupEvents.registry('item', event => {
-  const item = (id, name, tex, tint) => {
-    const b = event.create('worldforge:' + id).displayName(name).texture(tex)
-    if (tint) b.color(0, tint)
-    return b
-  }
-  const worn = (id, name, tex, tint, uses) => event.create('worldforge:' + id).displayName(name)
-    .texture(tex).color(0, tint).maxDamage(uses).unstackable()
+  const item = (id, name) => event.create('worldforge:' + id).displayName(name).texture('worldforge:item/' + id)
+  const worn = (id, name, uses) => event.create('worldforge:' + id).displayName(name)
+    .texture('worldforge:item/' + id).maxDamage(uses).unstackable()
 
   // ---------------------------------------------------------------- Stage II: Flow
-  item('pale_lode', 'Pale Lode', 'minecraft:item/raw_gold', 0xC8CCB8)
-  item('flux_ember', 'Flux Ember', 'minecraft:item/blaze_powder', 0xB05CFF)
-  worn('culture_slide_ligneous', 'Culture Slide: Ligneous', 'minecraft:item/paper', 0x8A6A3A, 64)
-  worn('culture_slide_saccharine', 'Culture Slide: Saccharine', 'minecraft:item/paper', 0x9AD27A, 64)
-  worn('culture_slide_hide', 'Culture Slide: Hide', 'minecraft:item/paper', 0xA0603A, 64)
+  item('pale_lode', 'Pale Lode')
+  item('flux_ember', 'Flux Ember')
+  worn('culture_slide_ligneous', 'Culture Slide: Ligneous', 64)
+  worn('culture_slide_saccharine', 'Culture Slide: Saccharine', 64)
+  worn('culture_slide_hide', 'Culture Slide: Hide', 64)
   // Specimen Templates (Specimen Vat): reusable, wear out. Stage II kinds, then Stage IV kinds.
-  worn('specimen_arachnid', 'Specimen Template: Arachnid', 'minecraft:item/spider_eye', 0xFFFFFF, 16)
-  worn('specimen_bovine', 'Specimen Template: Bovine', 'minecraft:item/leather', 0xFFFFFF, 16)
-  worn('specimen_gelatinous', 'Specimen Template: Gelatinous', 'minecraft:item/slime_ball', 0xFFFFFF, 16)
-  worn('specimen_osseous', 'Specimen Template: Osseous', 'minecraft:item/bone', 0xFFFFFF, 16)
-  worn('specimen_volatile', 'Specimen Template: Volatile', 'minecraft:item/gunpowder', 0xFFFFFF, 16)
-  worn('specimen_rotting', 'Specimen Template: Rotting', 'minecraft:item/rotten_flesh', 0xFFFFFF, 16)
+  worn('specimen_arachnid', 'Specimen Template: Arachnid', 16)
+  worn('specimen_bovine', 'Specimen Template: Bovine', 16)
+  worn('specimen_gelatinous', 'Specimen Template: Gelatinous', 16)
+  worn('specimen_osseous', 'Specimen Template: Osseous', 16)
+  worn('specimen_volatile', 'Specimen Template: Volatile', 16)
+  worn('specimen_rotting', 'Specimen Template: Rotting', 16)
   // Rift keys: one attuned key per fragment (Rift Anchor), plain keys name a Rift Link channel.
-  item('rift_key', 'Rift Key', 'minecraft:item/trial_key', 0x8A5CFF)
-  item('rift_key_shelf', 'Attuned Rift Key: Drowned Shelf', 'minecraft:item/trial_key', 0x3A8CC8).maxStackSize(1)
-  item('rift_key_field', 'Attuned Rift Key: Ashen Field', 'minecraft:item/trial_key', 0xC8A03A).maxStackSize(1)
-  item('rift_key_grove', 'Attuned Rift Key: Hollow Grove', 'minecraft:item/trial_key', 0x5AC85A).maxStackSize(1)
+  item('rift_key', 'Rift Key')
+  item('rift_key_shelf', 'Attuned Rift Key: Drowned Shelf').maxStackSize(1)
+  item('rift_key_field', 'Attuned Rift Key: Ashen Field').maxStackSize(1)
+  item('rift_key_grove', 'Attuned Rift Key: Hollow Grove').maxStackSize(1)
 
   // ---------------------------------------------------------------- Stage III: Air
-  item('storm_charge', 'Storm Charge', 'minecraft:item/prismarine_crystals', 0xE0E8FF)
-  item('cinder', 'Cinder', 'minecraft:item/gunpowder', 0x3A3A3A)
-  item('condenser_fin', 'Condenser Fin', 'minecraft:item/iron_ingot', 0xD8F0FF).maxStackSize(2)
+  item('storm_charge', 'Storm Charge')
+  item('cinder', 'Cinder')
+  item('condenser_fin', 'Condenser Fin').maxStackSize(2)
 
   // ---------------------------------------------------------------- Stage IV: Life
-  item('grove_spore', 'Grove Spore', 'minecraft:item/glow_berries', 0x9AE07A)
-  item('dormant_seed', 'Dormant Seed', 'minecraft:item/pitcher_pod', 0xFFFFFF)
-  item('living_soil', 'Living Soil', 'minecraft:item/clay_ball', 0x4A7A2A)
-  item('resonant_crystal', 'Resonant Crystal', 'minecraft:item/amethyst_shard', 0x60E0D0)
+  item('grove_spore', 'Grove Spore')
+  item('dormant_seed', 'Dormant Seed')
+  item('living_soil', 'Living Soil')
+  item('resonant_crystal', 'Resonant Crystal')
 
   // ---------------------------------------------------------------- Forge Charges (one per stage)
   // Fresh for 60 s after they are made (stamp written by worldforge_logic.js / worldforge_stages.js).
-  item('flow_charge', 'Flow Charge', 'minecraft:item/amethyst_shard', 0x3A8CC8)
-  item('air_charge', 'Air Charge', 'minecraft:item/amethyst_shard', 0xD8F0FF)
-  item('life_charge', 'Life Charge', 'minecraft:item/amethyst_shard', 0x5AC85A)
-  item('genesis_charge', 'Genesis Charge', 'minecraft:item/nether_star', 0xFFE08A)
+  item('flow_charge', 'Flow Charge')
+  item('air_charge', 'Air Charge')
+  item('life_charge', 'Life Charge')
+  item('genesis_charge', 'Genesis Charge')
 })
 
 StartupEvents.registry('block', event => {
-  const deco = (id, name, tex, sound) => event.create('worldforge:' + id).displayName(name)
-    .soundType(sound || 'stone').hardness(1.5).resistance(6.0).texture(tex).noDrops()
+  const deco = (id, name, sound) => event.create('worldforge:' + id).displayName(name)
+    .soundType(sound || 'stone').hardness(1.5).resistance(6.0).texture('worldforge:block/' + id).noDrops()
     .tagBlock('worldforge:void_transparent') // stage/genesis terrain never lowers Collector output
 
   // Fractional Tower section: stacked on the tower controller (1-6) = the tower's height.
   event.create('worldforge:tower_section').displayName('Fractional Tower Section')
     .soundType('metal').hardness(3.0).resistance(6.0).requiresTool(true)
-    .tagBlock('minecraft:mineable/pickaxe').texture('minecraft:block/copper_grate')
+    .tagBlock('minecraft:mineable/pickaxe').texture('worldforge:block/tower_section')
 
   // Fragment-only resource blocks: unbreakable so outposts can't carry them home.
   event.create('worldforge:brine_vent').displayName('Brine Vent').soundType('stone')
-    .hardness(-1).resistance(3600000).texture('minecraft:block/prismarine_bricks').lightLevel(6)
+    .texture('worldforge:block/brine_vent')
+    .hardness(-1).resistance(3600000).lightLevel(6)
   event.create('worldforge:seed_vault').displayName('Seed Vault').soundType('wood')
-    .hardness(-1).resistance(3600000).texture('minecraft:block/chiseled_bookshelf_empty').lightLevel(4)
+    .texture('worldforge:block/seed_vault')
+    .hardness(-1).resistance(3600000).lightLevel(4)
   event.create('worldforge:return_anchor').displayName('Return Anchor').soundType('metal')
-    .hardness(-1).resistance(3600000).texture('minecraft:block/crying_obsidian').lightLevel(10)
+    .texture('worldforge:block/return_anchor')
+    .hardness(-1).resistance(3600000).lightLevel(10)
 
   // Fragment set dressing (no drops).
-  deco('shelf_rock', 'Drowned Shelf Rock', 'minecraft:block/dark_prismarine')
-  deco('ash_drift', 'Ash Drift', 'minecraft:block/basalt_side')
-  deco('scorched_rock', 'Scorched Rock', 'minecraft:block/blackstone')
-  deco('petrified_wood', 'Petrified Wood', 'minecraft:block/stripped_spruce_log', 'wood')
-  deco('petrified_leaves', 'Petrified Canopy', 'minecraft:block/dead_tube_coral_block', 'grass')
+  deco('shelf_rock', 'Drowned Shelf Rock')
+  deco('ash_drift', 'Ash Drift')
+  deco('scorched_rock', 'Scorched Rock')
+  deco('petrified_wood', 'Petrified Wood', 'wood')
+  deco('petrified_leaves', 'Petrified Canopy', 'grass')
 
   // Stage visuals and Genesis terrain (no drops, so the ending never feeds the web).
-  deco('forged_sea', 'Forged Sea', 'minecraft:block/water_still').lightLevel(2)
-  deco('forged_soil', 'Forged Soil', 'minecraft:block/rooted_dirt', 'gravel')
-  deco('forged_moss', 'Forged Moss', 'minecraft:block/moss_block', 'moss')
-  deco('forged_stone_deco', 'Weathered Stone', 'minecraft:block/stone')
-  deco('forged_log', 'Grown Trunk', 'minecraft:block/oak_log', 'wood')
-  deco('forged_leaves', 'Grown Canopy', 'minecraft:block/azalea_leaves', 'grass').notSolid()
-  deco('forged_sand', 'Forged Shore', 'minecraft:block/sand', 'sand')
+  deco('forged_sea', 'Forged Sea').lightLevel(2)
+  deco('forged_soil', 'Forged Soil', 'gravel')
+  deco('forged_moss', 'Forged Moss', 'moss')
+  deco('forged_stone_deco', 'Weathered Stone')
+  deco('forged_log', 'Grown Trunk', 'wood')
+  deco('forged_leaves', 'Grown Canopy', 'grass').notSolid()
+  deco('forged_sand', 'Forged Shore', 'sand')
 })
 
 StartupEvents.registry('fluid', event => {
@@ -106,6 +105,6 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.level.BlockEve
 // Collector Tuners Mk III / Mk IV (Mk II is worldforge:collector_tuner from slice-01). One Tuner sits in
 // the Collector's tuner slot; each Mk is crafted from the one before, so tiers stack in place.
 StartupEvents.registry('item', event => {
-  event.create('worldforge:collector_tuner_storm').displayName('Collector Tuner Mk III').texture('minecraft:item/echo_shard').color(0, 0xE0E8FF).maxStackSize(1)
-  event.create('worldforge:collector_tuner_resonant').displayName('Collector Tuner Mk IV').texture('minecraft:item/echo_shard').color(0, 0x60E0D0).maxStackSize(1)
+  event.create('worldforge:collector_tuner_storm').displayName('Collector Tuner Mk III').texture('worldforge:item/collector_tuner_storm').maxStackSize(1)
+  event.create('worldforge:collector_tuner_resonant').displayName('Collector Tuner Mk IV').texture('worldforge:item/collector_tuner_resonant').maxStackSize(1)
 })

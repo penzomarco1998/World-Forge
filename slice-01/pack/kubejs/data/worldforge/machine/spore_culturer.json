@@ -1,7 +1,10 @@
 {
   "name": "Spore Culturer",
   "appearance": {
-    "block": "minecraft:mushroom_stem"
+    "block": "worldforge:block/machine/spore_culturer",
+    "running": {
+      "block": "worldforge:block/machine/spore_culturer_on"
+    }
   },
   "tooltips": [
     "Cultures Biomass into Spore Acid."

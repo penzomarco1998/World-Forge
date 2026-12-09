@@ -1,7 +1,10 @@
 {
   "name": "Specimen Vat",
   "appearance": {
-    "block": "minecraft:sculk_catalyst"
+    "block": "worldforge:block/machine/specimen_vat",
+    "running": {
+      "block": "worldforge:block/machine/specimen_vat_on"
+    }
   },
   "tooltips": [
     "Grows one specimen from a Template.",

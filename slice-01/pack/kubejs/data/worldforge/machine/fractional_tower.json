@@ -1,7 +1,10 @@
 {
   "name": "Fractional Tower",
   "appearance": {
-    "block": "minecraft:copper_bulb"
+    "block": "worldforge:block/machine/fractional_tower",
+    "running": {
+      "block": "worldforge:block/machine/fractional_tower_on"
+    }
   },
   "tooltips": [
     "Stack Tower Sections on top (1-6).",

@@ -1,7 +1,10 @@
 {
   "name": "Flux Turbine",
   "appearance": {
-    "block": "minecraft:blast_furnace"
+    "block": "worldforge:block/machine/flux_turbine",
+    "running": {
+      "block": "worldforge:block/machine/flux_turbine_on"
+    }
   },
   "tooltips": [
     "Burns Void Flux to make rotation.",

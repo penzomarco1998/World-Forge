@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "ambientocclusion": false, "textures": {"dais": "worldforge:block/formed/dais", "plat_top": "worldforge:block/formed/plat_top", "particle": "worldforge:block/formed/plat_side"}, "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {"up": {"texture": "#dais", "uv": [6.4, 9.6, 9.6, 12.8]}, "down": {"texture": "#plat_top"}}}]}

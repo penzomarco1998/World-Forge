@@ -1,7 +1,10 @@
 {
   "name": "Leaching Vat",
   "appearance": {
-    "block": "minecraft:cauldron"
+    "block": "worldforge:block/machine/leaching_vat",
+    "running": {
+      "block": "worldforge:block/machine/leaching_vat_on"
+    }
   },
   "tooltips": [
     "Leaches Lodes with Brine for rarer minerals.",

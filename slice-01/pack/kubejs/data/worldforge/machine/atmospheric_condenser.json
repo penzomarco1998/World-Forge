@@ -1,7 +1,10 @@
 {
   "name": "Atmospheric Condenser",
   "appearance": {
-    "block": "minecraft:beacon"
+    "block": "worldforge:block/machine/atmospheric_condenser",
+    "running": {
+      "block": "worldforge:block/machine/atmospheric_condenser_on"
+    }
   },
   "tooltips": [
     "Must see the sky.",

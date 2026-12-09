@@ -1,7 +1,10 @@
 {
   "name": "Hydroponic Bed (Potato)",
   "appearance": {
-    "block": "minecraft:moss_block"
+    "block": "worldforge:block/machine/hydroponic_bed_potato",
+    "running": {
+      "block": "worldforge:block/machine/hydroponic_bed_potato_on"
+    }
   },
   "tooltips": [
     "Station life support. Slow. Cannot be rebuilt."

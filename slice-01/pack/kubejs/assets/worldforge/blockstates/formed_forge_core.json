@@ -1,0 +1,739 @@
+{
+ "variants": {
+  "facing=north,piece=0": {
+   "model": "worldforge:block/formed/forge_core/0"
+  },
+  "facing=east,piece=0": {
+   "model": "worldforge:block/formed/forge_core/0",
+   "y": 90
+  },
+  "facing=south,piece=0": {
+   "model": "worldforge:block/formed/forge_core/0",
+   "y": 180
+  },
+  "facing=west,piece=0": {
+   "model": "worldforge:block/formed/forge_core/0",
+   "y": 270
+  },
+  "facing=north,piece=1": {
+   "model": "worldforge:block/formed/forge_core/1"
+  },
+  "facing=east,piece=1": {
+   "model": "worldforge:block/formed/forge_core/1",
+   "y": 90
+  },
+  "facing=south,piece=1": {
+   "model": "worldforge:block/formed/forge_core/1",
+   "y": 180
+  },
+  "facing=west,piece=1": {
+   "model": "worldforge:block/formed/forge_core/1",
+   "y": 270
+  },
+  "facing=north,piece=2": {
+   "model": "worldforge:block/formed/forge_core/2"
+  },
+  "facing=east,piece=2": {
+   "model": "worldforge:block/formed/forge_core/2",
+   "y": 90
+  },
+  "facing=south,piece=2": {
+   "model": "worldforge:block/formed/forge_core/2",
+   "y": 180
+  },
+  "facing=west,piece=2": {
+   "model": "worldforge:block/formed/forge_core/2",
+   "y": 270
+  },
+  "facing=north,piece=3": {
+   "model": "worldforge:block/formed/forge_core/3"
+  },
+  "facing=east,piece=3": {
+   "model": "worldforge:block/formed/forge_core/3",
+   "y": 90
+  },
+  "facing=south,piece=3": {
+   "model": "worldforge:block/formed/forge_core/3",
+   "y": 180
+  },
+  "facing=west,piece=3": {
+   "model": "worldforge:block/formed/forge_core/3",
+   "y": 270
+  },
+  "facing=north,piece=4": {
+   "model": "worldforge:block/formed/forge_core/4"
+  },
+  "facing=east,piece=4": {
+   "model": "worldforge:block/formed/forge_core/4",
+   "y": 90
+  },
+  "facing=south,piece=4": {
+   "model": "worldforge:block/formed/forge_core/4",
+   "y": 180
+  },
+  "facing=west,piece=4": {
+   "model": "worldforge:block/formed/forge_core/4",
+   "y": 270
+  },
+  "facing=north,piece=5": {
+   "model": "worldforge:block/formed/forge_core/5"
+  },
+  "facing=east,piece=5": {
+   "model": "worldforge:block/formed/forge_core/5",
+   "y": 90
+  },
+  "facing=south,piece=5": {
+   "model": "worldforge:block/formed/forge_core/5",
+   "y": 180
+  },
+  "facing=west,piece=5": {
+   "model": "worldforge:block/formed/forge_core/5",
+   "y": 270
+  },
+  "facing=north,piece=6": {
+   "model": "worldforge:block/formed/forge_core/6"
+  },
+  "facing=east,piece=6": {
+   "model": "worldforge:block/formed/forge_core/6",
+   "y": 90
+  },
+  "facing=south,piece=6": {
+   "model": "worldforge:block/formed/forge_core/6",
+   "y": 180
+  },
+  "facing=west,piece=6": {
+   "model": "worldforge:block/formed/forge_core/6",
+   "y": 270
+  },
+  "facing=north,piece=7": {
+   "model": "worldforge:block/formed/forge_core/7"
+  },
+  "facing=east,piece=7": {
+   "model": "worldforge:block/formed/forge_core/7",
+   "y": 90
+  },
+  "facing=south,piece=7": {
+   "model": "worldforge:block/formed/forge_core/7",
+   "y": 180
+  },
+  "facing=west,piece=7": {
+   "model": "worldforge:block/formed/forge_core/7",
+   "y": 270
+  },
+  "facing=north,piece=8": {
+   "model": "worldforge:block/formed/forge_core/8"
+  },
+  "facing=east,piece=8": {
+   "model": "worldforge:block/formed/forge_core/8",
+   "y": 90
+  },
+  "facing=south,piece=8": {
+   "model": "worldforge:block/formed/forge_core/8",
+   "y": 180
+  },
+  "facing=west,piece=8": {
+   "model": "worldforge:block/formed/forge_core/8",
+   "y": 270
+  },
+  "facing=north,piece=9": {
+   "model": "worldforge:block/formed/forge_core/9"
+  },
+  "facing=east,piece=9": {
+   "model": "worldforge:block/formed/forge_core/9",
+   "y": 90
+  },
+  "facing=south,piece=9": {
+   "model": "worldforge:block/formed/forge_core/9",
+   "y": 180
+  },
+  "facing=west,piece=9": {
+   "model": "worldforge:block/formed/forge_core/9",
+   "y": 270
+  },
+  "facing=north,piece=10": {
+   "model": "worldforge:block/formed/forge_core/10"
+  },
+  "facing=east,piece=10": {
+   "model": "worldforge:block/formed/forge_core/10",
+   "y": 90
+  },
+  "facing=south,piece=10": {
+   "model": "worldforge:block/formed/forge_core/10",
+   "y": 180
+  },
+  "facing=west,piece=10": {
+   "model": "worldforge:block/formed/forge_core/10",
+   "y": 270
+  },
+  "facing=north,piece=11": {
+   "model": "worldforge:block/formed/forge_core/11"
+  },
+  "facing=east,piece=11": {
+   "model": "worldforge:block/formed/forge_core/11",
+   "y": 90
+  },
+  "facing=south,piece=11": {
+   "model": "worldforge:block/formed/forge_core/11",
+   "y": 180
+  },
+  "facing=west,piece=11": {
+   "model": "worldforge:block/formed/forge_core/11",
+   "y": 270
+  },
+  "facing=north,piece=12": {
+   "model": "worldforge:block/formed/forge_core/12"
+  },
+  "facing=east,piece=12": {
+   "model": "worldforge:block/formed/forge_core/12",
+   "y": 90
+  },
+  "facing=south,piece=12": {
+   "model": "worldforge:block/formed/forge_core/12",
+   "y": 180
+  },
+  "facing=west,piece=12": {
+   "model": "worldforge:block/formed/forge_core/12",
+   "y": 270
+  },
+  "facing=north,piece=13": {
+   "model": "worldforge:block/formed/forge_core/13"
+  },
+  "facing=east,piece=13": {
+   "model": "worldforge:block/formed/forge_core/13",
+   "y": 90
+  },
+  "facing=south,piece=13": {
+   "model": "worldforge:block/formed/forge_core/13",
+   "y": 180
+  },
+  "facing=west,piece=13": {
+   "model": "worldforge:block/formed/forge_core/13",
+   "y": 270
+  },
+  "facing=north,piece=14": {
+   "model": "worldforge:block/formed/forge_core/14"
+  },
+  "facing=east,piece=14": {
+   "model": "worldforge:block/formed/forge_core/14",
+   "y": 90
+  },
+  "facing=south,piece=14": {
+   "model": "worldforge:block/formed/forge_core/14",
+   "y": 180
+  },
+  "facing=west,piece=14": {
+   "model": "worldforge:block/formed/forge_core/14",
+   "y": 270
+  },
+  "facing=north,piece=15": {
+   "model": "worldforge:block/formed/forge_core/15"
+  },
+  "facing=east,piece=15": {
+   "model": "worldforge:block/formed/forge_core/15",
+   "y": 90
+  },
+  "facing=south,piece=15": {
+   "model": "worldforge:block/formed/forge_core/15",
+   "y": 180
+  },
+  "facing=west,piece=15": {
+   "model": "worldforge:block/formed/forge_core/15",
+   "y": 270
+  },
+  "facing=north,piece=16": {
+   "model": "worldforge:block/formed/forge_core/16"
+  },
+  "facing=east,piece=16": {
+   "model": "worldforge:block/formed/forge_core/16",
+   "y": 90
+  },
+  "facing=south,piece=16": {
+   "model": "worldforge:block/formed/forge_core/16",
+   "y": 180
+  },
+  "facing=west,piece=16": {
+   "model": "worldforge:block/formed/forge_core/16",
+   "y": 270
+  },
+  "facing=north,piece=17": {
+   "model": "worldforge:block/formed/forge_core/17"
+  },
+  "facing=east,piece=17": {
+   "model": "worldforge:block/formed/forge_core/17",
+   "y": 90
+  },
+  "facing=south,piece=17": {
+   "model": "worldforge:block/formed/forge_core/17",
+   "y": 180
+  },
+  "facing=west,piece=17": {
+   "model": "worldforge:block/formed/forge_core/17",
+   "y": 270
+  },
+  "facing=north,piece=18": {
+   "model": "worldforge:block/formed/forge_core/18"
+  },
+  "facing=east,piece=18": {
+   "model": "worldforge:block/formed/forge_core/18",
+   "y": 90
+  },
+  "facing=south,piece=18": {
+   "model": "worldforge:block/formed/forge_core/18",
+   "y": 180
+  },
+  "facing=west,piece=18": {
+   "model": "worldforge:block/formed/forge_core/18",
+   "y": 270
+  },
+  "facing=north,piece=19": {
+   "model": "worldforge:block/formed/forge_core/19"
+  },
+  "facing=east,piece=19": {
+   "model": "worldforge:block/formed/forge_core/19",
+   "y": 90
+  },
+  "facing=south,piece=19": {
+   "model": "worldforge:block/formed/forge_core/19",
+   "y": 180
+  },
+  "facing=west,piece=19": {
+   "model": "worldforge:block/formed/forge_core/19",
+   "y": 270
+  },
+  "facing=north,piece=20": {
+   "model": "worldforge:block/formed/forge_core/20"
+  },
+  "facing=east,piece=20": {
+   "model": "worldforge:block/formed/forge_core/20",
+   "y": 90
+  },
+  "facing=south,piece=20": {
+   "model": "worldforge:block/formed/forge_core/20",
+   "y": 180
+  },
+  "facing=west,piece=20": {
+   "model": "worldforge:block/formed/forge_core/20",
+   "y": 270
+  },
+  "facing=north,piece=21": {
+   "model": "worldforge:block/formed/forge_core/21"
+  },
+  "facing=east,piece=21": {
+   "model": "worldforge:block/formed/forge_core/21",
+   "y": 90
+  },
+  "facing=south,piece=21": {
+   "model": "worldforge:block/formed/forge_core/21",
+   "y": 180
+  },
+  "facing=west,piece=21": {
+   "model": "worldforge:block/formed/forge_core/21",
+   "y": 270
+  },
+  "facing=north,piece=22": {
+   "model": "worldforge:block/formed/forge_core/22"
+  },
+  "facing=east,piece=22": {
+   "model": "worldforge:block/formed/forge_core/22",
+   "y": 90
+  },
+  "facing=south,piece=22": {
+   "model": "worldforge:block/formed/forge_core/22",
+   "y": 180
+  },
+  "facing=west,piece=22": {
+   "model": "worldforge:block/formed/forge_core/22",
+   "y": 270
+  },
+  "facing=north,piece=23": {
+   "model": "worldforge:block/formed/forge_core/23"
+  },
+  "facing=east,piece=23": {
+   "model": "worldforge:block/formed/forge_core/23",
+   "y": 90
+  },
+  "facing=south,piece=23": {
+   "model": "worldforge:block/formed/forge_core/23",
+   "y": 180
+  },
+  "facing=west,piece=23": {
+   "model": "worldforge:block/formed/forge_core/23",
+   "y": 270
+  },
+  "facing=north,piece=24": {
+   "model": "worldforge:block/formed/forge_core/24"
+  },
+  "facing=east,piece=24": {
+   "model": "worldforge:block/formed/forge_core/24",
+   "y": 90
+  },
+  "facing=south,piece=24": {
+   "model": "worldforge:block/formed/forge_core/24",
+   "y": 180
+  },
+  "facing=west,piece=24": {
+   "model": "worldforge:block/formed/forge_core/24",
+   "y": 270
+  },
+  "facing=north,piece=25": {
+   "model": "worldforge:block/formed/forge_core/25"
+  },
+  "facing=east,piece=25": {
+   "model": "worldforge:block/formed/forge_core/25",
+   "y": 90
+  },
+  "facing=south,piece=25": {
+   "model": "worldforge:block/formed/forge_core/25",
+   "y": 180
+  },
+  "facing=west,piece=25": {
+   "model": "worldforge:block/formed/forge_core/25",
+   "y": 270
+  },
+  "facing=north,piece=26": {
+   "model": "worldforge:block/formed/forge_core/26"
+  },
+  "facing=east,piece=26": {
+   "model": "worldforge:block/formed/forge_core/26",
+   "y": 90
+  },
+  "facing=south,piece=26": {
+   "model": "worldforge:block/formed/forge_core/26",
+   "y": 180
+  },
+  "facing=west,piece=26": {
+   "model": "worldforge:block/formed/forge_core/26",
+   "y": 270
+  },
+  "facing=north,piece=27": {
+   "model": "worldforge:block/formed/forge_core/27"
+  },
+  "facing=east,piece=27": {
+   "model": "worldforge:block/formed/forge_core/27",
+   "y": 90
+  },
+  "facing=south,piece=27": {
+   "model": "worldforge:block/formed/forge_core/27",
+   "y": 180
+  },
+  "facing=west,piece=27": {
+   "model": "worldforge:block/formed/forge_core/27",
+   "y": 270
+  },
+  "facing=north,piece=28": {
+   "model": "worldforge:block/formed/forge_core/28"
+  },
+  "facing=east,piece=28": {
+   "model": "worldforge:block/formed/forge_core/28",
+   "y": 90
+  },
+  "facing=south,piece=28": {
+   "model": "worldforge:block/formed/forge_core/28",
+   "y": 180
+  },
+  "facing=west,piece=28": {
+   "model": "worldforge:block/formed/forge_core/28",
+   "y": 270
+  },
+  "facing=north,piece=29": {
+   "model": "worldforge:block/formed/forge_core/29"
+  },
+  "facing=east,piece=29": {
+   "model": "worldforge:block/formed/forge_core/29",
+   "y": 90
+  },
+  "facing=south,piece=29": {
+   "model": "worldforge:block/formed/forge_core/29",
+   "y": 180
+  },
+  "facing=west,piece=29": {
+   "model": "worldforge:block/formed/forge_core/29",
+   "y": 270
+  },
+  "facing=north,piece=30": {
+   "model": "worldforge:block/formed/forge_core/30"
+  },
+  "facing=east,piece=30": {
+   "model": "worldforge:block/formed/forge_core/30",
+   "y": 90
+  },
+  "facing=south,piece=30": {
+   "model": "worldforge:block/formed/forge_core/30",
+   "y": 180
+  },
+  "facing=west,piece=30": {
+   "model": "worldforge:block/formed/forge_core/30",
+   "y": 270
+  },
+  "facing=north,piece=31": {
+   "model": "worldforge:block/formed/forge_core/31"
+  },
+  "facing=east,piece=31": {
+   "model": "worldforge:block/formed/forge_core/31",
+   "y": 90
+  },
+  "facing=south,piece=31": {
+   "model": "worldforge:block/formed/forge_core/31",
+   "y": 180
+  },
+  "facing=west,piece=31": {
+   "model": "worldforge:block/formed/forge_core/31",
+   "y": 270
+  },
+  "facing=north,piece=32": {
+   "model": "worldforge:block/formed/forge_core/32"
+  },
+  "facing=east,piece=32": {
+   "model": "worldforge:block/formed/forge_core/32",
+   "y": 90
+  },
+  "facing=south,piece=32": {
+   "model": "worldforge:block/formed/forge_core/32",
+   "y": 180
+  },
+  "facing=west,piece=32": {
+   "model": "worldforge:block/formed/forge_core/32",
+   "y": 270
+  },
+  "facing=north,piece=33": {
+   "model": "worldforge:block/formed/forge_core/33"
+  },
+  "facing=east,piece=33": {
+   "model": "worldforge:block/formed/forge_core/33",
+   "y": 90
+  },
+  "facing=south,piece=33": {
+   "model": "worldforge:block/formed/forge_core/33",
+   "y": 180
+  },
+  "facing=west,piece=33": {
+   "model": "worldforge:block/formed/forge_core/33",
+   "y": 270
+  },
+  "facing=north,piece=34": {
+   "model": "worldforge:block/formed/forge_core/34"
+  },
+  "facing=east,piece=34": {
+   "model": "worldforge:block/formed/forge_core/34",
+   "y": 90
+  },
+  "facing=south,piece=34": {
+   "model": "worldforge:block/formed/forge_core/34",
+   "y": 180
+  },
+  "facing=west,piece=34": {
+   "model": "worldforge:block/formed/forge_core/34",
+   "y": 270
+  },
+  "facing=north,piece=35": {
+   "model": "worldforge:block/formed/forge_core/35"
+  },
+  "facing=east,piece=35": {
+   "model": "worldforge:block/formed/forge_core/35",
+   "y": 90
+  },
+  "facing=south,piece=35": {
+   "model": "worldforge:block/formed/forge_core/35",
+   "y": 180
+  },
+  "facing=west,piece=35": {
+   "model": "worldforge:block/formed/forge_core/35",
+   "y": 270
+  },
+  "facing=north,piece=36": {
+   "model": "worldforge:block/formed/forge_core/36"
+  },
+  "facing=east,piece=36": {
+   "model": "worldforge:block/formed/forge_core/36",
+   "y": 90
+  },
+  "facing=south,piece=36": {
+   "model": "worldforge:block/formed/forge_core/36",
+   "y": 180
+  },
+  "facing=west,piece=36": {
+   "model": "worldforge:block/formed/forge_core/36",
+   "y": 270
+  },
+  "facing=north,piece=37": {
+   "model": "worldforge:block/formed/forge_core/37"
+  },
+  "facing=east,piece=37": {
+   "model": "worldforge:block/formed/forge_core/37",
+   "y": 90
+  },
+  "facing=south,piece=37": {
+   "model": "worldforge:block/formed/forge_core/37",
+   "y": 180
+  },
+  "facing=west,piece=37": {
+   "model": "worldforge:block/formed/forge_core/37",
+   "y": 270
+  },
+  "facing=north,piece=38": {
+   "model": "worldforge:block/formed/forge_core/38"
+  },
+  "facing=east,piece=38": {
+   "model": "worldforge:block/formed/forge_core/38",
+   "y": 90
+  },
+  "facing=south,piece=38": {
+   "model": "worldforge:block/formed/forge_core/38",
+   "y": 180
+  },
+  "facing=west,piece=38": {
+   "model": "worldforge:block/formed/forge_core/38",
+   "y": 270
+  },
+  "facing=north,piece=39": {
+   "model": "worldforge:block/formed/forge_core/39"
+  },
+  "facing=east,piece=39": {
+   "model": "worldforge:block/formed/forge_core/39",
+   "y": 90
+  },
+  "facing=south,piece=39": {
+   "model": "worldforge:block/formed/forge_core/39",
+   "y": 180
+  },
+  "facing=west,piece=39": {
+   "model": "worldforge:block/formed/forge_core/39",
+   "y": 270
+  },
+  "facing=north,piece=40": {
+   "model": "worldforge:block/formed/forge_core/40"
+  },
+  "facing=east,piece=40": {
+   "model": "worldforge:block/formed/forge_core/40",
+   "y": 90
+  },
+  "facing=south,piece=40": {
+   "model": "worldforge:block/formed/forge_core/40",
+   "y": 180
+  },
+  "facing=west,piece=40": {
+   "model": "worldforge:block/formed/forge_core/40",
+   "y": 270
+  },
+  "facing=north,piece=41": {
+   "model": "worldforge:block/formed/forge_core/41"
+  },
+  "facing=east,piece=41": {
+   "model": "worldforge:block/formed/forge_core/41",
+   "y": 90
+  },
+  "facing=south,piece=41": {
+   "model": "worldforge:block/formed/forge_core/41",
+   "y": 180
+  },
+  "facing=west,piece=41": {
+   "model": "worldforge:block/formed/forge_core/41",
+   "y": 270
+  },
+  "facing=north,piece=42": {
+   "model": "worldforge:block/formed/forge_core/42"
+  },
+  "facing=east,piece=42": {
+   "model": "worldforge:block/formed/forge_core/42",
+   "y": 90
+  },
+  "facing=south,piece=42": {
+   "model": "worldforge:block/formed/forge_core/42",
+   "y": 180
+  },
+  "facing=west,piece=42": {
+   "model": "worldforge:block/formed/forge_core/42",
+   "y": 270
+  },
+  "facing=north,piece=43": {
+   "model": "worldforge:block/formed/forge_core/43"
+  },
+  "facing=east,piece=43": {
+   "model": "worldforge:block/formed/forge_core/43",
+   "y": 90
+  },
+  "facing=south,piece=43": {
+   "model": "worldforge:block/formed/forge_core/43",
+   "y": 180
+  },
+  "facing=west,piece=43": {
+   "model": "worldforge:block/formed/forge_core/43",
+   "y": 270
+  },
+  "facing=north,piece=44": {
+   "model": "worldforge:block/formed/forge_core/44"
+  },
+  "facing=east,piece=44": {
+   "model": "worldforge:block/formed/forge_core/44",
+   "y": 90
+  },
+  "facing=south,piece=44": {
+   "model": "worldforge:block/formed/forge_core/44",
+   "y": 180
+  },
+  "facing=west,piece=44": {
+   "model": "worldforge:block/formed/forge_core/44",
+   "y": 270
+  },
+  "facing=north,piece=45": {
+   "model": "worldforge:block/formed/forge_core/45"
+  },
+  "facing=east,piece=45": {
+   "model": "worldforge:block/formed/forge_core/45",
+   "y": 90
+  },
+  "facing=south,piece=45": {
+   "model": "worldforge:block/formed/forge_core/45",
+   "y": 180
+  },
+  "facing=west,piece=45": {
+   "model": "worldforge:block/formed/forge_core/45",
+   "y": 270
+  },
+  "facing=north,piece=46": {
+   "model": "worldforge:block/formed/forge_core/46"
+  },
+  "facing=east,piece=46": {
+   "model": "worldforge:block/formed/forge_core/46",
+   "y": 90
+  },
+  "facing=south,piece=46": {
+   "model": "worldforge:block/formed/forge_core/46",
+   "y": 180
+  },
+  "facing=west,piece=46": {
+   "model": "worldforge:block/formed/forge_core/46",
+   "y": 270
+  },
+  "facing=north,piece=47": {
+   "model": "worldforge:block/formed/forge_core/47"
+  },
+  "facing=east,piece=47": {
+   "model": "worldforge:block/formed/forge_core/47",
+   "y": 90
+  },
+  "facing=south,piece=47": {
+   "model": "worldforge:block/formed/forge_core/47",
+   "y": 180
+  },
+  "facing=west,piece=47": {
+   "model": "worldforge:block/formed/forge_core/47",
+   "y": 270
+  },
+  "facing=north,piece=48": {
+   "model": "worldforge:block/formed/forge_core/48"
+  },
+  "facing=east,piece=48": {
+   "model": "worldforge:block/formed/forge_core/48",
+   "y": 90
+  },
+  "facing=south,piece=48": {
+   "model": "worldforge:block/formed/forge_core/48",
+   "y": 180
+  },
+  "facing=west,piece=48": {
+   "model": "worldforge:block/formed/forge_core/48",
+   "y": 270
+  }
+ }
+}

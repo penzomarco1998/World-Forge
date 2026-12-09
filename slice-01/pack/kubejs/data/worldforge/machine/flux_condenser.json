@@ -1,7 +1,10 @@
 {
   "name": "Flux Condenser",
   "appearance": {
-    "block": "minecraft:crafter"
+    "block": "worldforge:block/machine/flux_condenser",
+    "running": {
+      "block": "worldforge:block/machine/flux_condenser_on"
+    }
   },
   "tooltips": [
     "Condenses Void Flux into Void Motes.",
