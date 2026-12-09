@@ -1,7 +1,10 @@
 {
   "name": "Void Collector",
   "appearance": {
-    "block": "minecraft:respawn_anchor"
+    "block": "worldforge:machine/void_collector",
+    "running": {
+      "block": "worldforge:machine/void_collector_on"
+    }
   },
   "tooltips": [
     "Draws Void Flux from open void.",

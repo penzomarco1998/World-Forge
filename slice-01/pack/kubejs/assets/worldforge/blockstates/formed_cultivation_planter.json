@@ -1,0 +1,214 @@
+{
+ "variants": {
+  "facing=north,piece=0": {
+   "model": "worldforge:block/formed/cultivation_planter/0"
+  },
+  "facing=east,piece=0": {
+   "model": "worldforge:block/formed/cultivation_planter/0",
+   "y": 90
+  },
+  "facing=south,piece=0": {
+   "model": "worldforge:block/formed/cultivation_planter/0",
+   "y": 180
+  },
+  "facing=west,piece=0": {
+   "model": "worldforge:block/formed/cultivation_planter/0",
+   "y": 270
+  },
+  "facing=north,piece=1": {
+   "model": "worldforge:block/formed/cultivation_planter/1"
+  },
+  "facing=east,piece=1": {
+   "model": "worldforge:block/formed/cultivation_planter/1",
+   "y": 90
+  },
+  "facing=south,piece=1": {
+   "model": "worldforge:block/formed/cultivation_planter/1",
+   "y": 180
+  },
+  "facing=west,piece=1": {
+   "model": "worldforge:block/formed/cultivation_planter/1",
+   "y": 270
+  },
+  "facing=north,piece=2": {
+   "model": "worldforge:block/formed/cultivation_planter/2"
+  },
+  "facing=east,piece=2": {
+   "model": "worldforge:block/formed/cultivation_planter/2",
+   "y": 90
+  },
+  "facing=south,piece=2": {
+   "model": "worldforge:block/formed/cultivation_planter/2",
+   "y": 180
+  },
+  "facing=west,piece=2": {
+   "model": "worldforge:block/formed/cultivation_planter/2",
+   "y": 270
+  },
+  "facing=north,piece=3": {
+   "model": "worldforge:block/formed/cultivation_planter/3"
+  },
+  "facing=east,piece=3": {
+   "model": "worldforge:block/formed/cultivation_planter/3",
+   "y": 90
+  },
+  "facing=south,piece=3": {
+   "model": "worldforge:block/formed/cultivation_planter/3",
+   "y": 180
+  },
+  "facing=west,piece=3": {
+   "model": "worldforge:block/formed/cultivation_planter/3",
+   "y": 270
+  },
+  "facing=north,piece=4": {
+   "model": "worldforge:block/formed/cultivation_planter/4"
+  },
+  "facing=east,piece=4": {
+   "model": "worldforge:block/formed/cultivation_planter/4",
+   "y": 90
+  },
+  "facing=south,piece=4": {
+   "model": "worldforge:block/formed/cultivation_planter/4",
+   "y": 180
+  },
+  "facing=west,piece=4": {
+   "model": "worldforge:block/formed/cultivation_planter/4",
+   "y": 270
+  },
+  "facing=north,piece=5": {
+   "model": "worldforge:block/formed/cultivation_planter/5"
+  },
+  "facing=east,piece=5": {
+   "model": "worldforge:block/formed/cultivation_planter/5",
+   "y": 90
+  },
+  "facing=south,piece=5": {
+   "model": "worldforge:block/formed/cultivation_planter/5",
+   "y": 180
+  },
+  "facing=west,piece=5": {
+   "model": "worldforge:block/formed/cultivation_planter/5",
+   "y": 270
+  },
+  "facing=north,piece=6": {
+   "model": "worldforge:block/formed/cultivation_planter/6"
+  },
+  "facing=east,piece=6": {
+   "model": "worldforge:block/formed/cultivation_planter/6",
+   "y": 90
+  },
+  "facing=south,piece=6": {
+   "model": "worldforge:block/formed/cultivation_planter/6",
+   "y": 180
+  },
+  "facing=west,piece=6": {
+   "model": "worldforge:block/formed/cultivation_planter/6",
+   "y": 270
+  },
+  "facing=north,piece=7": {
+   "model": "worldforge:block/formed/cultivation_planter/7"
+  },
+  "facing=east,piece=7": {
+   "model": "worldforge:block/formed/cultivation_planter/7",
+   "y": 90
+  },
+  "facing=south,piece=7": {
+   "model": "worldforge:block/formed/cultivation_planter/7",
+   "y": 180
+  },
+  "facing=west,piece=7": {
+   "model": "worldforge:block/formed/cultivation_planter/7",
+   "y": 270
+  },
+  "facing=north,piece=8": {
+   "model": "worldforge:block/formed/cultivation_planter/8"
+  },
+  "facing=east,piece=8": {
+   "model": "worldforge:block/formed/cultivation_planter/8",
+   "y": 90
+  },
+  "facing=south,piece=8": {
+   "model": "worldforge:block/formed/cultivation_planter/8",
+   "y": 180
+  },
+  "facing=west,piece=8": {
+   "model": "worldforge:block/formed/cultivation_planter/8",
+   "y": 270
+  },
+  "facing=north,piece=9": {
+   "model": "worldforge:block/formed/cultivation_planter/9"
+  },
+  "facing=east,piece=9": {
+   "model": "worldforge:block/formed/cultivation_planter/9",
+   "y": 90
+  },
+  "facing=south,piece=9": {
+   "model": "worldforge:block/formed/cultivation_planter/9",
+   "y": 180
+  },
+  "facing=west,piece=9": {
+   "model": "worldforge:block/formed/cultivation_planter/9",
+   "y": 270
+  },
+  "facing=north,piece=10": {
+   "model": "worldforge:block/formed/cultivation_planter/10"
+  },
+  "facing=east,piece=10": {
+   "model": "worldforge:block/formed/cultivation_planter/10",
+   "y": 90
+  },
+  "facing=south,piece=10": {
+   "model": "worldforge:block/formed/cultivation_planter/10",
+   "y": 180
+  },
+  "facing=west,piece=10": {
+   "model": "worldforge:block/formed/cultivation_planter/10",
+   "y": 270
+  },
+  "facing=north,piece=11": {
+   "model": "worldforge:block/formed/cultivation_planter/11"
+  },
+  "facing=east,piece=11": {
+   "model": "worldforge:block/formed/cultivation_planter/11",
+   "y": 90
+  },
+  "facing=south,piece=11": {
+   "model": "worldforge:block/formed/cultivation_planter/11",
+   "y": 180
+  },
+  "facing=west,piece=11": {
+   "model": "worldforge:block/formed/cultivation_planter/11",
+   "y": 270
+  },
+  "facing=north,piece=12": {
+   "model": "worldforge:block/formed/cultivation_planter/12"
+  },
+  "facing=east,piece=12": {
+   "model": "worldforge:block/formed/cultivation_planter/12",
+   "y": 90
+  },
+  "facing=south,piece=12": {
+   "model": "worldforge:block/formed/cultivation_planter/12",
+   "y": 180
+  },
+  "facing=west,piece=12": {
+   "model": "worldforge:block/formed/cultivation_planter/12",
+   "y": 270
+  },
+  "facing=north,piece=13": {
+   "model": "worldforge:block/formed/cultivation_planter/13"
+  },
+  "facing=east,piece=13": {
+   "model": "worldforge:block/formed/cultivation_planter/13",
+   "y": 90
+  },
+  "facing=south,piece=13": {
+   "model": "worldforge:block/formed/cultivation_planter/13",
+   "y": 180
+  },
+  "facing=west,piece=13": {
+   "model": "worldforge:block/formed/cultivation_planter/13",
+   "y": 270
+  }
+ }
+}

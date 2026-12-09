@@ -1,7 +1,10 @@
 {
   "name": "Condensation Tap",
   "appearance": {
-    "block": "minecraft:cauldron"
+    "block": "worldforge:machine/condensation_tap",
+    "running": {
+      "block": "worldforge:machine/condensation_tap_on"
+    }
   },
   "tooltips": [
     "Condenses station humidity. 1 bucket per minute. Cannot be rebuilt."

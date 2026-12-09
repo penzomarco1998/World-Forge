@@ -1,7 +1,10 @@
 {
   "name": "Charge Collector",
   "appearance": {
-    "block": "minecraft:lightning_rod"
+    "block": "worldforge:machine/charge_collector",
+    "running": {
+      "block": "worldforge:machine/charge_collector_on"
+    }
   },
   "tooltips": [
     "Must see the sky. Catches Storm Charge.",

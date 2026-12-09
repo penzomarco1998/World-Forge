@@ -1,7 +1,10 @@
 {
   "name": "Strata Press",
   "appearance": {
-    "block": "minecraft:lodestone"
+    "block": "worldforge:machine/strata_press",
+    "running": {
+      "block": "worldforge:machine/strata_press_on"
+    }
   },
   "tooltips": [
     "Presses Inert Matter into strata.",

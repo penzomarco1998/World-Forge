@@ -44,7 +44,10 @@ def machine(id, name, block, tooltips, parts):
     for c, g in parts:
         if c: comps.append(c)
         if g: gui.append(g)
-    data = {"name": name, "appearance": {"block": block}, "tooltips": tooltips,
+    # Look: worldforge:machine/<id>(_on) models from tools/textures (the vanilla `block` arg is only a
+    # fallback note now). Running swaps to the lit front.
+    appearance = {"block": f"worldforge:machine/{id}", "running": {"block": f"worldforge:machine/{id}_on"}}
+    data = {"name": name, "appearance": appearance, "tooltips": tooltips,
             "components": comps, "gui": gui}
     with open(os.path.join(OUT, id + '.json'), 'w') as f:
         json.dump(data, f, indent=2)

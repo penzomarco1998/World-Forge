@@ -1,0 +1,199 @@
+{
+ "variants": {
+  "facing=north,piece=0": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/0"
+  },
+  "facing=east,piece=0": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/0",
+   "y": 90
+  },
+  "facing=south,piece=0": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/0",
+   "y": 180
+  },
+  "facing=west,piece=0": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/0",
+   "y": 270
+  },
+  "facing=north,piece=1": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/1"
+  },
+  "facing=east,piece=1": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/1",
+   "y": 90
+  },
+  "facing=south,piece=1": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/1",
+   "y": 180
+  },
+  "facing=west,piece=1": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/1",
+   "y": 270
+  },
+  "facing=north,piece=2": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/2"
+  },
+  "facing=east,piece=2": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/2",
+   "y": 90
+  },
+  "facing=south,piece=2": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/2",
+   "y": 180
+  },
+  "facing=west,piece=2": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/2",
+   "y": 270
+  },
+  "facing=north,piece=3": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/3"
+  },
+  "facing=east,piece=3": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/3",
+   "y": 90
+  },
+  "facing=south,piece=3": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/3",
+   "y": 180
+  },
+  "facing=west,piece=3": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/3",
+   "y": 270
+  },
+  "facing=north,piece=4": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/4"
+  },
+  "facing=east,piece=4": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/4",
+   "y": 90
+  },
+  "facing=south,piece=4": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/4",
+   "y": 180
+  },
+  "facing=west,piece=4": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/4",
+   "y": 270
+  },
+  "facing=north,piece=5": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/5"
+  },
+  "facing=east,piece=5": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/5",
+   "y": 90
+  },
+  "facing=south,piece=5": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/5",
+   "y": 180
+  },
+  "facing=west,piece=5": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/5",
+   "y": 270
+  },
+  "facing=north,piece=6": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/6"
+  },
+  "facing=east,piece=6": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/6",
+   "y": 90
+  },
+  "facing=south,piece=6": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/6",
+   "y": 180
+  },
+  "facing=west,piece=6": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/6",
+   "y": 270
+  },
+  "facing=north,piece=7": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/7"
+  },
+  "facing=east,piece=7": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/7",
+   "y": 90
+  },
+  "facing=south,piece=7": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/7",
+   "y": 180
+  },
+  "facing=west,piece=7": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/7",
+   "y": 270
+  },
+  "facing=north,piece=8": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/8"
+  },
+  "facing=east,piece=8": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/8",
+   "y": 90
+  },
+  "facing=south,piece=8": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/8",
+   "y": 180
+  },
+  "facing=west,piece=8": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/8",
+   "y": 270
+  },
+  "facing=north,piece=9": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/9"
+  },
+  "facing=east,piece=9": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/9",
+   "y": 90
+  },
+  "facing=south,piece=9": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/9",
+   "y": 180
+  },
+  "facing=west,piece=9": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/9",
+   "y": 270
+  },
+  "facing=north,piece=10": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/10"
+  },
+  "facing=east,piece=10": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/10",
+   "y": 90
+  },
+  "facing=south,piece=10": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/10",
+   "y": 180
+  },
+  "facing=west,piece=10": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/10",
+   "y": 270
+  },
+  "facing=north,piece=11": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/11"
+  },
+  "facing=east,piece=11": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/11",
+   "y": 90
+  },
+  "facing=south,piece=11": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/11",
+   "y": 180
+  },
+  "facing=west,piece=11": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/11",
+   "y": 270
+  },
+  "facing=north,piece=12": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/12"
+  },
+  "facing=east,piece=12": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/12",
+   "y": 90
+  },
+  "facing=south,piece=12": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/12",
+   "y": 180
+  },
+  "facing=west,piece=12": {
+   "model": "worldforge:block/formed/hydroponic_bed_wheat/12",
+   "y": 270
+  }
+ }
+}

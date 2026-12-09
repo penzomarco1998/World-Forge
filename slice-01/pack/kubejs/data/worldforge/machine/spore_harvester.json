@@ -1,7 +1,10 @@
 {
   "name": "Spore Harvester",
   "appearance": {
-    "block": "minecraft:sculk_shrieker"
+    "block": "worldforge:machine/spore_harvester",
+    "running": {
+      "block": "worldforge:machine/spore_harvester_on"
+    }
   },
   "tooltips": [
     "Place on a Seed Vault in the Hollow Grove.",
