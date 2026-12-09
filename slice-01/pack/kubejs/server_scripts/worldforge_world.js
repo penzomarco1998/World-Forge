@@ -93,6 +93,11 @@ function wfBuildRing(server, stage) {
 function wfStationStages(server) {
   try { return JSON.parse(server.persistentData.getString('wf_stages') || '[]') } catch (e) { return [] }
 }
+// Quest flags: station-wide stages that "run it" quests wait for (slice-01/tools/quests_*.py).
+// Cheap after the first call: the stage list is checked before any command runs.
+function wfQuestFlag(server, name) {
+  if (!wfStationStages(server).includes(name)) server.runCommandSilent('worldforge stage ' + name)
+}
 PlayerEvents.loggedIn(event => {
   wfStationStages(event.server).forEach(name => { if (!event.player.stages.has(name)) event.player.stages.add(name) })
 })

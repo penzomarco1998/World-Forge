@@ -117,7 +117,7 @@ CustomMachineryEvents.recipeFunction('wf_tower_start', ctx => {
     return wf2Err(ctx, `${k.charAt(0).toUpperCase() + k.slice(1)} tank full: something has to use it`)
   m.removeFluidFromTank('flux', 100 * n, false)
   m.removeFluidFromTank('heat', 25 * n, false)
-  if (cooled) m.removeFluidFromTank('coolant', 25 * n, false)
+  if (cooled) { m.removeFluidFromTank('coolant', 25 * n, false); wfQuestFlag(ctx.block.level.server, 'wf_q_cooled') }
   m.data.putString('out', JSON.stringify(out))
 })
 CustomMachineryEvents.recipeFunction('wf_tower_end', ctx => {
@@ -260,6 +260,7 @@ function wf2ForgeCycle(server, st) {
     prog = Math.max(0, prog - WF2.DECAY_PER_MISS * missed)
   }
   prog++
+  wfQuestFlag(server, 'wf_q_forge_' + st)
   store.putInt(key + '_p', prog); store.putLong(key + '_t', now)
   let total = WF_FORGE[st].cycles
   server.runCommandSilent(`title @a actionbar [{"text":"Forge Stage ${['', 'I', 'II', 'III', 'IV', 'V'][st]} (${WF_FORGE[st].name}): ","color":"gold"},{"text":"${prog} / ${total} cycles sustained"}]`)
@@ -354,6 +355,7 @@ CustomMachineryEvents.recipeFunction('wf_vat_end', ctx => {
   let b = ctx.block, tag = wf2VatTag(ctx)
   let nbt = spec[2].replace(/}$/, (spec[2] == '{}' ? '' : ',') + `Tags:["wf_specimen","${tag}"],PersistenceRequired:0b}`)
   b.level.server.runCommandSilent(`execute in ${b.dimension} run summon ${spec[0]} ${b.x + 0.5} ${b.y + 1} ${b.z + 0.5} ${nbt}`)
+  wfQuestFlag(b.level.server, 'wf_q_specimen')
   t.setDamageValue(t.damageValue + 1)
   if (t.damageValue >= t.maxDamage) ctx.machine.removeItemFromSlot('template', 1, false)
 })
