@@ -73,7 +73,8 @@ def layout(mid, name, comps, extra):
     w_in_eff = w_in if (t_in or s_in or b_in) else ICON_W
     w_out_eff = w_out if (t_out or s_out or b_out) else ICON_W
 
-    W = max(MIN_W, EDGE + 2 * PAD + w_in_eff + 2 * ARROW_GAP + ARROW_W + 2 * PAD + w_out_eff + EDGE)
+    # title must clear the ~56 px of inventory-sorting buttons other mods put at the top-right corner
+    W = max(MIN_W, int(len(name) * 5.6) + 70, EDGE + 2 * PAD + w_in_eff + 2 * ARROW_GAP + ARROW_W + 2 * PAD + w_out_eff + EDGE)
     H = INV_Y + 76 + 7
     in_x0 = EDGE + PAD
     out_x0 = W - EDGE - PAD - w_out_eff
@@ -102,7 +103,7 @@ def layout(mid, name, comps, extra):
             g = {"type": "custommachinery:slot", "id": v['id'], "x": x, "y": y,
                  "texture": f"{T}slot{'_out' if v['mode'] == 'output' else ''}.png"}
             if v.get('whitelist'):
-                g["ghost"] = {"items": v['whitelist']}
+                g["ghost"] = {"items": [{"item": i} for i in v["whitelist"]]}  # NeoForge Ingredient JSON
             gui.append(g)
         else:
             g = {k: val for k, val in v.items() if not k.startswith('_')}

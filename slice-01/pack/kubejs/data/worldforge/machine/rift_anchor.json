@@ -112,9 +112,15 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:rift_key_shelf",
-          "worldforge:rift_key_field",
-          "worldforge:rift_key_grove"
+          {
+            "item": "worldforge:rift_key_shelf"
+          },
+          {
+            "item": "worldforge:rift_key_field"
+          },
+          {
+            "item": "worldforge:rift_key_grove"
+          }
         ]
       }
     },

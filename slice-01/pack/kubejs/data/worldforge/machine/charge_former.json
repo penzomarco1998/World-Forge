@@ -118,7 +118,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:charge_mold"
+          {
+            "item": "worldforge:charge_mold"
+          }
         ]
       }
     },

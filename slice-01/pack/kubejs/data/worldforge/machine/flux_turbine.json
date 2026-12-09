@@ -92,7 +92,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:turbine_stator"
+          {
+            "item": "worldforge:turbine_stator"
+          }
         ]
       }
     }

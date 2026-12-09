@@ -80,9 +80,15 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:collector_tuner",
-          "worldforge:collector_tuner_storm",
-          "worldforge:collector_tuner_resonant"
+          {
+            "item": "worldforge:collector_tuner"
+          },
+          {
+            "item": "worldforge:collector_tuner_storm"
+          },
+          {
+            "item": "worldforge:collector_tuner_resonant"
+          }
         ]
       }
     },

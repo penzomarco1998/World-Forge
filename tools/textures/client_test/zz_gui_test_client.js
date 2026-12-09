@@ -10,7 +10,7 @@ ClientEvents.tick(e => {
   gtTick++
   if (gtTick == 20) { mc.options.pauseOnLostFocus = false; try { mc.getWindow().setWindowed(1600, 900) } catch (err) { console.info('[GUITEST] window ' + err) } }
   let p = mc.player.position()
-  if (gtLast && gtTick > 150 && p.distanceTo(gtLast) > 1) gtStep = 0
+  if (gtLast && gtTick > 40 && p.distanceTo(gtLast) > 1) gtStep = 0
   gtLast = p
   if (gtStep < 0) return
   gtStep++

@@ -99,7 +99,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:biofuel"
+          {
+            "item": "worldforge:biofuel"
+          }
         ]
       }
     },

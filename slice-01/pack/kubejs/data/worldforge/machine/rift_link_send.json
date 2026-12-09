@@ -112,7 +112,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:rift_key"
+          {
+            "item": "worldforge:rift_key"
+          }
         ]
       }
     },

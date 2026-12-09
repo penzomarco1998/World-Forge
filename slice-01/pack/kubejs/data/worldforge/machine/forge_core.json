@@ -205,7 +205,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:forged_stone"
+          {
+            "item": "worldforge:forged_stone"
+          }
         ]
       }
     },
@@ -217,7 +219,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:ferrous_lode"
+          {
+            "item": "worldforge:ferrous_lode"
+          }
         ]
       }
     },
@@ -229,7 +233,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:cupric_lode"
+          {
+            "item": "worldforge:cupric_lode"
+          }
         ]
       }
     },
@@ -241,7 +247,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:pale_lode"
+          {
+            "item": "worldforge:pale_lode"
+          }
         ]
       }
     },
@@ -253,7 +261,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:storm_charge"
+          {
+            "item": "worldforge:storm_charge"
+          }
         ]
       }
     },
@@ -265,7 +275,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:living_soil"
+          {
+            "item": "worldforge:living_soil"
+          }
         ]
       }
     },
@@ -277,7 +289,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:biomass"
+          {
+            "item": "worldforge:biomass"
+          }
         ]
       }
     },
@@ -289,7 +303,9 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:resonant_crystal"
+          {
+            "item": "worldforge:resonant_crystal"
+          }
         ]
       }
     },
@@ -301,11 +317,21 @@
       "texture": "worldforge:textures/gui/slot.png",
       "ghost": {
         "items": [
-          "worldforge:crust_charge",
-          "worldforge:flow_charge",
-          "worldforge:air_charge",
-          "worldforge:life_charge",
-          "worldforge:genesis_charge"
+          {
+            "item": "worldforge:crust_charge"
+          },
+          {
+            "item": "worldforge:flow_charge"
+          },
+          {
+            "item": "worldforge:air_charge"
+          },
+          {
+            "item": "worldforge:life_charge"
+          },
+          {
+            "item": "worldforge:genesis_charge"
+          }
         ]
       }
     },

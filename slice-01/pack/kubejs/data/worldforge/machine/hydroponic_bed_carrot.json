@@ -20,7 +20,7 @@
     {
       "type": "custommachinery:background",
       "texture": "worldforge:textures/gui/machine/hydroponic_bed_carrot.png",
-      "width": 176,
+      "width": 198,
       "height": 171
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "type": "custommachinery:status",
-      "x": 89,
+      "x": 100,
       "y": 62,
       "width": 12,
       "height": 12,
@@ -44,7 +44,7 @@
     },
     {
       "type": "custommachinery:progress",
-      "x": 83,
+      "x": 94,
       "y": 41,
       "width": 24,
       "height": 16,
@@ -53,14 +53,14 @@
     },
     {
       "type": "custommachinery:player_inventory",
-      "x": 7,
+      "x": 18,
       "y": 88,
       "texture": "worldforge:textures/gui/inventory.png"
     },
     {
       "type": "custommachinery:slot",
       "id": "out",
-      "x": 146,
+      "x": 168,
       "y": 40,
       "texture": "worldforge:textures/gui/slot_out.png"
     }
