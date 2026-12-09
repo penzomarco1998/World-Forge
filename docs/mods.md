@@ -61,7 +61,7 @@ edit `pack/mods.json`, run `tools/resolve_mods.py`, then this script.
 | [FerriteCore](https://modrinth.com/mod/ferrite-core) | 7.0.3-neoforge | both | - | performance: memory |
 | [ImmediatelyFast](https://modrinth.com/mod/immediatelyfast) | 1.6.15+1.21.1-neoforge | client | - | performance: rendering |
 | [Inventory Profiles Next](https://modrinth.com/mod/inventory-profiles-next) | neoforge-1.21.1-2.2.5 | client | - | inventory sorting (early inventory sanity) |
-| [Iris Shaders](https://modrinth.com/mod/iris) | 1.8.14-beta.1+1.21.1-neoforge | client | - | shader support for watching the formed world |
+| [Iris Shaders](https://modrinth.com/mod/iris) | 1.8.12+1.21.1-neoforge | client | - | shader support for watching the formed world; pinned to the build matching Sodium 0.8.13 |
 | [Jade 🔍](https://modrinth.com/mod/jade) | 15.11.0+neoforge | both | - | machine status and idle reasons at a glance |
 | [Just Enough Items (JEI)](https://modrinth.com/mod/jei) | 19.76.1.484 | client | - | recipe viewer: every custom recipe shows up in it |
 | [KubeJS](https://modrinth.com/mod/kubejs) | 2101.7.2-build.381 | both | - | items, fluids, recipes, world logic |
@@ -73,10 +73,10 @@ edit `pack/mods.json`, run `tools/resolve_mods.py`, then this script.
 | [Mouse Tweaks](https://modrinth.com/mod/mouse-tweaks) | 1.21-2.26.1-neoforge | client | - | QoL |
 | [Packet Fixer](https://modrinth.com/mod/packet-fixer) | 3.3.1 | both | - | big quest book / AE2 packets |
 | [Polymorph](https://modrinth.com/mod/polymorph) | 1.1.0+1.21.1 | both | - | resolves recipe conflicts between mods |
-| [Reese's Sodium Options](https://modrinth.com/mod/reeses-sodium-options) | mc1.21.1-2.2.9+neoforge | client | - | performance: options screen |
+| [Reese's Sodium Options](https://modrinth.com/mod/reeses-sodium-options) | mc1.21.1-2.2.6+neoforge | client | - | performance: options screen; pinned to the build matching Sodium 0.8.13 |
 | [Simple Backups](https://modrinth.com/mod/simple-backups) | 1.21-4.0.21 | server | - | world backups for a 60-hour save |
-| [Sodium](https://modrinth.com/mod/sodium) | mc1.21.1-0.8.15-neoforge | client | - | performance: rendering |
-| [Sodium Extra](https://modrinth.com/mod/sodium-extra) | mc1.21.1-0.9.7+neoforge | client | - | performance: rendering options |
+| [Sodium](https://modrinth.com/mod/sodium) | mc1.21.1-0.8.13-neoforge | client | - | performance: rendering; pinned to 0.8.13: 0.8.14+ declares Veil < 4.5.3 (bundled in Create Aeronautics/Sable) incompatible |
+| [Sodium Extra](https://modrinth.com/mod/sodium-extra) | mc1.21.1-0.9.5+neoforge | client | - | performance: rendering options; pinned to the build matching Sodium 0.8.13 |
 | [Sound Physics Remastered](https://modrinth.com/mod/sound-physics-remastered) | neoforge-1.21.1-1.5.5 | client | - | station acoustics |
 | [spark](https://modrinth.com/mod/spark) | 1.10.124-neoforge | both | - | profiler for big factories |
 | [TrashSlot](https://modrinth.com/mod/trashslot) | 21.1.11+neoforge-1.21.1 | both | - | QoL |

@@ -47,7 +47,7 @@ Removed off-limits items, creative/debug items (creative motor/crate/tank/cells/
 creative vending, command computer, Custom Machinery creator tools).
 
 ## Verified (headless, 2026-12-09, all 95 mods)
-- Server boots, 0 KubeJS errors.
+- Server boots, 0 KubeJS errors. `tools/check_mods.py` (FML launch checks incl. jar-in-jar and "incompatible" declarations) passes on the client and server sets; Sodium family pinned to 0.8.13 because 0.8.14+ declares the Veil bundled in Create Aeronautics incompatible.
 - Reachability audit (recipe dump from the running server): every quest item and every functional item of the
   gameplay mods is reachable from the station's renewable sources. What stays unreachable is decorative vanilla
   (nether wart, prismarine, shulker shells, netherite gear...), creative items and removed off-limits items.
