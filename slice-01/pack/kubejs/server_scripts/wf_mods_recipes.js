@@ -73,6 +73,14 @@ ServerEvents.recipes(event => {
   mix(flat([I(WF('forged_stone')), I(WF('biomass')), [F('minecraft:water', 100)]]), [out('minecraft:mossy_cobblestone', 1)])
   mix(flat([I('minecraft:dirt'), I(WF('biomass'), 2), [F('minecraft:water', 100)]]), [out('minecraft:moss_block', 1)])
   mix(flat([I(WF('forged_stone')), I(WF('void_mote'), 2), [F(WF('breath'), 50)]]), [out('minecraft:end_stone', 1)])
+  // Levitite (Create Aeronautics). The mod only sets it in the world: pour Levitite Blend, light it, and the pool
+  // crystallises in place (the block drops nothing when mined). That stays. For a factory, a heated press sets one
+  // bucket of blend into one block, the same cost as the in-world pool: 8 end stone powder + 4 zinc nuggets per block.
+  // Superheated (Stage III blaze cake) gives the pearlescent kind, which in the world needs soul fire.
+  event.custom({ type: 'create:compacting', heat_requirement: 'heated',
+    ingredients: [F('aeronautics:levitite_blend', 1000)], results: [out('aeronautics:levitite', 1)] }).id('worldforge:levitite_setting')
+  event.custom({ type: 'create:compacting', heat_requirement: 'superheated',
+    ingredients: [F('aeronautics:levitite_blend', 1000)], results: [out('aeronautics:pearlescent_levitite', 1)] }).id('worldforge:pearlescent_levitite_setting')
   event.stonecutting('minecraft:cobblestone', WF('forged_stone'))
   event.stonecutting('minecraft:stone', WF('forged_stone'))
   // Gravel and flint without a crushing chain: sand packed with Dross; flint knapped from gravel.
