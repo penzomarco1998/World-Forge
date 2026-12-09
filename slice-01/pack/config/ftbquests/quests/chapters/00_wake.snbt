@@ -1,0 +1,319 @@
+{
+	id: "AD456DBB9BCB8CE6"
+	group: ""
+	order_index: 0
+	filename: "00_wake"
+	icon: {
+		count: 1
+		id: "minecraft:redstone_lamp"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "2C41219107E71CE6"
+			x: 0.0d
+			y: 0.0d
+			dependencies: [ ]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "9A6BCDD55304BAF9"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "ACAA8503192B8693"
+			x: -2.0d
+			y: -2.0d
+			dependencies: [
+				"2C41219107E71CE6"
+			]
+			shape: "square"
+			tasks: [
+				{
+					id: "BD4C5C286E6AA392"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "46EDB03639345F54"
+			x: -2.0d
+			y: 2.0d
+			dependencies: [
+				"2C41219107E71CE6"
+			]
+			tasks: [
+				{
+					id: "E88DB6A4EB8994B5"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:goggles"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "3F0EB877DE4C222A"
+			x: 2.0d
+			y: 0.0d
+			dependencies: [
+				"2C41219107E71CE6"
+			]
+			tasks: [
+				{
+					id: "18BDB7B3A714D2BB"
+					type: "observation"
+					observe_type: 0
+					to_observe: "custommachinery:custom_machine_block"
+					timer: 0L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "427D094B4104B343"
+			x: 4.0d
+			y: 0.0d
+			dependencies: [
+				"3F0EB877DE4C222A"
+			]
+			tasks: [
+				{
+					id: "D43DE5E343499355"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:void_mote"
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "38E761CF27258CC1"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					count: 8
+				}
+			]
+		}
+		{
+			id: "5FAF8FB972C112C9"
+			x: 6.0d
+			y: -1.0d
+			dependencies: [
+				"427D094B4104B343"
+			]
+			tasks: [
+				{
+					id: "BF388C896E114A1B"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:inert_matter"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "4F4E1509E9004494"
+			x: 6.0d
+			y: 1.0d
+			dependencies: [
+				"427D094B4104B343"
+			]
+			tasks: [
+				{
+					id: "490464272543D764"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:flux_coil"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "D5B4A14C834ECB5A"
+			x: 8.0d
+			y: -1.0d
+			dependencies: [
+				"5FAF8FB972C112C9"
+			]
+			tasks: [
+				{
+					id: "000966F78371DA5F"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:machine_frame"
+					}
+					count: 16L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "2C3977A14C53A27F"
+			x: 8.0d
+			y: 1.0d
+			dependencies: [
+				"5FAF8FB972C112C9"
+				"4F4E1509E9004494"
+			]
+			tasks: [
+				{
+					id: "192527B475DC4D35"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:flux_conduit"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "9D2F0D88DA57F423"
+			x: 10.0d
+			y: 0.0d
+			dependencies: [
+				"D5B4A14C834ECB5A"
+				"2C3977A14C53A27F"
+			]
+			tasks: [
+				{
+					id: "9CF0792FB365C5EA"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:flux_turbine"
+						}
+					}
+					count: 1L
+					match_components: "fuzzy"
+				}
+			]
+			rewards: [
+				{
+					id: "5B595F3C3FCF8F48"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					count: 8
+				}
+			]
+		}
+		{
+			id: "EA4DA3F530E860D4"
+			x: 12.0d
+			y: 0.0d
+			dependencies: [
+				"9D2F0D88DA57F423"
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "14DC77BEB66557C4"
+					type: "gamestage"
+					stage: "wf_turbine_online"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "99AD8E3A8FB45E46"
+			x: 14.0d
+			y: -1.0d
+			dependencies: [
+				"EA4DA3F530E860D4"
+			]
+			tasks: [
+				{
+					id: "0BAB392572D1F327"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:void_mote"
+					}
+					count: 64L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "4EB120E3B7F1D2C0"
+			x: 14.0d
+			y: 1.0d
+			dependencies: [
+				"EA4DA3F530E860D4"
+			]
+			tasks: [
+				{
+					id: "B216156067C017E8"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:void_collector"
+						}
+					}
+					count: 1L
+					match_components: "fuzzy"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "F03990106FB57351"
+			x: 16.0d
+			y: 0.0d
+			dependencies: [
+				"99AD8E3A8FB45E46"
+				"4EB120E3B7F1D2C0"
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "9C12BFBFE2A20465"
+					type: "item"
+					item: {
+						count: 1
+						id: "custommachinery:custom_machine_item"
+						components: {
+							"custommachinery:machine": "worldforge:strata_press"
+						}
+					}
+					count: 1L
+					match_components: "fuzzy"
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [ ]
+}

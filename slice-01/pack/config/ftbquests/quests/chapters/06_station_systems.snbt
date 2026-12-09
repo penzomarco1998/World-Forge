@@ -1,9 +1,8 @@
 {
 	id: "DF0BE815D649F1EB"
 	group: ""
-	order_index: 5
-	filename: "station_systems"
-	title: "Station Systems"
+	order_index: 6
+	filename: "06_station_systems"
 	icon: {
 		count: 1
 		id: "functionalstorage:oak_1"
@@ -15,13 +14,6 @@
 			id: "8A734014254BCE88"
 			x: 0.0d
 			y: 0.0d
-			title: "Station Systems"
-			subtitle: "The tools around the lines"
-			description: [
-				"This chapter is the station's toolkit: storage, decoration, computers, flight, the ME network."
-				"None of it makes resources. Each tool opens when a line gives you the material it needs,"
-				"so you meet it the moment it starts saving you time."
-			]
 			dependencies: [
 				"EA4DA3F530E860D4"
 			]
@@ -39,12 +31,6 @@
 			id: "7238312F04754552"
 			x: 2.0d
 			y: -2.0d
-			title: "A Bag Woven From Nothing"
-			subtitle: "Inventory sanity"
-			description: [
-				"A &6Backpack&r from string, Inert Matter and a chest. Leather comes later; your pockets can't wait."
-				"Upgrades follow the lines: the top tiers need a &bResonant Crystal&r (Stage IV)."
-			]
 			dependencies: [
 				"8A734014254BCE88"
 				"5FAF8FB972C112C9"
@@ -66,12 +52,6 @@
 			id: "B7F7175DC05C4458"
 			x: 2.0d
 			y: 0.0d
-			title: "Drawers"
-			subtitle: "One block, one material"
-			description: [
-				"&6Drawers&r hold one item in bulk: Forged Stone, Lodes, Dross. A &6Storage Controller&r (a Flux Coil at its heart)"
-				"joins them into one face your belts can feed."
-			]
 			dependencies: [
 				"8A734014254BCE88"
 				"4F4E1509E9004494"
@@ -102,13 +82,6 @@
 			id: "79F5511AB92D6465"
 			x: 4.0d
 			y: -2.0d
-			title: "Pigments"
-			subtitle: "Biomass carries colour"
-			description: [
-				"Mix 1 Biomass with an additive in a Create mixer:"
-				"&8Dross&r -> black, &fInert Matter&r -> white, sand -> brown, 2 Biomass + water -> green."
-				"Stage II adds &credstone&r -> red and &egold nugget&r -> yellow; lapis is blue. The rest mix as usual."
-			]
 			dependencies: [
 				"8A734014254BCE88"
 				"35E1861B7382F0CE"
@@ -139,13 +112,6 @@
 			id: "7FD27F451DE43121"
 			x: 6.0d
 			y: -2.0d
-			title: "Wood Grains"
-			subtitle: "One tree, many woods"
-			description: [
-				"Oak is the only wood that grows here. Soak 2 oak logs with a dye and 100 mB water in a mixer:"
-				"brown -> spruce, white -> birch, green -> jungle, orange -> acacia, black -> dark oak, red -> mangrove, pink -> cherry."
-				"Spore Acid instead of water gives crimson (red) and warped (cyan) stems."
-			]
 			dependencies: [
 				"79F5511AB92D6465"
 				"6FFF011F5FBEB3D9"
@@ -176,14 +142,6 @@
 			id: "26B5E192A02E026A"
 			x: 4.0d
 			y: 0.0d
-			title: "Strata"
-			subtitle: "Stone with a trace of metal"
-			description: [
-				"Forged Stone plus a mineral trace in a mixer gives the old stones back, for building:"
-				"iron nugget -> crimsite, copper nugget -> veridium, zinc -> asurine, gold -> ochrum; sand -> tuff; brine -> dripstone."
-				"2 Forged Stone + 1 Dross compact into cobbled deepslate. A stonecutter turns Forged Stone into stone or cobble."
-				"None of these crush back into anything. They are for making the station beautiful."
-			]
 			dependencies: [
 				"8A734014254BCE88"
 				"F9334A583AB1AF64"
@@ -214,13 +172,6 @@
 			id: "A6026136626BCA7C"
 			x: 6.0d
 			y: 0.0d
-			title: "A Station Worth Watching"
-			subtitle: "Build for the ending"
-			description: [
-				"The end of this pack is sitting back and watching your factory run. Make it worth watching:"
-				"Copycats, Design n' Decor, Macaw's doors/windows/roofs/bridges/lights, Framed Blocks and the Chipped workbenches"
-				"all take materials you already make. Glass windows come in Stage II."
-			]
 			dependencies: [
 				"26B5E192A02E026A"
 			]
@@ -236,12 +187,6 @@
 			id: "386883A6FCD7FA95"
 			x: 8.0d
 			y: -1.0d
-			title: "Gravel and Flint"
-			subtitle: "Packed, not crushed"
-			description: [
-				"2 sand + 1 Dross compact into 2 gravel. 3 gravel knap into 1 flint."
-				"No hammer, no sieve: gravel is made, not broken out of stone."
-			]
 			dependencies: [
 				"26B5E192A02E026A"
 				"8F67B74DB169E47E"
@@ -272,12 +217,6 @@
 			id: "D637580D6BD20B99"
 			x: 10.0d
 			y: 1.0d
-			title: "A Computer for the Forge"
-			subtitle: "Count, don't guess"
-			description: [
-				"A &6Computer&r (CC: Tweaked) reads tanks and inventories over wired modems."
-				"Write a script that shows your Water, Magma and Lode rates on a &6Monitor&r: Forge stages are rates, not piles."
-			]
 			dependencies: [
 				"8A734014254BCE88"
 				"A312D30580DF8B00"
@@ -308,11 +247,6 @@
 			id: "F9523E361A7940DF"
 			x: 10.0d
 			y: -1.0d
-			title: "Amethyst"
-			subtitle: "Quartz grown in Breath"
-			description: [
-				"2 quartz + 1 lapis + 100 mB Breath in a mixer: 2 amethyst shards (spyglass, pulse timer, sensors)."
-			]
 			dependencies: [
 				"386883A6FCD7FA95"
 				"C99EBFF5099FD68A"
@@ -334,11 +268,6 @@
 			id: "00DC301A3BD2E79C"
 			x: 12.0d
 			y: -1.0d
-			title: "Wax Without Bees"
-			subtitle: "Sugar, heat, biomass"
-			description: [
-				"2 sugar + 1 Biomass + 250 mB water, heated: 1 honeycomb. Wax keeps your copper bright."
-			]
 			dependencies: [
 				"7FD27F451DE43121"
 				"05F7B564B27BE660"
@@ -360,12 +289,6 @@
 			id: "A2A0A7A42C1CF810"
 			x: 12.0d
 			y: 2.0d
-			title: "Void Pearl"
-			subtitle: "The void, bottled"
-			description: [
-				"4 Void Motes + 1 Storm Charge + 250 mB Breath, heated: one &5ender pearl&r."
-				"Pearls open everything wireless: ME and CC wireless terminals, Tom's wireless terminal, ender drawers, magnets."
-			]
 			dependencies: [
 				"6C7282C443D03ECE"
 				"2D0084AB19B79818"
@@ -387,13 +310,6 @@
 			id: "9E8F863D12EFC5A3"
 			x: 12.0d
 			y: 4.0d
-			title: "Electricity, From Rotation Only"
-			subtitle: "Crafts & Additions"
-			description: [
-				"The &6Alternator&r turns rotation into FE; the &6Electric Motor&r turns it back. Both need a Storm Charge."
-				"FE is never free here: every joule started as Void Flux in a turbine or a turned crank."
-				"You need it for the ME network and its Charger."
-			]
 			dependencies: [
 				"8A734014254BCE88"
 				"6C7282C443D03ECE"
@@ -415,11 +331,6 @@
 			id: "E6A7F7D5E042D595"
 			x: 14.0d
 			y: 3.0d
-			title: "Wings of Breath"
-			subtitle: "Flight over the void"
-			description: [
-				"A &6Jetpack&r runs on a backtank and needs two Condenser Fins. Flight is the Air line's gift: build outward, fall less."
-			]
 			dependencies: [
 				"2D0084AB19B79818"
 				"9E8F863D12EFC5A3"
@@ -441,12 +352,6 @@
 			id: "47DB9E1F0F1F4BB9"
 			x: 14.0d
 			y: 5.0d
-			title: "Lighter Than Air"
-			subtitle: "Create Aeronautics"
-			description: [
-				"Mill end stone (Forged Stone + 2 Void Motes + 50 mB Breath in a mixer) into &dend stone powder&r:"
-				"the base of levitite, which lifts flying contraptions. An airship can carry supplies to an outpost platform."
-			]
 			dependencies: [
 				"2D0084AB19B79818"
 			]
@@ -476,12 +381,6 @@
 			id: "B79E3DCFDABFA45B"
 			x: 14.0d
 			y: 1.0d
-			title: "Certus Quartz"
-			subtitle: "Crust and Air, crystallised again"
-			description: [
-				"2 quartz + 1 Storm Charge + 250 mB Cold Vapor in a mixer: 4 &bcertus quartz&r."
-				"No meteorites, no growing crystals: certus is made like everything else here."
-			]
 			dependencies: [
 				"3EC29A733DC77400"
 				"6C7282C443D03ECE"
@@ -504,13 +403,6 @@
 			id: "143220D147F034BB"
 			x: 16.0d
 			y: 1.0d
-			title: "Presses and Processors"
-			subtitle: "Applied Energistics"
-			description: [
-				"Each &6inscriber press&r is crafted once from 2 iron blocks, 2 Storm Charges and a core:"
-				"certus (calculation), gold block (logic), quartz block (silicon). The engineering press needs a Resonant Crystal."
-				"Sky Stone: 4 Forged Stone + 4 Void Motes + 1 Storm Charge, compacted."
-			]
 			dependencies: [
 				"B79E3DCFDABFA45B"
 				"9E8F863D12EFC5A3"
@@ -559,12 +451,6 @@
 			id: "A8C69283A8826B4C"
 			x: 18.0d
 			y: 1.0d
-			title: "The ME Network"
-			subtitle: "A Resonant heart"
-			description: [
-				"The &6ME Controller&r has a &bResonant Crystal&r at its core. From here, storage and autocrafting run themselves."
-				"There is no Matter Condenser and no singularity: storage is for running the web, not compressing it."
-			]
 			dependencies: [
 				"143220D147F034BB"
 				"9F6BD20A2AA741F3"
@@ -604,12 +490,6 @@
 			id: "81582274CB581A3A"
 			x: 20.0d
 			y: 0.0d
-			title: "Autocrafting"
-			subtitle: "Patterns, not hands"
-			description: [
-				"&6Pattern Providers&r and &6Molecular Assemblers&r craft Charges, molds and parts on demand."
-				"Genesis asks for every line at once: let the network make the small parts."
-			]
 			dependencies: [
 				"A8C69283A8826B4C"
 			]
@@ -639,12 +519,6 @@
 			id: "3E51D6F881984BB0"
 			x: 20.0d
 			y: 2.0d
-			title: "Watch It Run"
-			subtitle: "The point of all this"
-			description: [
-				"An &6ME Bridge&r (Advanced Peripherals) lets a computer read the whole network."
-				"Put every Forge input on one wall of monitors. In Genesis you will want to see a stall before the Core does."
-			]
 			dependencies: [
 				"A8C69283A8826B4C"
 				"D637580D6BD20B99"
@@ -666,11 +540,6 @@
 			id: "8CA4E522D4645C53"
 			x: 22.0d
 			y: 1.0d
-			title: "Wireless Terminal"
-			subtitle: "The station in your pocket"
-			description: [
-				"A &6wireless universal terminal&r reaches the network from anywhere on the station."
-			]
 			dependencies: [
 				"A8C69283A8826B4C"
 				"A2A0A7A42C1CF810"
@@ -682,6 +551,264 @@
 					item: {
 						count: 1
 						id: "ae2wtlib:wireless_universal_terminal"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "1E38846622754DDE"
+			x: 2.0d
+			y: 7.0d
+			dependencies: [
+				"8A734014254BCE88"
+				"F9334A583AB1AF64"
+			]
+			tasks: [
+				{
+					id: "860041EEF5A01187"
+					type: "item"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:iron_barrel"
+					}
+					count: 1L
+				}
+				{
+					id: "645475A150CF874F"
+					type: "item"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:stack_upgrade_tier_1"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "953DD1C59F4750CE"
+			x: 4.0d
+			y: 7.0d
+			dependencies: [
+				"8A734014254BCE88"
+				"D99B552C7660F550"
+			]
+			tasks: [
+				{
+					id: "509F57DD4FFA5150"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:andesite_funnel"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "8E9996B9E749310C"
+			x: 6.0d
+			y: 8.0d
+			dependencies: [
+				"953DD1C59F4750CE"
+				"873657CDC360BED3"
+			]
+			tasks: [
+				{
+					id: "5C3097ED8E5C87B0"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:spout"
+					}
+					count: 1L
+				}
+				{
+					id: "7846197A96EC5620"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:item_drain"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "E1BCD972EFA4861D"
+			x: 8.0d
+			y: 7.0d
+			dependencies: [
+				"953DD1C59F4750CE"
+				"05F7B564B27BE660"
+			]
+			tasks: [
+				{
+					id: "5EC31D05A22EE68F"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:brass_funnel"
+					}
+					count: 2L
+				}
+				{
+					id: "A88D038BE4EFAFBF"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:smart_chute"
+					}
+					count: 1L
+				}
+				{
+					id: "BF38B2C039BDEB17"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:mechanical_arm"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "E17E1E0502C656A6"
+			x: 10.0d
+			y: 8.0d
+			dependencies: [
+				"E1BCD972EFA4861D"
+			]
+			tasks: [
+				{
+					id: "644AF62B36D4D28E"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:display_link"
+					}
+					count: 1L
+				}
+				{
+					id: "1C6032454BBEF4A9"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:display_board"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "303BB1D88E73CDB9"
+			x: 10.0d
+			y: 6.0d
+			dependencies: [
+				"E1BCD972EFA4861D"
+			]
+			tasks: [
+				{
+					id: "6BCCA097FC3C47FC"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:packager"
+					}
+					count: 2L
+				}
+				{
+					id: "43EB0819C8F65FE1"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:stock_link"
+					}
+					count: 1L
+				}
+				{
+					id: "8ED3EDC8CB7651F7"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:stock_ticker"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "23FE565A18EAA8F5"
+			x: 12.0d
+			y: 6.0d
+			dependencies: [
+				"303BB1D88E73CDB9"
+			]
+			tasks: [
+				{
+					id: "09E754B4B9E1EB5B"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:factory_gauge"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "40EF05D2C57128C1"
+			x: 12.0d
+			y: 8.0d
+			dependencies: [
+				"303BB1D88E73CDB9"
+			]
+			optional: true
+			tasks: [
+				{
+					id: "CE0940F4C8BB39B9"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:package_frogport"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "A7911B3472E30786"
+			x: 14.0d
+			y: 7.0d
+			dependencies: [
+				"E1BCD972EFA4861D"
+			]
+			optional: true
+			tasks: [
+				{
+					id: "1D14A282BA4D238C"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:schematic_table"
+					}
+					count: 1L
+				}
+				{
+					id: "60E85809D6AB7899"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:schematicannon"
 					}
 					count: 1L
 				}

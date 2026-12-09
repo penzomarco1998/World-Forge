@@ -1,7 +1,6 @@
 # World Forge — "Station Systems" chapter: the support mods (pack/mods.json), each introduced at the stage whose
 # material unlocks it. Executed by build_quests.py after quests_late.py (shares its helpers).
 # Same rules: every task is make / build / run, rewards are modest and never skip a step.
-W = lambda x: 'worldforge:' + x
 
 # ---------------------------------------------------------------- Stage 0-I
 quest('sys', 0, 0, 'Station Systems', 'The tools around the lines',
@@ -100,4 +99,45 @@ quest('wireless', 22, 1, 'Wireless Terminal', 'The station in your pocket',
       ['A &6wireless universal terminal&r reaches the network from anywhere on the station.'],
       [item('ae2wtlib:wireless_universal_terminal')], deps=['me', 'pearl'])
 
-write_chapter('systems', 'station_systems', 'Station Systems', 'functionalstorage:oak_1', 5)
+# ---------------------------------------------------------------- Logistics (Create 6), a row under the rest
+quest('barrels', 2, 7, 'Barrels That Grow', 'Sophisticated Storage',
+      ['A &6Sophisticated Barrel&r upgrades in place: iron, gold, diamond tiers, and &6Stack Upgrades&r that multiply',
+       'what each slot holds. One barrel of Forged Stone instead of a wall of chests.'],
+      [item('sophisticatedstorage:iron_barrel'), item('sophisticatedstorage:stack_upgrade_tier_1')], deps=['sys', 'iron'])
+quest('funnels', 4, 7, 'Funnels and Chutes', 'Belts that sort themselves',
+      ['An &6Andesite Funnel&r pulls items off a belt into a machine or pushes them out of one. With a filter (right-click',
+       'with an item) it only takes that item. This is how one belt feeds the Forge Core four different inputs.'],
+      [item('create:andesite_funnel', 4)], deps=['sys', 'belts'])
+quest('spout', 6, 8, 'Spout and Drain', 'Fluids into items and back',
+      ['A &6Spout&r over a Depot or belt fills buckets and bottles; an &6Item Drain&r empties them into pipes.',
+       'Recipes that take a bucket (Specimen Vat, Tuners, Rift Keys) are made this way without touching a tank.'],
+      [item('create:spout'), item('create:item_drain')], deps=['funnels', 'smelter'])
+quest('brass_log', 8, 7, 'Brass Logistics', 'Smarter routing',
+      ['Brass opens the precise parts: &6Brass Funnels&r and &6Smart Chutes&r with stack-size filters, and the',
+       '&6Mechanical Arm&r, which moves items between up to dozens of inputs and outputs on its own.'],
+      [item('create:brass_funnel', 2), item('create:smart_chute'), item('create:mechanical_arm')], deps=['funnels', 'ember'])
+quest('display', 10, 8, 'Readouts', 'Know before it stalls',
+      ['A &6Display Link&r reads a tank, a vault or a stockpile and writes it on a &6Display Board&r.',
+       'Point one at every Forge input. A rate you can see is a stall you can prevent.'],
+      [item('create:display_link'), item('create:display_board', 4)], deps=['brass_log'])
+quest('packages', 10, 6, 'Packages', 'Create 6 logistics',
+      ['A &6Packager&r boxes items from an inventory; a &6Stock Link&r puts it on a logistics network;',
+       'a &6Stock Ticker&r shows everything on that network and orders it out as packages.',
+       'Packages ride belts, chains and Frogports anywhere on the station.'],
+      [item('create:packager', 2), item('create:stock_link'), item('create:stock_ticker')], deps=['brass_log'])
+quest('gauges', 12, 6, 'Factory Gauges', 'Production that asks for itself',
+      ['A &6Factory Gauge&r watches a stock level and requests the ingredients to keep it topped up.',
+       'Chain gauges from Charges back to raw Inert Matter and the line restocks the Core by itself:',
+       'exactly what the Genesis test asks for.'],
+      [item('create:factory_gauge', 4)], deps=['packages'])
+quest('frogport', 12, 8, 'Frogports', 'Packages across the station',
+      ['A &6Package Frogport&r catches packages off a chain conveyor and drops them where they belong.',
+       'Run a chain between the bays and stop belting everything through the middle of the deck.'],
+      [item('create:package_frogport', 2)], deps=['packages'], optional=True)
+quest('schematics', 14, 7, 'Schematics', 'Build it twice, place it once',
+      ['A &6Schematic Table&r and a &6Schematicannon&r copy a structure you built and print it again from materials.',
+       'Useful for repeating a Collector pad with its Vanes, or a whole Fractional Tower.'],
+      [item('create:schematic_table'), item('create:schematicannon')], deps=['brass_log'], optional=True)
+
+write_chapter('systems', '06_station_systems', 'Station Systems', 'functionalstorage:oak_1',
+              ['Storage, decoration, computers, flight and the ME network. Open alongside the stages.'])

@@ -1,15 +1,37 @@
-"""Builds the FTB Quests chapter "Wake & Crust" (Stage 0-I) as SNBT.
+"""Builds the World Forge FTB Quests book (FTB Quests 2101.1.x, MC 1.21.1) as SNBT.
 
-Run: python3 build_quests.py <pack_dir>
-Text lives here so it can be edited and diffed; IDs are stable hashes of the quest keys.
-[SPIKE] FTB Quests 2101.x may migrate titles/descriptions into lang/en_us.snbt on first load;
-open the book once in edit mode and save so the files are rewritten in the current format.
-[SPIKE] Machine-item tasks match on the custommachinery:machine data component.
+Run: python3 build_quests.py <pack_dir> [--items items.txt] [--reachable reachable.txt]
+
+Chapters live in quests_early.py (Wake, Crust), quests_late.py (Flow, Air, Life, Genesis) and
+quests_mods.py (Station Systems). This file holds the helpers, the writer and the checks.
+
+Output, all under <pack_dir>/config/ftbquests/quests/:
+  data.snbt            book settings (flexible progression, title)
+  chapters/*.snbt      quest structure only (ids, positions, deps, tasks, rewards)
+  lang/en_us.snbt      every title, subtitle and description (the format FTB Quests 2101 saves itself,
+                       so the book is never rewritten on first load)
+
+Rules the checks enforce (they abort the build):
+  * every dependency exists, no cycles, every quest reachable from the first quest of the book;
+  * only task types FTB Quests 2101 knows (the stage task is "gamestage", NOT "stage": a wrong type
+    loads as "Unknown type" and can never complete, which broke every Forge-stage quest before);
+  * machine tasks match the custommachinery:machine component (otherwise ANY machine completes them);
+  * no fluid tasks (FTB fluid tasks only fill through a Task Screen block): use bucket items instead;
+  * with --items, every item id exists in the registry dump (/wfitems on the test server);
+  * with --reachable, every task item can be crafted from the start (tools/headless reach_all.py).
+IDs are stable hashes of the quest keys: keep a quest's key when you edit it, or players lose progress.
 """
 import hashlib, os, re, sys
 
-PACK = sys.argv[1] if len(sys.argv) > 1 else '../pack'
-OUT = os.path.join(PACK, 'config/ftbquests/quests/chapters/wake_and_crust.snbt')
+args = sys.argv[1:]
+def opt(name):
+    if name in args:
+        i = args.index(name); v = args[i + 1]; del args[i:i + 2]; return v
+    return None
+ITEMS_FILE, REACH_FILE = opt('--items'), opt('--reachable')
+PACK = args[0] if args else '../pack'
+QDIR = os.path.join(PACK, 'config/ftbquests/quests')
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 def qid(key):
     return hashlib.sha1(('worldforge:' + key).encode()).hexdigest()[:16].upper()
@@ -18,7 +40,6 @@ def qid(key):
 class D(float): pass      # double
 class L(int): pass        # long
 def key(k):
-    # Bare keys only for plain names; component ids like custommachinery:machine must be quoted.
     return k if re.fullmatch(r'[A-Za-z0-9_.+-]+', k) else snbt(k)
 def snbt(v, ind=0):
     pad, pad1 = '\t' * ind, '\t' * (ind + 1)
@@ -36,216 +57,155 @@ def snbt(v, ind=0):
     raise TypeError(v)
 
 # ---------------------------------------------------------------- task / reward helpers
+W = lambda x: 'worldforge:' + x
 def item(id, n=1):
     return {'type': 'item', 'item': {'count': 1, 'id': id}, 'count': L(n)}
 def machine(mid, n=1):
+    # fuzzy = the task's components must be on the stack; without it every CM machine item matches.
     return {'type': 'item', 'item': {'count': 1, 'id': 'custommachinery:custom_machine_item',
-            'components': {'custommachinery:machine': 'worldforge:' + mid}}, 'count': L(n)}
+            'components': {'custommachinery:machine': 'worldforge:' + mid}}, 'count': L(n),
+            'match_components': 'fuzzy'}
 def check(): return {'type': 'checkmark'}
-def observe(block, desc_ticks=0):
-    return {'type': 'observation', 'observe_type': 0, 'to_observe': block, 'timer': L(desc_ticks)}
-def stage(name): return {'type': 'stage', 'stage': name}
-def fluid(id, mb): return {'type': 'fluid', 'fluid': id, 'amount': L(mb)}
-def r_item(id, n=1): return {'type': 'item', 'item': {'count': n, 'id': id}}
-def r_cmd(cmd): return {'type': 'command', 'command': cmd, 'elevate_perms': True, 'silent': True}
+def observe(block):
+    return {'type': 'observation', 'observe_type': 0, 'to_observe': block, 'timer': L(0)}
+def stage(name): return {'type': 'gamestage', 'stage': name}
+def dim(name): return {'type': 'dimension', 'dimension': name}
+def bucket(fluid_id):
+    """A fluid shown as a filled bucket: FTB fluid tasks can't be completed without a Task Screen."""
+    return item(fluid_id + '_bucket') if ':' in fluid_id else item(W(fluid_id + '_bucket'))
+def r_item(id, n=1): return {'type': 'item', 'item': {'count': 1, 'id': id}, 'count': n}
+def r_xp(n): return {'type': 'xp', 'xp': n}
 
-quests = []
-def quest(key, x, y, title, subtitle, desc, tasks, deps=(), rewards=(), shape=None, size=None):
-    q = {'id': qid(key), 'x': D(x), 'y': D(y), 'title': title, 'subtitle': subtitle,
-         'description': desc, 'dependencies': [qid(d) for d in deps]}
+TASK_TYPES = {'item', 'checkmark', 'observation', 'gamestage', 'dimension'}
+REWARD_TYPES = {'item', 'xp'}
+
+# ---------------------------------------------------------------- book model
+chapters = []          # (meta, quests)
+quests = []            # current chapter
+lang = {}              # translation key -> str or list
+all_quests = {}        # key -> (chapter filename, quest dict)
+order = [0]
+
+def quest(key, x, y, title, subtitle, desc, tasks, deps=(), rewards=(), shape=None, size=None, optional=False):
+    if key in all_quests: raise SystemExit('duplicate quest key: ' + key)
+    q = {'id': qid(key), 'x': D(x), 'y': D(y), 'dependencies': [qid(d) for d in deps]}
     if shape: q['shape'] = shape
     if size: q['size'] = D(size)
+    if optional: q['optional'] = True
     q['tasks'] = [dict({'id': qid('%s/t%d' % (key, i))}, **t) for i, t in enumerate(tasks)]
     q['rewards'] = [dict({'id': qid('%s/r%d' % (key, i))}, **r) for i, r in enumerate(rewards)]
+    q['_key'], q['_deps'] = key, list(deps)
+    lang['quest.%s.title' % q['id']] = title
+    if subtitle: lang['quest.%s.quest_subtitle' % q['id']] = subtitle
+    if desc: lang['quest.%s.quest_desc' % q['id']] = list(desc)
     quests.append(q)
+    all_quests[key] = q
 
-# ================================================================= STAGE 0 — WAKE
-quest('wake', 0, 0, 'Operator, Wake Up', 'Station log, entry 1',
-      ['&dOperator. Systems are mostly dark.',
-       '',
-       'This is a &6World Forge&r station. It was sent into the void with one job: build a world out of nothing.',
-       'Nothing here is free for long. The farm, the planter and the tap keep you alive, not productive.',
-       '',
-       'The &6Forge Core&r in the middle is dark. The four bays around it are offline. Light them, one line at a time.'],
-      [check()], shape='gear', size=2.0)
-
-quest('collector', 2, 0, 'What Still Runs', 'The void is not empty',
-      ['The &5Void Collector&r on the east overhang draws &5Void Flux&r out of open void.',
-       '',
-       'The more open air around and below a Collector, the more Flux it pulls: 15, 30 or 50 mB per second.',
-       'Two Collectors closer than 4 blocks interfere and stop. Growth means building out, not packing in.',
-       'If a machine stops, its status light (top right of its screen, or Jade) says why.',
-       '',
-       'Look at the Collector.'],
-      [observe('custommachinery:custom_machine_block')], deps=['wake'])
-
-quest('crank', 4, 0, 'Turn the Crank', 'Hands before machines',
-      ['The &5Flux Condenser&r next to the Collector turns Flux into &5Void Motes&r.',
-       'It needs rotation. For now, that means you: hold right-click on the hand crank.',
-       '',
-       'Pipe Flux from the Collector into the Condenser first (pipes and a pump are in the Operator Locker).'],
-      [item('worldforge:void_mote', 8)], deps=['collector'], rewards=[r_item('minecraft:bread', 8)])
-
-quest('inert', 6, -1, 'Matter From Nothing', 'Compacting',
-      ['Two Motes pressed together in a basin become &7Inert Matter&r: the feedstock of everything.',
-       'Mechanical Press over a Basin. The crank can drive it, slowly.'],
-      [item('worldforge:inert_matter', 4)], deps=['crank'])
-
-quest('coil', 6, 1, 'Flux Coil', 'Copper that remembers',
-      ['Motes wrapped around copper hold a charge. Every World Forge machine starts with a few.',
-       'You have 16 copper in the Locker. Spend it wisely: more copper comes in Stage I.'],
-      [item('worldforge:flux_coil', 4)], deps=['crank'])
-
-quest('turbine', 8, 0, 'Flux Turbine', 'Burn some, build some',
-      ['The &5Flux Turbine&r burns 25 mB of Flux per second to make 64 RPM (1024 SU).',
-       '',
-       'Every mB you burn is a mB you do not build with. That trade-off follows you for the whole pack.',
-       'There are no water wheels or windmills on this station.'],
-      [machine('flux_turbine')], deps=['inert', 'coil'], rewards=[r_item('create:fluid_pipe', 8)])
-
-quest('power', 10, 0, 'Station Power Restored', 'Lights',
-      ['Feed the Turbine and let it spin.',
-       '',
-       'The first time any Turbine runs, the station lights come back on.'],
-      [stage('wf_turbine_online')], deps=['turbine'], shape='hexagon', size=1.5)
-
-quest('let_it_run', 12, -1, 'Let It Run', 'Your hands are free',
-      ['Put the Turbine on the Condenser and the Press, and stop cranking.',
-       'If you are still clicking, something is not connected.'],
-      [item('worldforge:void_mote', 64)], deps=['power'])
-
-quest('edge', 12, 1, 'Edge of Nothing', 'Build outward',
-      ['One Collector will not feed a Forge. Build a platform out into the void and place a second Collector there.',
-       '',
-       '&eExposure&r: open air in a 7x3x7 box around it, from the floor layer up. Overhangs and thin walkways beat solid floor.',
-       '&eSpacing&r: at least 4 blocks from any other Collector.',
-       '&eLimit&r: 2 Collectors until the Crust stage is done (4 in Flow, 6 after). Grow them with Vanes instead.'],
-      [machine('void_collector')], deps=['power'])
-
-quest('strata_press', 14, 0, 'Strata Press', 'Stage 0 complete',
-      ['Inert Matter pressed in layers becomes stone, and stone carries metal.',
-       '',
-       'The &6Strata Press&r needs 64 RPM. It runs faster the faster you spin it.',
-       '',
-       '&aStage 0 complete.&r The Crust bay is next.'],
-      [machine('strata_press')], deps=['let_it_run', 'edge'], shape='hexagon', size=1.5)
-
-# ================================================================= STAGE I — CRUST
-quest('forged_stone', 16, 0, 'Forged Stone', 'The first ground',
-      ['4 Inert Matter press into 3 &7Forged Stone&r and 1 &8Dross&r.',
-       'Forged Stone works like stone for tools and furnaces.',
-       'Keep the Dross. Nothing the Forge makes is waste.'],
-      [item('worldforge:forged_stone', 32)], deps=['strata_press'])
-
-quest('andesite', 18, -2, 'Andesite From Strata', 'Create, properly',
-      ['2 Forged Stone + 1 Inert Matter in the Press give 2 Andesite.',
-       'Andesite + iron nuggets give Andesite Alloy, and Create opens up.'],
-      [item('create:andesite_alloy', 16)], deps=['forged_stone'])
-
-quest('ferrous', 18, 0, 'Ferrous Lode', 'Iron, compressed',
-      ['2 Forged Stone + 2 Inert Matter + 100 mB Flux press into a &7Ferrous Lode&r.',
-       'Flux goes in as a fluid: pipe it into the Press.'],
-      [item('worldforge:ferrous_lode', 4)], deps=['forged_stone'])
-
-quest('crusher', 20, -1, 'The One Crusher', 'Exactly one crushing step',
-      ['Crushing Wheels break a Lode into 2 crushed ore and sometimes Dross.',
-       'Lodes are the only thing worth crushing here. There is no gravel, no sand, no dust chain.'],
-      [item('create:crushing_wheel', 2)], deps=['andesite', 'ferrous'])
-
-quest('iron', 22, -1, 'First Iron', 'Smelt, or wash for nuggets',
-      ['Smelt crushed iron in a furnace (Biofuel burns well), or blow it through a fan and a campfire.'],
-      [item('minecraft:iron_ingot', 16)], deps=['crusher'],
-      rewards=[r_item('sophisticatedstorage:barrel', 2)])
-
-quest('storage', 24, -2, 'Sorted Storage', 'One screen for everything',
-      ['Chests everywhere is how stations die. Tom\'s Simple Storage: an &eInventory Connector&r ties your barrels and chests together, a &eStorage Terminal&r shows them all.',
-       'Both are made from planks, chests, iron, copper and strata. No rare parts.'],
-      [item('toms_storage:storage_terminal'), item('toms_storage:inventory_connector')],
-      deps=['iron'], rewards=[r_item('toms_storage:inventory_cable', 16)])
-
-quest('cupric', 20, 1, 'Cupric Lode', 'Water is short',
-      ['2 Forged Stone + 1 Inert Matter + 250 mB Water press into a &6Cupric Lode&r.',
-       '',
-       'The Condensation Tap gives 600 mB a minute. That is not much.'],
-      [item('worldforge:cupric_lode', 4)], deps=['ferrous'])
-
-quest('dew', 22, 2, 'Flux Dew', 'Water, at a price',
-      ['Mix 1000 mB Flux with 1 Inert Matter to get 250 mB Water.',
-       'It works. It is expensive. A real water line comes with the Flow stage.'],
-      [fluid('minecraft:water', 1000)], deps=['cupric'])
-
-quest('planter', 18, 3, 'Dross Has a Use', 'The seed of the Life line',
-      ['The &2Cultivation Planter&r feeds on Dross and water and grows &2Biomass&r.',
-       'It needs 32 RPM.'],
-      [machine('cultivation_planter')], deps=['forged_stone', 'cupric'])
-
-quest('biofuel', 20, 4, 'Biomass and Biofuel', 'Heat from life',
-      ['Compact 4 Biomass into 1 Biofuel. It burns twice as long as coal.'],
-      [item('worldforge:biofuel', 4)], deps=['planter'])
-
-quest('slides', 22, 4, 'Culture Slides', 'Grow something specific',
-      ['A Culture Slide in the Planter turns Dross + Biomass + water into something useful:',
-       '&3Aquatic&r: kelp. &fFibrous&r: string. &aGelatinous&r: slime.',
-       'Slides wear out after 64 uses.'],
-      [item('worldforge:culture_slide_aquatic'), item('worldforge:culture_slide_fibrous'),
-       item('worldforge:culture_slide_gelatinous')], deps=['biofuel'])
-
-quest('belts', 24, 4, 'Belts at Last', 'Kelp from the Planter',
-      ['Dry the kelp. Make belts. Stop carrying things.'],
-      [item('create:belt_connector', 8)], deps=['slides'])
-
-quest('stator', 24, 0, 'Turbine Stator', 'Grow in place',
-      ['One Strata Press at 64 RPM cannot keep up with the Forge. Do not build five.',
-       'A &5Turbine Stator&r in a Turbine raises its speed by half. Two fit.'],
-      [item('worldforge:turbine_stator')], deps=['iron', 'cupric'])
-
-quest('vane', 26, -1, 'Collector Vanes', 'Reach into the void',
-      ['A &5Collector Vane&r within 3 blocks of a Collector adds &e10 mB/s&r, if there are 8 blocks of open void under it.',
-       'A Mk I Collector uses up to 3 Vanes. A Vane between two Collectors counts for the nearer one only.',
-       '',
-       'Two Collectors with 3 Vanes each make 160 mB/s: enough for the Crust stage. Later Tuners raise the limit to 6 and 10.'],
-      [item('worldforge:collector_vane', 3)], deps=['iron'])
-
-quest('charge', 26, 3, 'Crust Charge', 'Still warm from the void',
-      ['The Forge only takes matter that was just made. A &6Charge Mold&r in a Strata Press turns 2 Forged Stone + 100 mB Flux into a &6Crust Charge&r.',
-       '',
-       'A Charge stays fresh for &e60 seconds&r. The Core turns stale ones into Dross. Make them while the Forge runs, not before.'],
-      [item('worldforge:crust_charge', 1)], deps=['forged_stone', 'cupric'])
-
-quest('forge1', 28, 1, 'Forge Stage I: Crust', 'Sustain it',
-      ['Feed the &6Forge Core&r every 40 seconds: &76 Forged Stone&r, &71 Ferrous Lode&r, &61 Cupric Lode&r and &61 fresh Crust Charge&r, at 32 RPM.',
-       '',
-       'It needs &e15 cycles in a row&r (10 minutes). If a cycle starts more than 7 seconds late, the count starts over.',
-       'You cannot stockpile your way through this: Charges go stale in a minute. Build the line, then watch it run.',
-       '',
-       'When it holds, the Forge will shape the first ground around the station.'],
-      [stage('wf_stage_1')], deps=['stator', 'belts', 'dew', 'vane', 'charge'], shape='gear', size=2.5)
-
-def write_chapter(key, filename, title, icon, order):
+def write_chapter(key, filename, title, icon, subtitle=None):
     global quests
-    chapter = {
-        'id': qid('chapter/' + key),
-        'group': '',
-        'order_index': order,
-        'filename': filename,
-        'title': title,
-        'icon': {'count': 1, 'id': icon},
-        'default_quest_shape': '',
-        'default_hide_dependency_lines': False,
-        'quests': quests,
-        'quest_links': [],
-    }
-    out = os.path.join(PACK, 'config/ftbquests/quests/chapters/%s.snbt' % filename)
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, 'w') as f:
-        f.write(snbt(chapter) + '\n')
-    print('wrote %s: %d quests' % (out, len(quests)))
+    cid = qid('chapter/' + key)
+    meta = {'id': cid, 'group': '', 'order_index': order[0], 'filename': filename,
+            'icon': {'count': 1, 'id': icon}, 'default_quest_shape': '', 'default_hide_dependency_lines': False}
+    order[0] += 1
+    lang['chapter.%s.title' % cid] = title
+    if subtitle: lang['chapter.%s.chapter_subtitle' % cid] = list(subtitle)
+    chapters.append((meta, quests))
     quests = []
 
-write_chapter('wake_and_crust', 'wake_and_crust', 'Wake & Crust', 'worldforge:forged_stone', 0)
+# ---------------------------------------------------------------- chapters
+for part in ('quests_early.py', 'quests_late.py', 'quests_mods.py'):
+    exec(open(os.path.join(HERE, part)).read())
 
-# Stages II-V: docs/stages-2-5.md
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quests_late.py')).read())
+# ---------------------------------------------------------------- checks
+errors = []
+def err(m): errors.append(m)
+known = set(all_quests)
+for k, q in all_quests.items():
+    for d in q['_deps']:
+        if d not in known: err('%s depends on unknown quest %s' % (k, d))
+    if not q['tasks']: err('%s has no tasks' % k)
+    for t in q['tasks']:
+        if t['type'] not in TASK_TYPES: err('%s: task type %s' % (k, t['type']))
+        if t['type'] == 'item' and t['item']['id'] == 'custommachinery:custom_machine_item' and t.get('match_components') != 'fuzzy':
+            err('%s: machine task without component matching' % k)
+    for r in q['rewards']:
+        if r['type'] not in REWARD_TYPES: err('%s: reward type %s' % (k, r['type']))
+# cycles + reachability from the root (first quest with no deps in the first chapter)
+roots = [q['_key'] for q in chapters[0][1] if not q['_deps']]
+if len(roots) != 1: err('expected exactly one root quest, got %s' % roots)
+children = {k: [] for k in known}
+for k, q in all_quests.items():
+    for d in q['_deps']:
+        if d in children: children[d].append(k)
+seen, stack = set(), list(roots)
+while stack:
+    k = stack.pop()
+    if k in seen: continue
+    seen.add(k); stack.extend(children[k])
+for k in sorted(known - seen):
+    if not all_quests[k]['_deps']: err('%s has no dependencies (only the first quest may be a root)' % k)
+    else: err('%s is not reachable from %s' % (k, roots))
+state = {}
+def visit(k, path):
+    if state.get(k) == 1: err('dependency cycle: ' + ' -> '.join(path + [k])); return
+    if state.get(k) == 2: return
+    state[k] = 1
+    for d in all_quests[k]['_deps']:
+        if d in all_quests: visit(d, path + [k])
+    state[k] = 2
+for k in known: visit(k, [])
+# positions
+for meta, qs in chapters:
+    pos = {}
+    for q in qs:
+        p = (float(q['x']), float(q['y']))
+        if p in pos: err('%s overlaps %s in %s' % (q['_key'], pos[p], meta['filename']))
+        pos[p] = q['_key']
+# item ids
+task_items = set()
+for q in all_quests.values():
+    for t in q['tasks']:
+        if t['type'] == 'item': task_items.add(t['item']['id'])
+    for r in q['rewards']:
+        if r['type'] == 'item': task_items.add(r['item']['id'])
+icon_items = {m['icon']['id'] for m, _ in chapters}
+# Parts added by the station rebuild (multiblock machines); not in older registry dumps.
+PENDING = {W('machine_frame'), W('flux_conduit'), W('grow_lamp'), W('forge_pylon')}
+def load(path): return {l.strip() for l in open(path, encoding='utf-8', errors='replace') if l.strip()}
+if ITEMS_FILE:
+    reg = load(ITEMS_FILE)
+    for i in sorted((task_items | icon_items) - reg - PENDING): err('unknown item id: ' + i)
+if REACH_FILE:
+    reach = load(REACH_FILE)
+    for i in sorted(task_items - reach - PENDING - {'custommachinery:custom_machine_item'}): err('item not craftable from the start: ' + i)
+if errors:
+    print('\n'.join('ERROR ' + e for e in errors)); raise SystemExit(1)
 
-# Support mods: pack/mods.json
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quests_mods.py')).read())
+# ---------------------------------------------------------------- write
+chap_dir = os.path.join(QDIR, 'chapters')
+os.makedirs(chap_dir, exist_ok=True)
+for f in os.listdir(chap_dir):
+    if f.endswith('.snbt'): os.remove(os.path.join(chap_dir, f))
+total = 0
+for meta, qs in chapters:
+    clean = [{k: v for k, v in q.items() if not k.startswith('_')} for q in qs]
+    with open(os.path.join(chap_dir, meta['filename'] + '.snbt'), 'w') as f:
+        f.write(snbt(dict(meta, quests=clean, quest_links=[])) + '\n')
+    total += len(qs)
+    print('chapter %-16s %3d quests' % (meta['filename'], len(qs)))
+os.makedirs(os.path.join(QDIR, 'lang'), exist_ok=True)
+lang['file.0000000000000001.title'] = 'World Forge'
+with open(os.path.join(QDIR, 'lang/en_us.snbt'), 'w') as f:
+    f.write(snbt(dict(sorted(lang.items()))) + '\n')
+data = {'version': 13, 'default_reward_team': False, 'default_consume_items': False,
+        'default_autoclaim_rewards': 'disabled', 'default_quest_shape': 'circle',
+        'default_quest_disable_jei': False, 'emergency_items_cooldown': 300, 'drop_loot_crates': False,
+        'disable_gui': False, 'grid_scale': D(0.5), 'pause_game': False,
+        'lock_message': 'Finish the quests before this one first.',
+        # flexible: a task counts even if you got there before the book did (items made early, a stage
+        # already reached). Linear left quests looking stuck when the player was ahead of the book.
+        'progression_mode': 'flexible', 'detection_delay': 20, 'show_lock_icons': True,
+        'drop_book_on_death': False, 'hide_excluded_quests': False}
+with open(os.path.join(QDIR, 'data.snbt'), 'w') as f:
+    f.write(snbt(data) + '\n')
+print('total %d quests in %d chapters, %d text entries' % (total, len(chapters), len(lang)))
