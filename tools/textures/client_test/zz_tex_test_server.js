@@ -66,16 +66,20 @@ const WFTexTest = {
       texLog('unform done')
     }
     server.runCommandSilent('gamemode spectator WFTest')
-    server.runCommandSilent(`tp WFTest ${v[0] + 0.5} ${v[1]} ${v[2]} ${v[3]} ${v[4]}`)
+    let r = server.runCommandSilent(`tp WFTest ${v[0] + 0.5} ${v[1]} ${v[2]} ${v[3]} ${v[4]}`)
+    texLog('view ' + k + ' tp=' + r)
   },
 }
 
-let ttStart = -1
-PlayerEvents.loggedIn(e => { ttStart = e.server.tickCount })
+let ttT = -1
+PlayerEvents.loggedIn(e => { ttT = 0; texLog('login') })
 ServerEvents.tick(e => {
-  if (ttStart < 0) return
-  let t = e.server.tickCount - ttStart
-  if (t == 100) WFTexTest.view(e.server, 0)
-  if (t == 160) WFTexTest.setup(e.server)
-  if (t >= 260 && (t - 260) % 120 == 0 && (t - 260) / 120 < 9) WFTexTest.view(e.server, (t - 260) / 120)
+  if (ttT < 0) return
+  ttT++
+  let t = ttT
+  try {
+    if (t == 100) WFTexTest.view(e.server, 0)
+    if (t == 160) WFTexTest.setup(e.server)
+    if (t >= 260 && (t - 260) % 120 == 0 && (t - 260) / 120 < 9) WFTexTest.view(e.server, (t - 260) / 120)
+  } catch (err) { texLog('tick error at ' + t + ': ' + err) }
 })

@@ -5,7 +5,7 @@ ClientEvents.tick(e => {
   let mc = Client
   if (!mc.player) return
   ttTick++
-  if (ttTick == 200) mc.options.hideGui = true
+  if (ttTick == 200) { try { mc.options.hideGui = true } catch (err) { console.info('[TEXTEST] hideGui ' + err) } console.info('[TEXTEST] hideGui=' + mc.options.hideGui) }
   if (ttTick >= 360 && (ttTick - 360) % 120 == 0 && (ttTick - 360) / 120 < 9) ttShot(mc, (ttTick - 360) / 120)
   if (ttTick == 1500) { console.info('[TEXTEST] all shots done'); mc.stop() }
 })
