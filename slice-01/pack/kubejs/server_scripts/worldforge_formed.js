@@ -31,3 +31,28 @@ BlockEvents.broken(event => {
     } catch (e) { console.warn(`[World Forge] unform on controller break failed: ${e}`) }
   }
 })
+
+// Right-clicking any formed piece opens the machine's GUI, as if the controller was clicked (IE style).
+// Sneak-click is left alone so wrenches and block placement still work.
+const WFF_BlockHitResult = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+const WFF_Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
+const WFF_Dir = Java.loadClass('net.minecraft.core.Direction')
+BlockEvents.rightClicked(event => {
+  let block = event.block, id = String(block.id)
+  if (!id.startsWith('worldforge:formed_')) return
+  if (String(event.hand) != 'MAIN_HAND' || event.player.isShiftKeyDown()) return
+  let mid = id.substring('worldforge:formed_'.length)
+  if (!global.WF_MULTIBLOCKS[mid]) return
+  let info = global.WFFormed.pieceInfo(block.blockState)
+  let u = global.wfFormedCells(mid)[info.piece]
+  if (!u) return
+  let o = global.WFFormed.rot(info.facing, u[0], u[2])
+  let ctrl = block.pos.offset(-o[0], -u[1], -o[1])
+  let level = block.level
+  if (String(level.getBlock(ctrl).id) != 'custommachinery:custom_machine_block') return
+  try {
+    let st = level.getBlockState(ctrl)
+    st.useWithoutItem(level, event.player, new WFF_BlockHitResult(WFF_Vec3.atCenterOf(ctrl), WFF_Dir.UP, ctrl, false))
+    event.cancel()
+  } catch (e) { console.warn(`[World Forge] formed piece -> controller GUI failed: ${e}`) }
+})

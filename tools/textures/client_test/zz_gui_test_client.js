@@ -21,6 +21,7 @@ ClientEvents.tick(e => {
       if (hit && String(hit.getType()) == 'BLOCK') mc.gameMode.useItemOn(mc.player, GT_Hand.MAIN_HAND, hit)
     }
     if (gtStep == 70) {
+      if (!mc.screen) { console.info('[GUITEST] no screen, skipped'); gtStep = -1; return }
       let k = gtShots++
       console.info('[GUITEST] screen ' + k + ' = ' + (mc.screen ? String(mc.screen) : 'none'))
       GT_Screenshot.grab(mc.gameDirectory, 'guitest_' + k + '.png', mc.getMainRenderTarget(), m => console.info('[GUITEST] shot ' + k))
