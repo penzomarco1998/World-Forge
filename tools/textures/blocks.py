@@ -350,3 +350,38 @@ BLOCKS = {
     'forge_pylon': forge_pylon,
 }
 ANIMATED = {'forged_sea': (forged_sea_frames, 4)}
+
+# ---------------------------------------------------------------- fluids (greyscale: KubeJS tints them per fluid)
+FLUIDS = ['void_flux', 'residual_heat', 'brine', 'deep_brine', 'vapor', 'breath', 'cold_vapor', 'spore_acid']
+
+def fluid_frames(n=16, flow=False, seed=0):
+    strip = Image.new('RGBA', (16, 16 * n))
+    for f in range(n):
+        ph = f / n * 2 * math.pi
+        for y in range(16):
+            for x in range(16):
+                if flow:
+                    v = math.sin((y + f) * math.pi / 8 * 2 / 2 + math.sin(x * math.pi / 8) * 0.8) * 0.6 + \
+                        math.sin(x * math.pi / 4 + ph) * 0.25
+                else:
+                    v = math.sin(x * math.pi / 8 + ph + math.sin(y * math.pi / 8 + seed)) * 0.5 + \
+                        math.sin(y * math.pi / 8 - ph + math.cos(x * math.pi / 8)) * 0.5
+                g = int(205 + v * 38)
+                strip.putpixel((x, y + 16 * f), (g, g, g, 230))
+    return strip
+
+# liquid surface inside the vanilla bucket's mouth (drawn over KubeJS' bucket base, then tinted)
+BUCKET_FLUID = [
+    '................', '................', '................',
+    '....######......'.replace('#', '.'),
+    '.....######.....', '....########....', '.....######.....',
+] + ['................'] * 9
+
+def bucket_fluid():
+    img = Image.new('RGBA', (16, 16))
+    for y, row in enumerate(BUCKET_FLUID):
+        for x, ch in enumerate(row):
+            if ch == '#':
+                g = 255 if (x + y) % 5 == 0 else 220
+                img.putpixel((x, y), (g, g, g, 255))
+    return img

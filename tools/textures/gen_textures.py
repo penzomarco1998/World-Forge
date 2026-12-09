@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from PIL import Image
 from items import ITEMS
-from blocks import BLOCKS, ANIMATED
+from blocks import BLOCKS, ANIMATED, FLUIDS, fluid_frames, bucket_fluid
 from machines import MACHINES, front, casing_side, casing_top, casing_bottom
 import formed
 from sheet import sheet
@@ -41,6 +41,13 @@ def main():
         strip = f(); save(strip, f'textures/block/{k}.png')
         jdump({'animation': {'frametime': frametime, 'interpolate': True}}, f'textures/block/{k}.png.mcmeta')
         block_imgs[k] = strip.crop((0, 0, 16, 16))
+
+    # fluids: greyscale, tinted by KubeJS (.tint in the registry). Still + flow, both spellings KubeJS may ask for.
+    for i, fl in enumerate(FLUIDS):
+        for suf, flow in (('_still', False), ('_flow', True), ('_flowing', True)):
+            save(fluid_frames(flow=flow, seed=i), f'textures/block/{fl}{suf}.png')
+            jdump({'animation': {'frametime': 2, 'interpolate': True}}, f'textures/block/{fl}{suf}.png.mcmeta')
+        save(bucket_fluid(), f'textures/item/generated/{fl}_bucket_fluid.png')
 
     # machine controllers: shared casing + per-machine front, idle and running models
     for k, img in (('casing_side', casing_side()), ('casing_top', casing_top()), ('casing_bottom', casing_bottom())):
