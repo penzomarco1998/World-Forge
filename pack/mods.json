@@ -29,6 +29,12 @@
    "role": "items, fluids, recipes, world logic"
   },
   {
+   "slug": "architectury-api",
+   "side": "both",
+   "stage": "-",
+   "role": "library for the FTB quest mods (shipped as local jars, so listed by hand)"
+  },
+  {
    "slug": "kubejs-create",
    "side": "both",
    "stage": "-",
@@ -423,18 +429,6 @@
    "side": "both",
    "stage": "III",
    "role": "large builds for outposts and the void edge (Stage III unlock)"
-  },
-  {
-   "slug": "notenoughanimations",
-   "side": "client",
-   "stage": "-",
-   "role": "nicer first-person/third-person animations"
-  },
-  {
-   "slug": "presence-footsteps",
-   "side": "client",
-   "stage": "-",
-   "role": "footstep sounds on station plating"
   },
   {
    "slug": "chat-heads",
