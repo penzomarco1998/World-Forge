@@ -191,7 +191,7 @@ ServerEvents.recipes(event => {
   // The streak logic lives in data/worldforge/function/forge/cycle_stage1.mcfunction.
   cm('forge_core', 800, [fn('check', 'wf_forge_gate_1'), fn('start', 'wf_forge_start'), Object.assign(suIn(32, 8), { scaling: false }),
     itemIn(WF('crust_charge'), 1, 'charge'), itemIn(WF('forged_stone'), 6), itemIn(WF('ferrous_lode'), 1),
-    itemIn(WF('cupric_lode'), 1), command('/function worldforge:forge/cycle_stage1')], { priority: 1 })
+    itemIn(WF('cupric_lode'), 1), command('/function worldforge:forge/cycle_stage1'), fn('end', 'wf_forge_gauge')], { priority: 1 })
   // Diagnosis: names what the Core is waiting for; steps aside as soon as the cycle could start.
   cm('forge_core', 1, [fn('start', 'wf_forge_diagnose')], { priority: 0, diagnosis: true })
 })

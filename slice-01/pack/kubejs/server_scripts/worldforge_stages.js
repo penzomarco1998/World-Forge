@@ -242,12 +242,13 @@ for (let s = 1; s <= 6; s++) {
 for (let s = 2; s <= 5; s++) {
   let st = s
   CustomMachineryEvents.recipeFunction('wf_forge_charge_' + st, ctx => {
+  wfForgeGauge(ctx)
   let wfMbErr = wfStructureCheck(ctx, 'forge_core'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
 
     let p = wf2ChargeProblem(ctx, st)
     if (p) return wf2Err(ctx, p)
   })
-  CustomMachineryEvents.recipeFunction('wf_forge_cycle_' + st, ctx => wf2ForgeCycle(ctx.block.level.server, st))
+  CustomMachineryEvents.recipeFunction('wf_forge_cycle_' + st, ctx => { wf2ForgeCycle(ctx.block.level.server, st); wfForgeGauge(ctx) })
 }
 
 // Progress with decay: each missed 30 s window (beyond a 7 s grace) costs 2 cycles.
@@ -376,3 +377,33 @@ ServerEvents.tick(event => {
   if (t % 1200 == 0) wfFragmentWeather(server)
   wfCoreAmbience(server, t)
 })
+
+// ------------------------------------------------------------------ Forge Core GUI gauge
+// Mirrors the active Forge stage's sustained-cycle progress into machine data 'forge_pct' (0-100), which the
+// Forge Core GUI shows as its gold gauge. Projects decay the same way the cycle code applies it, so a stalled
+// Forge visibly drains. Stage I's streak lives in the 'wf' scoreboard (forge/cycle_stage1.mcfunction).
+const WF_SCORE_HOLDER = Java.loadClass('net.minecraft.world.scores.ScoreHolder')
+function wfScore(server, name) {
+  try {
+    let sb = server.scoreboard, obj = sb.getObjective('wf')
+    if (!obj) return 0
+    let info = sb.getPlayerScoreInfo(WF_SCORE_HOLDER.forNameOnly(name), obj)
+    return info ? info.value() : 0
+  } catch (e) { return 0 }
+}
+function wfForgeGauge(ctx) {
+  let level = ctx.block.level, server = level.server, st = wfStage(ctx) + 1, now = wfNow(level), pct = 100
+  if (st == 1) {
+    let streak = wfScore(server, '#s1_streak'), last = wfScore(server, '#s1_last')
+    if (last > 0 && now - last > 941) streak = 0
+    pct = Math.floor(100 * Math.min(streak, 15) / 15)
+  } else if (WF_FORGE[st]) {
+    let key = 'wf_forge_' + st, store = server.persistentData
+    let prog = store.getInt(key + '_p'), last = store.getLong(key + '_t'), gap = now - last
+    if (last > 0 && gap > WF2.CYCLE + WF2.GAP_GRACE)
+      prog = Math.max(0, prog - WF2.DECAY_PER_MISS * Math.floor((gap - WF2.GAP_GRACE) / WF2.CYCLE))
+    pct = Math.floor(100 * Math.min(prog, WF_FORGE[st].cycles) / WF_FORGE[st].cycles)
+  }
+  ctx.machine.data.putDouble('forge_pct', pct)
+}
+CustomMachineryEvents.recipeFunction('wf_forge_gauge', ctx => { wfForgeGauge(ctx) })

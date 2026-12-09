@@ -13,6 +13,7 @@ from items import ITEMS
 from blocks import BLOCKS, ANIMATED, FLUIDS, fluid_frames, bucket_fluid
 from machines import MACHINES, front, casing_side, casing_top, casing_bottom
 import formed
+import gui
 from sheet import sheet
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -65,11 +66,14 @@ def main():
     formed_imgs = formed.write_all(save, jdump, block_imgs, mach_imgs)
 
     os.makedirs(PREV, exist_ok=True)
+    # machine GUIs: panels follow the layouts in the machine JSONs (run slice-01/tools/gen_machines.py first)
+    gui_panels = gui.write_all(save, os.path.join(PACK, 'kubejs', 'data', 'worldforge', 'machine'),
+                               os.path.join(PREV, 'gui.png'))
     sheet(list(item_imgs.values()), list(item_imgs), cols=9, out=os.path.join(PREV, 'items.png'))
     sheet(list(block_imgs.values()), list(block_imgs), cols=9, out=os.path.join(PREV, 'blocks.png'))
     sheet(list(mach_imgs.values()), list(mach_imgs), cols=9, k=5, out=os.path.join(PREV, 'machines.png'))
     print(f'{len(item_imgs)} items, {len(block_imgs)} blocks, {len(mach_imgs)} machine textures, '
-          f'{formed_imgs} formed-model textures -> {A}')
+          f'{formed_imgs} formed-model textures, {gui_panels} machine GUIs -> {A}')
 
 if __name__ == '__main__':
     main()

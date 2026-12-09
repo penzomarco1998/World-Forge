@@ -193,6 +193,7 @@ function wfForgeChargeProblem(ctx) {
 
 // Main Stage I cycle, START, before any item input: fresh Charge or no cycle.
 CustomMachineryEvents.recipeFunction('wf_forge_start', ctx => {
+  wfForgeGauge(ctx)
   let wfMbErr = wfStructureCheck(ctx, 'forge_core'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
 
   let problem = wfForgeChargeProblem(ctx)
@@ -205,6 +206,7 @@ CustomMachineryEvents.recipeFunction('wf_forge_start', ctx => {
 const WF_FORGE_NEEDS = [['a', 'worldforge:forged_stone', 6, 'Forged Stone'],
   ['b', 'worldforge:ferrous_lode', 1, 'Ferrous Lode'], ['c', 'worldforge:cupric_lode', 1, 'Cupric Lode']]
 CustomMachineryEvents.recipeFunction('wf_forge_diagnose', ctx => {
+  wfForgeGauge(ctx) // GUI gold gauge (worldforge_stages.js)
   let wfMbErr = wfStructureCheck(ctx, 'forge_core'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
 
   if (wfStage(ctx) >= 1) return wfForgeDiagnoseLate(ctx) // Stage II+ and upkeep: worldforge_stages.js
