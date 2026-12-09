@@ -183,7 +183,7 @@ ServerEvents.recipes(event => {
   // idle. Turbine and Forge Core carry the structure check in their own diagnosis recipes above/below.
   ;['void_collector', 'flux_condenser', 'strata_press', 'cultivation_planter', 'hydroponic_bed_wheat',
     'hydroponic_bed_carrot', 'hydroponic_bed_potato', 'station_planter', 'condensation_tap']
-    .forEach(id => cm(id, 10, [], { priority: -10, diagnosis: true }))
+    .forEach(id => cm(id, 10, [], { priority: -10, diagnosis: 'structure' }))
 
   // Forge Core, Stage I cycle (tuned to ~80% of supply by tools/balance.py): 40 s x 15 cycles = 10 min, 6 Forged Stone + 1 Ferrous + 1 Cupric
   // + 1 fresh Crust Charge, 32 RPM. The Charge check runs first: a stale Charge becomes Dross and
