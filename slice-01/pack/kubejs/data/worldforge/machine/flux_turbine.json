@@ -1,9 +1,9 @@
 {
   "name": "Flux Turbine",
   "appearance": {
-    "block": "worldforge:block/machine/flux_turbine",
+    "block": "worldforge:machine/flux_turbine",
     "running": {
-      "block": "worldforge:block/machine/flux_turbine_on"
+      "block": "worldforge:machine/flux_turbine_on"
     }
   },
   "tooltips": [

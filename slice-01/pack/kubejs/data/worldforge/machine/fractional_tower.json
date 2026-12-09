@@ -1,9 +1,9 @@
 {
   "name": "Fractional Tower",
   "appearance": {
-    "block": "worldforge:block/machine/fractional_tower",
+    "block": "worldforge:machine/fractional_tower",
     "running": {
-      "block": "worldforge:block/machine/fractional_tower_on"
+      "block": "worldforge:machine/fractional_tower_on"
     }
   },
   "tooltips": [

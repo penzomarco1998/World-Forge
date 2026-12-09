@@ -1,9 +1,9 @@
 {
   "name": "Charge Collector",
   "appearance": {
-    "block": "worldforge:block/machine/charge_collector",
+    "block": "worldforge:machine/charge_collector",
     "running": {
-      "block": "worldforge:block/machine/charge_collector_on"
+      "block": "worldforge:machine/charge_collector_on"
     }
   },
   "tooltips": [

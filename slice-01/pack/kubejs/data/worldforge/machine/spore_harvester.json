@@ -1,9 +1,9 @@
 {
   "name": "Spore Harvester",
   "appearance": {
-    "block": "worldforge:block/machine/spore_harvester",
+    "block": "worldforge:machine/spore_harvester",
     "running": {
-      "block": "worldforge:block/machine/spore_harvester_on"
+      "block": "worldforge:machine/spore_harvester_on"
     }
   },
   "tooltips": [

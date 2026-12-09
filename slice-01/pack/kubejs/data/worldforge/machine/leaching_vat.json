@@ -1,9 +1,9 @@
 {
   "name": "Leaching Vat",
   "appearance": {
-    "block": "worldforge:block/machine/leaching_vat",
+    "block": "worldforge:machine/leaching_vat",
     "running": {
-      "block": "worldforge:block/machine/leaching_vat_on"
+      "block": "worldforge:machine/leaching_vat_on"
     }
   },
   "tooltips": [

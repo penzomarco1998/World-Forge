@@ -1,9 +1,9 @@
 {
   "name": "Deep Brine Well",
   "appearance": {
-    "block": "worldforge:block/machine/deep_brine_well",
+    "block": "worldforge:machine/deep_brine_well",
     "running": {
-      "block": "worldforge:block/machine/deep_brine_well_on"
+      "block": "worldforge:machine/deep_brine_well_on"
     }
   },
   "tooltips": [

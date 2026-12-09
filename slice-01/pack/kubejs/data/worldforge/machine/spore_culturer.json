@@ -1,9 +1,9 @@
 {
   "name": "Spore Culturer",
   "appearance": {
-    "block": "worldforge:block/machine/spore_culturer",
+    "block": "worldforge:machine/spore_culturer",
     "running": {
-      "block": "worldforge:block/machine/spore_culturer_on"
+      "block": "worldforge:machine/spore_culturer_on"
     }
   },
   "tooltips": [

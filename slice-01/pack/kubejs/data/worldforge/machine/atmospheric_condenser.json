@@ -1,9 +1,9 @@
 {
   "name": "Atmospheric Condenser",
   "appearance": {
-    "block": "worldforge:block/machine/atmospheric_condenser",
+    "block": "worldforge:machine/atmospheric_condenser",
     "running": {
-      "block": "worldforge:block/machine/atmospheric_condenser_on"
+      "block": "worldforge:machine/atmospheric_condenser_on"
     }
   },
   "tooltips": [

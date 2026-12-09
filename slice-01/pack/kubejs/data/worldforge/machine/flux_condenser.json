@@ -1,9 +1,9 @@
 {
   "name": "Flux Condenser",
   "appearance": {
-    "block": "worldforge:block/machine/flux_condenser",
+    "block": "worldforge:machine/flux_condenser",
     "running": {
-      "block": "worldforge:block/machine/flux_condenser_on"
+      "block": "worldforge:machine/flux_condenser_on"
     }
   },
   "tooltips": [

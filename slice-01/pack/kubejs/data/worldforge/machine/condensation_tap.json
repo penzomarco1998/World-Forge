@@ -1,9 +1,9 @@
 {
   "name": "Condensation Tap",
   "appearance": {
-    "block": "worldforge:block/machine/condensation_tap",
+    "block": "worldforge:machine/condensation_tap",
     "running": {
-      "block": "worldforge:block/machine/condensation_tap_on"
+      "block": "worldforge:machine/condensation_tap_on"
     }
   },
   "tooltips": [

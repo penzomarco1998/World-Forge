@@ -1,9 +1,9 @@
 {
   "name": "Rift Link (send)",
   "appearance": {
-    "block": "worldforge:block/machine/rift_link_send",
+    "block": "worldforge:machine/rift_link_send",
     "running": {
-      "block": "worldforge:block/machine/rift_link_send_on"
+      "block": "worldforge:machine/rift_link_send_on"
     }
   },
   "tooltips": [

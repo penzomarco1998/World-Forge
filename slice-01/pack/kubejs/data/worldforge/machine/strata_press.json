@@ -1,9 +1,9 @@
 {
   "name": "Strata Press",
   "appearance": {
-    "block": "worldforge:block/machine/strata_press",
+    "block": "worldforge:machine/strata_press",
     "running": {
-      "block": "worldforge:block/machine/strata_press_on"
+      "block": "worldforge:machine/strata_press_on"
     }
   },
   "tooltips": [

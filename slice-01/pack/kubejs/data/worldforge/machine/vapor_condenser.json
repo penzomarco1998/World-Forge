@@ -1,9 +1,9 @@
 {
   "name": "Vapor Condenser",
   "appearance": {
-    "block": "worldforge:block/machine/vapor_condenser",
+    "block": "worldforge:machine/vapor_condenser",
     "running": {
-      "block": "worldforge:block/machine/vapor_condenser_on"
+      "block": "worldforge:machine/vapor_condenser_on"
     }
   },
   "tooltips": [

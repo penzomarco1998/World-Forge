@@ -26,7 +26,7 @@ Crust amber, Flow teal-blue, Air pale sky, Life green, Genesis gold. Resonant ma
 - Families share a shape and swap the palette: lodes, Culture Slides, Charges, Rift Keys, Tuners,
   Specimen Templates. One look per family, so players learn the family at a glance.
 - Machines: shared casing (side, top with a Create-style shaft collar, bottom) and a front "screen" with
-  a motif per machine. Idle fronts are dim; running fronts light up (Custom Machinery `running` appearance).
+  a motif per machine. Idle fronts are dim; running fronts light up (Custom Machinery `running` appearance). CM only loads custom models from `assets/<ns>/models/machine/`, so controller models live there..
 
 ## Formed multiblocks (Immersive Engineering style)
 

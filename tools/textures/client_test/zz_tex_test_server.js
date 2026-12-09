@@ -33,12 +33,12 @@ const WFTexTest = {
         texLog(`${mid}: ${n}/${global.WF_MULTIBLOCKS[mid].cells.length} formed`)
       })
       // item frames
-      server.runCommandSilent(`fill ${X0} 100 540 ${X0 + 8} 104 540 worldforge:station_plating`)
+      for (let x = X0 - 1; x <= X0 + 9; x++) for (let y = 99; y <= 105; y++) level.getBlock(x, y, 540).set('worldforge:station_plating')
       let items = Ingredient.of('@worldforge').itemIds.filter(id => !String(id).includes('bucket'))
       texLog('items: ' + items.length)
       items.forEach((id, i) => {
         let x = X0 + (i % 9), y = 104 - Math.floor(i / 9)
-        server.runCommandSilent(`summon item_frame ${x} ${y} 539 {Facing:2b,Fixed:1b,Item:{id:"${id}",count:1}}`)
+        server.runCommandSilent(`execute in minecraft:overworld run summon minecraft:item_frame ${x} ${y} 539 {Facing:2b,Fixed:1b,Item:{id:"${id}",count:1}}`)
       })
       // blocks row
       let blocks = ['station_plating', 'station_trim', 'dais_plating', 'bay_frame', 'station_light_off', 'station_light_on', 'barren_rock',
@@ -58,7 +58,7 @@ const WFTexTest = {
   view(server, k) {
     let v = [
       [X0 + 30, 112, 488, 0, 30], [X0 + 13.5, 106, 512, 0, 30], [X0 + 45, 106, 512, 0, 30], [X0 + 70, 108, 512, 0, 30],
-      [X0 + 70, 103, 516, 0, 12], [X0 + 4, 102.5, 532, 0, 0], [X0 + 7, 102, 549, 0, 8], [X0 + 6.5, 101.5, 566, 0, 5],
+      [X0 + 70, 103, 516, 0, 12], [X0 + 4, 102, 533, 0, 0], [X0 + 7, 102, 549, 0, 8], [X0 + 6.5, 101.5, 566, 0, 5],
       [X0 + 13.5, 106, 512, 0, 30]][k]
     if (k == 8) {
       let level = server.overworld()

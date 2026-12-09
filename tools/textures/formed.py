@@ -3,7 +3,7 @@
 When a multiblock is complete, every part block (not the controller) is swapped to
 worldforge:formed_<machine>[piece=i, facing=f]. Each piece renders its 16^3 slice of one big model, so the
 whole structure looks like a single machine. The controller stays a Custom Machinery block and keeps its
-own appearance (models/block/machine/<id>.json, or a custom one listed in CONTROLLER_MODELS).
+own appearance (models/machine/<id>.json (CM only loads models from models/machine), or a custom one listed in CONTROLLER_MODELS).
 
 Model space: pixels, the controller's cell is [0,16)^3, front = north (-z). Boxes may span many cells;
 the slicer clips them per cell and drops faces that only exist because of the cut.
@@ -396,5 +396,5 @@ def write_all(save, jdump, block_imgs, mach_imgs):
         pieces[mid] = len(cells)
     for mid, cf in CONTROLLER_MODELS.items():
         for on in (False, True):
-            jdump(model_json(slice_model(cf(on), (0, 0, 0))), f'models/block/machine/{mid}{"_on" if on else ""}.json')
+            jdump(model_json(slice_model(cf(on), (0, 0, 0))), f'models/machine/{mid}{"_on" if on else ""}.json')
     return pieces

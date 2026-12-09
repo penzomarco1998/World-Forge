@@ -1,9 +1,9 @@
 {
   "name": "Lode Smelter",
   "appearance": {
-    "block": "worldforge:block/machine/lode_smelter",
+    "block": "worldforge:machine/lode_smelter",
     "running": {
-      "block": "worldforge:block/machine/lode_smelter_on"
+      "block": "worldforge:machine/lode_smelter_on"
     }
   },
   "tooltips": [

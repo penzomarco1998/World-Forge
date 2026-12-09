@@ -6,7 +6,7 @@ ClientEvents.tick(e => {
   let mc = Client
   if (!mc.player) return
   ttTick++
-  if (ttTick == 20) { mc.options.pauseOnLostFocus = false; mc.options.hideGui = true }
+  if (ttTick == 20) { mc.options.pauseOnLostFocus = false; mc.options.hideGui = true; try { mc.getWindow().setWindowed(1600, 900) } catch (err) { console.info('[TEXTEST] window ' + err) } }
   let p = mc.player.position()
   if (ttLast && ttTick > 150 && p.distanceTo(ttLast) > 3) ttWait = 60
   ttLast = p

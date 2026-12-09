@@ -60,7 +60,7 @@ def main():
             jdump({'parent': 'minecraft:block/orientable_with_bottom', 'textures': {
                 'top': 'worldforge:block/machine/casing_top', 'bottom': 'worldforge:block/machine/casing_bottom',
                 'side': 'worldforge:block/machine/casing_side', 'front': f'worldforge:block/machine/{m}_front{suf}',
-                'particle': 'worldforge:block/machine/casing_side'}}, f'models/block/machine/{m}{suf}.json')
+                'particle': 'worldforge:block/machine/casing_side'}}, f'models/machine/{m}{suf}.json')
 
     formed_imgs = formed.write_all(save, jdump, block_imgs, mach_imgs)
 

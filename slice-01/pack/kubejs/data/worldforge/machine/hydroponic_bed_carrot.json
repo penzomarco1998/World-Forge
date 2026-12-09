@@ -1,9 +1,9 @@
 {
   "name": "Hydroponic Bed (Carrot)",
   "appearance": {
-    "block": "worldforge:block/machine/hydroponic_bed_carrot",
+    "block": "worldforge:machine/hydroponic_bed_carrot",
     "running": {
-      "block": "worldforge:block/machine/hydroponic_bed_carrot_on"
+      "block": "worldforge:machine/hydroponic_bed_carrot_on"
     }
   },
   "tooltips": [

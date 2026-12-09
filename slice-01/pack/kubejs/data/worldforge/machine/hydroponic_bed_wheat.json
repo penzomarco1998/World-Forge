@@ -1,9 +1,9 @@
 {
   "name": "Hydroponic Bed (Wheat)",
   "appearance": {
-    "block": "worldforge:block/machine/hydroponic_bed_wheat",
+    "block": "worldforge:machine/hydroponic_bed_wheat",
     "running": {
-      "block": "worldforge:block/machine/hydroponic_bed_wheat_on"
+      "block": "worldforge:machine/hydroponic_bed_wheat_on"
     }
   },
   "tooltips": [

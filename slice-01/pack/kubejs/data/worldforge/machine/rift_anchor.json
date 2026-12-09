@@ -1,9 +1,9 @@
 {
   "name": "Rift Anchor",
   "appearance": {
-    "block": "worldforge:block/machine/rift_anchor",
+    "block": "worldforge:machine/rift_anchor",
     "running": {
-      "block": "worldforge:block/machine/rift_anchor_on"
+      "block": "worldforge:machine/rift_anchor_on"
     }
   },
   "tooltips": [

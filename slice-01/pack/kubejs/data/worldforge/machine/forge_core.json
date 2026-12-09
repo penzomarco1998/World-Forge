@@ -1,9 +1,9 @@
 {
   "name": "Forge Core",
   "appearance": {
-    "block": "worldforge:block/machine/forge_core",
+    "block": "worldforge:machine/forge_core",
     "running": {
-      "block": "worldforge:block/machine/forge_core_on"
+      "block": "worldforge:machine/forge_core_on"
     }
   },
   "tooltips": [

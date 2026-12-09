@@ -1,9 +1,9 @@
 {
   "name": "Resonance Chamber",
   "appearance": {
-    "block": "worldforge:block/machine/resonance_chamber",
+    "block": "worldforge:machine/resonance_chamber",
     "running": {
-      "block": "worldforge:block/machine/resonance_chamber_on"
+      "block": "worldforge:machine/resonance_chamber_on"
     }
   },
   "tooltips": [

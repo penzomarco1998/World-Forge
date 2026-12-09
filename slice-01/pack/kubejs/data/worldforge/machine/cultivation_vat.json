@@ -1,9 +1,9 @@
 {
   "name": "Cultivation Vat",
   "appearance": {
-    "block": "worldforge:block/machine/cultivation_vat",
+    "block": "worldforge:machine/cultivation_vat",
     "running": {
-      "block": "worldforge:block/machine/cultivation_vat_on"
+      "block": "worldforge:machine/cultivation_vat_on"
     }
   },
   "tooltips": [

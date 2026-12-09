@@ -1,9 +1,9 @@
 {
   "name": "Void Collector",
   "appearance": {
-    "block": "worldforge:block/machine/void_collector",
+    "block": "worldforge:machine/void_collector",
     "running": {
-      "block": "worldforge:block/machine/void_collector_on"
+      "block": "worldforge:machine/void_collector_on"
     }
   },
   "tooltips": [

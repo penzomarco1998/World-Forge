@@ -1,9 +1,9 @@
 {
   "name": "Station Planter",
   "appearance": {
-    "block": "worldforge:block/machine/station_planter",
+    "block": "worldforge:machine/station_planter",
     "running": {
-      "block": "worldforge:block/machine/station_planter_on"
+      "block": "worldforge:machine/station_planter_on"
     }
   },
   "tooltips": [

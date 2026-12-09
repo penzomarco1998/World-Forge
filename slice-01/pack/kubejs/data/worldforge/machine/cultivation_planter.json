@@ -1,9 +1,9 @@
 {
   "name": "Cultivation Planter",
   "appearance": {
-    "block": "worldforge:block/machine/cultivation_planter",
+    "block": "worldforge:machine/cultivation_planter",
     "running": {
-      "block": "worldforge:block/machine/cultivation_planter_on"
+      "block": "worldforge:machine/cultivation_planter_on"
     }
   },
   "tooltips": [

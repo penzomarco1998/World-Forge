@@ -1,9 +1,9 @@
 {
   "name": "Charge Former",
   "appearance": {
-    "block": "worldforge:block/machine/charge_former",
+    "block": "worldforge:machine/charge_former",
     "running": {
-      "block": "worldforge:block/machine/charge_former_on"
+      "block": "worldforge:machine/charge_former_on"
     }
   },
   "tooltips": [

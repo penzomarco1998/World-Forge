@@ -1,9 +1,9 @@
 {
   "name": "Rift Link (receive)",
   "appearance": {
-    "block": "worldforge:block/machine/rift_link_receive",
+    "block": "worldforge:machine/rift_link_receive",
     "running": {
-      "block": "worldforge:block/machine/rift_link_receive_on"
+      "block": "worldforge:machine/rift_link_receive_on"
     }
   },
   "tooltips": [
