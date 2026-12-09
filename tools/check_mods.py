@@ -4,7 +4,9 @@ Reads META-INF/neoforge.mods.toml of every jar AND every jar-in-jar (META-INF/ja
 highest version of each mod id (FML's jar-in-jar selection), then checks every [[dependencies]] entry:
 - required: present and in range;  optional: in range when present;
 - incompatible: NOT in range (this is what Modrinth metadata misses: Sodium 0.8.14+ vs the Veil bundled in Sable);
-- discouraged: printed as a warning.
+- discouraged: printed as a warning;
+- class references into Sodium/Iris/Veil/Create/Flywheel/AE2/KubeJS packages that no jar provides (version mismatch
+  between a mod and the mod it hooks into, which FML only discovers when a mixin fails at runtime).
 Version ranges on "minecraft" are only warnings: several working 1.21.1 jars (JEI, Iris) declare [1.21,1.21.1) and FML
 still loads them. Exit code 1 on any blocking problem; build_instance.py runs this on the client and server sets."""
 import io, os, re, sys, tomllib, zipfile
@@ -55,10 +57,30 @@ def scan(data, outer, mods, deps):
     for n in names:
         if n.startswith('META-INF/jarjar/') and n.endswith('.jar'): scan(z.read(n), outer, mods, deps)
 
+# Packages of mods that others hook into with mixins/compat code. A reference into one of these packages to a class the
+# set does not contain means two mods were built against different versions (e.g. Iris 1.8.12 vs Sodium 0.8.13: crash
+# on joining a world). FML does not check this; it only fails at runtime.
+API_PREFIXES = [b'net/caffeinemc/mods/sodium/', b'net/irisshaders/', b'foundry/veil/', b'com/simibubi/create/',
+                b'dev/engine_room/flywheel/', b'appeng/', b'dev/latvian/mods/kubejs/']
+
+def class_refs(z, name, classes, refs):
+    pats = [re.compile(re.escape(p) + rb'[A-Za-z0-9_/$]*[A-Za-z0-9_$]') for p in API_PREFIXES]
+    for n in z.namelist():
+        if n.endswith('.class'):
+            classes.add(n[:-6]); data = z.read(n)
+            for p in pats:
+                for m in p.finditer(data): refs.setdefault(name, set()).add(m.group(0).decode())
+        elif n.endswith('.jar'):
+            class_refs(zipfile.ZipFile(io.BytesIO(z.read(n))), name, classes, refs)
+
 def check(folder, side='CLIENT', loader='21.1.268', mc='1.21.1'):
     mods, deps = {}, []
+    classes, refs = set(), {}
     for j in sorted(os.listdir(folder)):
-        if j.endswith('.jar'): scan(open(os.path.join(folder, j), 'rb').read(), j, mods, deps)
+        if j.endswith('.jar'):
+            data = open(os.path.join(folder, j), 'rb').read()
+            scan(data, j, mods, deps)
+            class_refs(zipfile.ZipFile(io.BytesIO(data)), j, classes, refs)
     builtin = {'minecraft': mc, 'neoforge': loader, 'java': '21'}
     errors, warnings = [], []
     for owner, mid, typ, rng, reason, dside, outer in deps:
@@ -71,6 +93,13 @@ def check(folder, side='CLIENT', loader='21.1.268', mc='1.21.1'):
             (warnings if mid == 'minecraft' else errors).append('OUT OF RANGE %s needs %s %s, have %s (%s)' % (owner, mid, rng, have, src))
         elif typ in ('incompatible', 'discouraged') and have and in_range(have, rng):
             (errors if typ == 'incompatible' else warnings).append('%-12s %s vs %s %s, have %s (%s): %s' % (typ.upper(), owner, mid, rng, have, src, reason[:100]))
+    packages = {c.rsplit('/', 1)[0] for c in classes}
+    for j, r in sorted(refs.items()):
+        provided = [p for p in API_PREFIXES if any(c.startswith(p.decode()) for c in classes)]
+        miss = sorted(c for c in r if c not in classes and c not in packages and '$$' not in c and not c.endswith('package')
+                      and any(c.startswith(p.decode()) for p in provided) and not c.split('/')[-1].endswith('$')
+                      and not (c.split('$')[0] in classes and c.endswith('$Impl')) and j.split('-')[0] not in c)
+        if miss: errors.append('CLASS        %s references %d missing classes, e.g. %s' % (j, len(miss), ', '.join(miss[:3])))
     return mods, errors, warnings
 
 if __name__ == '__main__':

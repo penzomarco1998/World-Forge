@@ -416,8 +416,8 @@
    "slug": "iris",
    "side": "client",
    "stage": "-",
-   "role": "shader support for watching the formed world; pinned to the build matching Sodium 0.8.13",
-   "version": "1.8.12+1.21.1-neoforge"
+   "role": "shader support for watching the formed world; 1.8.14-beta.1 is the Iris whose Sodium mixins match Sodium 0.8.13 (1.8.12 crashes joining a world)",
+   "version": "1.8.14-beta.1"
   },
   {
    "slug": "distanthorizons",
