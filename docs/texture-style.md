@@ -54,7 +54,7 @@ arrow, **output bay** (brass corner brackets) on the right, player inventory bel
 - Filtered slots show a ghost of what belongs there (Tuners, Stators, Charges, Rift Keys, Lode types...).
 - Tanks are 18x52 with gauge ticks. Gauges (10x52) show machine data: Collector Vanes, Tower Sections and the
   Forge Core's gold **stage progress** gauge (sustained cycles, drains when cycles are missed).
-- A side with nothing to show (e.g. the Collector's output-only cousins) shows the machine's own front as a badge.
+- A side with nothing to show (e.g. the Condensation Tap has no inputs, the Turbine no item output) shows the machine's own front as a badge.
 - Right-clicking any formed multiblock piece opens the machine's GUI.
 - The top-right corner is left free: inventory-sorting buttons from other mods sit there, so panels widen to keep
   long titles clear of them.
