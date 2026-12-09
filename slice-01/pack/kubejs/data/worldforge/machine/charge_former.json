@@ -1,7 +1,10 @@
 {
   "name": "Charge Former",
   "appearance": {
-    "block": "minecraft:lodestone"
+    "block": "worldforge:machine/charge_former",
+    "running": {
+      "block": "worldforge:machine/charge_former_on"
+    }
   },
   "tooltips": [
     "Forms the Forge Charges of Stage II onward.",

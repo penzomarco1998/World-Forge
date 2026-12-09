@@ -1,7 +1,10 @@
 {
   "name": "Cultivation Vat",
   "appearance": {
-    "block": "minecraft:moss_block"
+    "block": "worldforge:machine/cultivation_vat",
+    "running": {
+      "block": "worldforge:machine/cultivation_vat_on"
+    }
   },
   "tooltips": [
     "The Life line in full.",

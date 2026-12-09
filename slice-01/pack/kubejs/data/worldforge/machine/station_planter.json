@@ -1,7 +1,10 @@
 {
   "name": "Station Planter",
   "appearance": {
-    "block": "minecraft:rooted_dirt"
+    "block": "worldforge:machine/station_planter",
+    "running": {
+      "block": "worldforge:machine/station_planter_on"
+    }
   },
   "tooltips": [
     "Grows a little wood for the operator. Slow. Cannot be rebuilt."

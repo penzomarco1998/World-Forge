@@ -1,7 +1,10 @@
 {
   "name": "Rift Link (send)",
   "appearance": {
-    "block": "minecraft:end_portal_frame"
+    "block": "worldforge:machine/rift_link_send",
+    "running": {
+      "block": "worldforge:machine/rift_link_send_on"
+    }
   },
   "tooltips": [
     "Pairs with every Rift Link holding a Rift Key of the same name, in any dimension.",

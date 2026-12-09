@@ -1,7 +1,10 @@
 {
   "name": "Lode Smelter",
   "appearance": {
-    "block": "minecraft:blast_furnace"
+    "block": "worldforge:machine/lode_smelter",
+    "running": {
+      "block": "worldforge:machine/lode_smelter_on"
+    }
   },
   "tooltips": [
     "Smelts crushed ore with Biofuel.",

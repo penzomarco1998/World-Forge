@@ -1,7 +1,10 @@
 {
   "name": "Hydroponic Bed (Wheat)",
   "appearance": {
-    "block": "minecraft:moss_block"
+    "block": "worldforge:machine/hydroponic_bed_wheat",
+    "running": {
+      "block": "worldforge:machine/hydroponic_bed_wheat_on"
+    }
   },
   "tooltips": [
     "Station life support. Slow. Cannot be rebuilt."

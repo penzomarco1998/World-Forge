@@ -1,7 +1,10 @@
 {
   "name": "Resonance Chamber",
   "appearance": {
-    "block": "minecraft:amethyst_block"
+    "block": "worldforge:machine/resonance_chamber",
+    "running": {
+      "block": "worldforge:machine/resonance_chamber_on"
+    }
   },
   "tooltips": [
     "Grows Resonant Crystals from minerals, Storm Charge and Cold Vapor.",

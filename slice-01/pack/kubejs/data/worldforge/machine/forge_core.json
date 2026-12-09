@@ -1,7 +1,10 @@
 {
   "name": "Forge Core",
   "appearance": {
-    "block": "minecraft:beacon"
+    "block": "worldforge:machine/forge_core",
+    "running": {
+      "block": "worldforge:machine/forge_core_on"
+    }
   },
   "tooltips": [
     "The heart of the station.",

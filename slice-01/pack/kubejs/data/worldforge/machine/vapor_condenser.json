@@ -1,7 +1,10 @@
 {
   "name": "Vapor Condenser",
   "appearance": {
-    "block": "minecraft:white_glazed_terracotta"
+    "block": "worldforge:machine/vapor_condenser",
+    "running": {
+      "block": "worldforge:machine/vapor_condenser_on"
+    }
   },
   "tooltips": [
     "Seed of the Air line.",

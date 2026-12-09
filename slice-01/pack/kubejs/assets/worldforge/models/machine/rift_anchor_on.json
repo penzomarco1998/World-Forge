@@ -1,0 +1,10 @@
+{
+ "parent": "minecraft:block/orientable_with_bottom",
+ "textures": {
+  "top": "worldforge:block/machine/casing_top",
+  "bottom": "worldforge:block/machine/casing_bottom",
+  "side": "worldforge:block/machine/casing_side",
+  "front": "worldforge:block/machine/rift_anchor_front_on",
+  "particle": "worldforge:block/machine/casing_side"
+ }
+}

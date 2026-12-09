@@ -1,7 +1,10 @@
 {
   "name": "Deep Brine Well",
   "appearance": {
-    "block": "minecraft:conduit"
+    "block": "worldforge:machine/deep_brine_well",
+    "running": {
+      "block": "worldforge:machine/deep_brine_well_on"
+    }
   },
   "tooltips": [
     "Place on a Brine Vent in the Drowned Shelf.",

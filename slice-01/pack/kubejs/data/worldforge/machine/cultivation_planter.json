@@ -1,7 +1,10 @@
 {
   "name": "Cultivation Planter",
   "appearance": {
-    "block": "minecraft:composter"
+    "block": "worldforge:machine/cultivation_planter",
+    "running": {
+      "block": "worldforge:machine/cultivation_planter_on"
+    }
   },
   "tooltips": [
     "Seed of the Life line. Feeds on Dross.",
