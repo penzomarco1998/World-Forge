@@ -3,10 +3,11 @@ const X0 = 500
 const TT_BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 const SMALL = ['void_collector', 'flux_condenser', 'flux_turbine', 'strata_press', 'cultivation_planter', 'hydroponic_bed_wheat', 'condensation_tap']
 function texLog(m) { console.info('[TEXTEST] ' + m) }
-function buildMb(server, level, x, y, z, mid) {
+// withController=false: plain parts only (no controller, so the structure check can't form it: the "before" row)
+function buildMb(server, level, x, y, z, mid, withController) {
   for (let c of global.WF_MULTIBLOCKS[mid].cells)
     level.getBlock(x + c[0], y + c[1], z + c[2]).set(global.WF_MB_PARTS[c[3]].block)
-  server.runCommandSilent(`setblock ${x} ${y} ${z} custommachinery:custom_machine_block{machineID:"worldforge:${mid}"}`)
+  if (withController) server.runCommandSilent(`setblock ${x} ${y} ${z} custommachinery:custom_machine_block{machineID:"worldforge:${mid}"}`)
 }
 const WFTexTest = {
   setup(server) {
@@ -18,10 +19,10 @@ const WFTexTest = {
       for (let row of [[505, false], [520, true]]) {
         SMALL.forEach((mid, i) => {
           let x = X0 + i * 9
-          buildMb(server, level, x, 101, row[0], mid)
+          buildMb(server, level, x, 101, row[0], mid, row[1])
           if (row[1]) global.WFFormed.form(level, new TT_BlockPos(x, 101, row[0]), i == 2 ? 'east' : 'north', 'worldforge:' + mid)
         })
-        buildMb(server, level, X0 + 70, 101, row[0] + 2, 'forge_core')
+        buildMb(server, level, X0 + 70, 101, row[0] + 2, 'forge_core', row[1])
         if (row[1]) global.WFFormed.form(level, new TT_BlockPos(X0 + 70, 101, row[0] + 2), 'north', 'worldforge:forge_core')
       }
       // report formed states
@@ -44,21 +45,21 @@ const WFTexTest = {
         'collector_vane', 'forged_stone', 'tower_section', 'brine_vent', 'seed_vault', 'return_anchor', 'shelf_rock', 'ash_drift',
         'scorched_rock', 'petrified_wood', 'petrified_leaves', 'forged_sea', 'forged_soil', 'forged_moss', 'forged_stone_deco', 'forged_log',
         'forged_leaves', 'forged_sand', 'machine_frame', 'flux_conduit', 'grow_lamp', 'forge_pylon', 'station_railing']
-      blocks.forEach((b, i) => level.getBlock(X0 + (i % 15), 100 + Math.floor(i / 15), 550).set('worldforge:' + b))
+      blocks.forEach((b, i) => level.getBlock(X0 + (i % 15), 100 + Math.floor(i / 15), 560).set('worldforge:' + b))
       // controllers row
       let ms = ['void_collector', 'flux_condenser', 'flux_turbine', 'strata_press', 'cultivation_planter', 'station_planter', 'hydroponic_bed_wheat',
         'hydroponic_bed_carrot', 'hydroponic_bed_potato', 'condensation_tap', 'forge_core', 'atmospheric_condenser', 'charge_collector', 'charge_former',
         'cultivation_vat', 'deep_brine_well', 'fractional_tower', 'leaching_vat', 'lode_smelter', 'resonance_chamber', 'rift_anchor', 'rift_link_send',
         'rift_link_receive', 'specimen_vat', 'spore_culturer', 'spore_harvester', 'vapor_condenser']
-      ms.forEach((m, i) => server.runCommandSilent(`setblock ${X0 + (i % 14)} ${100 + Math.floor(i / 14)} 560 custommachinery:custom_machine_block{machineID:"worldforge:${m}"}`))
+      ms.forEach((m, i) => server.runCommandSilent(`setblock ${X0 + (i % 14)} ${100 + Math.floor(i / 14)} 575 custommachinery:custom_machine_block{machineID:"worldforge:${m}"}`))
       texLog('setup done')
     } catch (e) { texLog('setup error ' + e) }
   },
   view(server, k) {
     let v = [
-      [X0 + 27, 114, 490, 0, 35], [X0 + 13, 106, 511, 0, 28], [X0 + 45, 106, 511, 0, 28], [X0 + 70, 108, 510, 0, 30],
-      [X0 + 70, 108, 493, 0, 30], [X0 + 4, 102.5, 534.5, 0, 0], [X0 + 7, 102, 543, 0, 10], [X0 + 7, 101.5, 554, 0, 5],
-      [X0 + 13, 106, 511, 0, 28]][k]
+      [X0 + 30, 112, 488, 0, 30], [X0 + 13.5, 106, 512, 0, 30], [X0 + 45, 106, 512, 0, 30], [X0 + 70, 108, 512, 0, 30],
+      [X0 + 70, 103, 516, 0, 12], [X0 + 4, 102.5, 532, 0, 0], [X0 + 7, 102, 549, 0, 8], [X0 + 6.5, 101.5, 566, 0, 5],
+      [X0 + 13.5, 106, 512, 0, 30]][k]
     if (k == 8) {
       let level = server.overworld()
       global.WFFormed.unform(level, new TT_BlockPos(X0 + 18, 101, 520), 'flux_turbine', null)
@@ -78,7 +79,6 @@ ServerEvents.tick(e => {
   ttT++
   let t = ttT
   try {
-    if (t == 100) WFTexTest.view(e.server, 0)
     if (t == 160) WFTexTest.setup(e.server)
     if (t >= 260 && (t - 260) % 120 == 0 && (t - 260) / 120 < 9) WFTexTest.view(e.server, (t - 260) / 120)
   } catch (err) { texLog('tick error at ' + t + ': ' + err) }
