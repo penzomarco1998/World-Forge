@@ -7,6 +7,8 @@ e.g. python tools/build_instance.py "D:/claude-projects/World Forge/dist"
 Steps:
 1. Downloads every jar in pack/mods.lock.json (tools/resolve_mods.py writes it; exact versions, hashes checked)
    into <out>/_mods/{client,server}; local jars (FTB, not on Modrinth) come from pack/local-mods.
+   tools/check_mods.py then runs FML's launch-time dependency checks on both sets (incl. jar-in-jar and
+   'incompatible' declarations, which Modrinth metadata does not show) and stops the build on any problem.
 2. Writes <out>/World-Forge-<version>.mrpack: Modrinth jars as downloads with the right client/server env,
    local jars + config + kubejs as overrides. Import in Prism Launcher or the Modrinth App.
 3. Writes <out>/World-Forge-<version>-curseforge.zip: a CurseForge app import (Create Custom Profile > Import),
@@ -38,6 +40,11 @@ def main(out):
     mods = os.path.join(out, '_mods')
     subprocess.check_call([sys.executable, os.path.join(REPO, 'tools', 'resolve_mods.py'), '--frozen', '--fetch', mods])
     mc, loader_v = lock['minecraft'], lock['loader_version']
+    # what FML checks at launch (incompatible declarations inside jars, jar-in-jar versions): refuse to build a broken pack
+    sys.path.insert(0, os.path.join(REPO, 'tools')); import check_mods
+    for side in ('client', 'server'):
+        _, errors, _ = check_mods.check(os.path.join(mods, side), side.upper(), loader_v, mc)
+        if errors: sys.exit('%s mod set would not launch:\n  ' % side + '\n  '.join(errors))
     # ---- .mrpack
     files = [{'path': 'mods/' + e['file'], 'hashes': {'sha1': e['sha1'], 'sha512': e['sha512']},
               'env': ENV[e['side']], 'downloads': [e['url']], 'fileSize': e['size']} for e in lock['mods']]
