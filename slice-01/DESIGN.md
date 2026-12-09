@@ -4,14 +4,15 @@ First playable slice (target: the first ~12 hours, Stage 0 Wake and Stage I Crus
 Everything marked **[GUESS]** is my call where the design doc is silent. Everything marked **[SPIKE]** depends on a mod behaving the way I expect and must be load-tested before more content is built on it.
 
 ## How to use these files
-- `pack/` drops into the instance root: `config/skyblockbuilder/` (station template), `config/ftbquests/quests/chapters/` (the chapter), `kubejs/` (registry, recipes, world rules, Custom Machinery machines, functions).
+- `pack/` drops into the instance root: `config/skyblockbuilder/` (station template, `.nbt` in `templates/islands/`), `config/ftbquests/quests/chapters/` (the chapter), `kubejs/` (registry, recipes, world rules, Custom Machinery machines, functions, client tooltips).
 - Mods this slice assumes: Create 6, Custom Machinery + Custom Machinery Create, KubeJS 7 (+ FTB XMod Compat for stage tasks), FTB Quests/Library/Teams, Skyblock Builder, Sophisticated Storage, Tom's Simple Storage.
+- Load-tested together (headless server, 2026-12-09) with: FTB Library 2101.1.41, FTB Teams 2101.1.12, FTB Quests 2101.1.41, FTB XMod Compat 21.1.15, Architectury 13.0.12, Skyblock Builder 21.1.39 + LibX 1.21.1-6.0.15, Sophisticated Core 1.21.1-1.5.49.2524 + Storage 1.21.1-1.6.27.2261, Tom's Simple Storage 1.21-2.4.2, Jade 15.11.0.
 - `tools/` regenerates the outputs (`pip install nbtlib`):
   - `build_station.py` → station `.nbt`; `preview_station.py` prints its top-down map.
   - `build_quests.py` → chapter `.snbt` (quest text is edited there).
   - `gen_machines.py` → Custom Machinery machine JSON.
 - Versions the prototype thread ran its headless test on (2026-12-09): NeoForge 21.1.268, Create 6.0.10, Custom Machinery 0.10.79, CM Create 1.2.7, KubeJS 2101.7.2-build.381. Pin these.
-- This slice itself has not been loaded in a game yet. JS passes a syntax check, JSON parses, the NBT round-trips.
+- Loaded on a headless server on 2026-12-09: clean boot (0 KubeJS errors, 0 Custom Machinery warnings), station spawns, mechanics checked (see 6b). Not yet opened in a game client.
 
 ---
 
@@ -179,7 +180,9 @@ No fetch quests: every task is "make it", "build it" or "run it". Rewards are sm
 - A diagnosis recipe must succeed whenever another recipe could start, or it blocks them. Don't use `resetOnError` with it (hides the message).
 - Charge stamps survive hoppers, funnels and belts and stack per 200-tick window. **Still to confirm in a normal game:** a belt delivering stamped Charges into a chest.
 - Vane counting, shared Vanes and tier-by-item-count work; 10 Collectors ≈ 0.5 ms/tick. Errored machines retry every tick, hence the 100-tick scan cache.
-- **Not yet tested in game:** these slice-01 files themselves. The KubeJS stamp read uses `stack.customData` with a fallback on the item string.
+- **Slice-01 files load-tested headless (2026-12-09, `slice01-test-server/RESULTS.md` on Marco's PC):** station spawns with all machines and the core marker; all 19 machine recipes, 16 crafting and 7 Create recipes register; seed Collector 50 mB/s, +10 per Vane (3 counted at tier 1), spacing, the 2-cap and Flux-tank-full errors show; the Strata Press stamps Charges (`stack.customData` reads them, the string fallback also works); the Forge Core diagnosis, cycle, stale-to-Dross and full-Dross-slot cases work; a shortened Stage I sets `wf_stage=1`, the stage tasks, the rock ring and lifts the Collector cap to 4.
+- Still open: belt to chest (a belt end drops the Charge on top of a chest; a belt end into an andesite funnel stalls headless), the placement bans, quest item tasks and tooltips, and whether players play on the spawn station or get a team station (Skyblock Builder `mainSpawnIsland`). These need a game client.
+- After Stage I the Forge Core shows plain "running": its diagnosis recipe succeeds every tick once the stage is done. Harmless; give it a "Core rests" text when Stage II is built.
 
 ## 7. Crafted mobs: the Specimen Vat (decided 2026-12-09, after this slice)
 
