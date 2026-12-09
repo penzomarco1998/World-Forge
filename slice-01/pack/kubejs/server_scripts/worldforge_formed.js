@@ -50,9 +50,11 @@ BlockEvents.rightClicked(event => {
   let ctrl = block.pos.offset(-o[0], -u[1], -o[1])
   let level = block.level
   if (String(level.getBlock(ctrl).id) != 'custommachinery:custom_machine_block') return
+  let res = null
   try {
     let st = level.getBlockState(ctrl)
-    st.useWithoutItem(level, event.player, new WFF_BlockHitResult(WFF_Vec3.atCenterOf(ctrl), WFF_Dir.UP, ctrl, false))
-    event.cancel()
+    res = st.useWithoutItem(level, event.player, new WFF_BlockHitResult(WFF_Vec3.atCenterOf(ctrl), WFF_Dir.UP, ctrl, false))
   } catch (e) { console.warn(`[World Forge] formed piece -> controller GUI failed: ${e}`) }
+  console.info(`[World Forge] formed piece ${mid} -> controller ${ctrl}: ${res}`)
+  event.cancel() // throws EventExit by design: keep it outside the try
 })
