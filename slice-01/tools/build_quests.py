@@ -246,3 +246,6 @@ write_chapter('wake_and_crust', 'wake_and_crust', 'Wake & Crust', 'worldforge:fo
 
 # Stages II-V: docs/stages-2-5.md
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quests_late.py')).read())
+
+# Support mods: pack/mods.json
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quests_mods.py')).read())

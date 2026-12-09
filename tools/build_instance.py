@@ -1,115 +1,83 @@
-"""Builds a playable World Forge instance and a .mrpack from the tested mod jars.
+"""Builds the playable World Forge pack from pack/mods.lock.json.
 
-Run on a machine that can reach api.modrinth.com:
-    python build_instance.py <tested-server-folder> <out-folder>
-e.g. python tools/build_instance.py "D:/claude-projects/World Forge/slice01-test-server" "D:/claude-projects/World Forge/dist"
+Run on a machine that can reach the Modrinth CDN (stdlib only):
+    python tools/build_instance.py <out-folder>
+e.g. python tools/build_instance.py "D:/claude-projects/World Forge/dist"
 
-What it does (stdlib only):
-1. Takes every jar in <server>/mods (the exact versions the headless tests ran on) and looks each one up on
-   Modrinth by SHA-1. Found jars go into the .mrpack as downloads; jars Modrinth doesn't know go into overrides/mods.
-2. Adds the client-only mods in CLIENT_MODS (recipe viewer), newest release for NeoForge 1.21.1,
-   plus their required Modrinth dependencies (JEI needs mezz_config).
-3. Copies the pack overrides (slice-01/pack/config + kubejs) next to them.
-4. Writes <out>/World-Forge-<version>.mrpack (import in Prism Launcher or the Modrinth App) and
-   <out>/instance/ (a ready .minecraft folder: mods/, config/, kubejs/) and <out>/server/ (server overrides).
+Steps:
+1. Downloads every jar in pack/mods.lock.json (tools/resolve_mods.py writes it; exact versions, hashes checked)
+   into <out>/_mods/{client,server}; local jars (FTB, not on Modrinth) come from pack/local-mods.
+   tools/check_mods.py then runs FML's launch-time dependency checks on both sets (incl. jar-in-jar and
+   'incompatible' declarations, which Modrinth metadata does not show) and stops the build on any problem.
+2. Writes <out>/World-Forge-<version>.mrpack: Modrinth jars as downloads with the right client/server env,
+   local jars + config + kubejs as overrides. Import in Prism Launcher or the Modrinth App.
+3. Writes <out>/World-Forge-<version>-curseforge.zip: a CurseForge app import (Create Custom Profile > Import),
+   every jar in overrides/mods (no CurseForge project ids needed).
+4. Writes <out>/instance/ (ready .minecraft folder: mods, config, kubejs) and <out>/server/ (server mods + overrides).
 """
-import hashlib, json, os, shutil, sys, urllib.request, urllib.parse, zipfile
+import json, os, shutil, subprocess, sys, zipfile
 
-PACK_VERSION = '0.9.0'
-MC, LOADER, LOADER_VERSION = '1.21.1', 'neoforge', '21.1.268'
-CLIENT_MODS = ['jei']          # Modrinth slugs, client side only; required deps are added too
+PACK_VERSION = '0.10.0'
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OVERRIDES = os.path.join(REPO, 'slice-01', 'pack')
-API = 'https://api.modrinth.com/v2'
-UA = {'User-Agent': 'world-forge-pack-builder/1.0'}
+LOCK = os.path.join(REPO, 'pack', 'mods.lock.json')
+LOCAL = os.path.join(REPO, 'pack', 'local-mods')
+ENV = {'both': {'client': 'required', 'server': 'required'},
+       'client': {'client': 'required', 'server': 'unsupported'},
+       'server': {'client': 'unsupported', 'server': 'required'}}
+SIDES = {'both': ('client', 'server'), 'client': ('client',), 'server': ('server',)}
 
-def get(url):
-    req = urllib.request.Request(url, headers=UA)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read().decode())
-    except urllib.error.HTTPError as e:
-        if e.code == 404: return None
-        raise
-
-def download(url, path):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=300) as r, open(path, 'wb') as f:
-        shutil.copyfileobj(r, f)
-
-def hashes(path):
-    data = open(path, 'rb').read()
-    return hashlib.sha1(data).hexdigest(), hashlib.sha512(data).hexdigest(), len(data)
-
-def main(server, out):
-    os.makedirs(out, exist_ok=True)
-    inst = os.path.join(out, 'instance'); mods_dir = os.path.join(inst, 'mods')
-    shutil.rmtree(inst, ignore_errors=True); os.makedirs(mods_dir)
-    files, local_only, report = [], [], []
-    for name in sorted(os.listdir(os.path.join(server, 'mods'))):
-        if not name.endswith('.jar'): continue
-        src = os.path.join(server, 'mods', name)
-        shutil.copy2(src, mods_dir)
-        sha1, sha512, size = hashes(src)
-        v = get('%s/version_file/%s?algorithm=sha1' % (API, sha1))
-        f = None
-        if v:
-            f = next((x for x in v['files'] if x['hashes'].get('sha1') == sha1), None)
-        if f:
-            files.append({'path': 'mods/' + name, 'hashes': {'sha1': sha1, 'sha512': sha512},
-                          'env': {'client': 'required', 'server': 'required'}, 'downloads': [f['url']], 'fileSize': size})
-            report.append('modrinth  ' + name)
-        else:
-            local_only.append(name); report.append('LOCAL     ' + name + ' (not on Modrinth: shipped in overrides)')
-    # client mods plus their required dependencies (e.g. JEI 19.2x+ needs mezz_config)
-    have = {f['path'] for f in files}
-    queue, seen = [('slug', s) for s in CLIENT_MODS], set()
-    while queue:
-        kind, ref = queue.pop(0)
-        if ref in seen: continue
-        seen.add(ref)
-        if kind == 'version':
-            v = get('%s/version/%s' % (API, ref))
-        else:
-            q = urllib.parse.urlencode({'loaders': json.dumps([LOADER]), 'game_versions': json.dumps([MC])})
-            vs = get('%s/project/%s/version?%s' % (API, ref, q)) or []
-            vs = [x for x in vs if x['version_type'] == 'release'] or vs
-            v = vs[0] if vs else None
-        if not v: report.append('MISSING   ' + ref); continue
-        for d in v.get('dependencies') or []:
-            if d.get('dependency_type') != 'required': continue
-            if d.get('version_id'): queue.append(('version', d['version_id']))
-            elif d.get('project_id'): queue.append(('slug', d['project_id']))
-        f = next((x for x in v['files'] if x['primary']), v['files'][0])
-        if 'mods/' + f['filename'] in have: continue
-        have.add('mods/' + f['filename'])
-        path = os.path.join(mods_dir, f['filename'])
-        download(f['url'], path)
-        sha1, sha512, size = hashes(path)
-        files.append({'path': 'mods/' + f['filename'], 'hashes': {'sha1': sha1, 'sha512': sha512},
-                      'env': {'client': 'required', 'server': 'unsupported'}, 'downloads': [f['url']], 'fileSize': size})
-        report.append('client    ' + f['filename'])
-    # overrides: config + kubejs (no test-only scripts exist in the repo pack)
+def overrides(z, prefix):
     for sub in ('config', 'kubejs'):
-        shutil.copytree(os.path.join(OVERRIDES, sub), os.path.join(inst, sub), dirs_exist_ok=True)
+        for root, _, names in os.walk(os.path.join(OVERRIDES, sub)):
+            for n in names:
+                p = os.path.join(root, n)
+                z.write(p, prefix + os.path.relpath(p, OVERRIDES).replace(os.sep, '/'))
+
+def main(out):
+    lock = json.load(open(LOCK))
+    os.makedirs(out, exist_ok=True)
+    mods = os.path.join(out, '_mods')
+    subprocess.check_call([sys.executable, os.path.join(REPO, 'tools', 'resolve_mods.py'), '--frozen', '--fetch', mods])
+    mc, loader_v = lock['minecraft'], lock['loader_version']
+    # what FML checks at launch (incompatible declarations inside jars, jar-in-jar versions): refuse to build a broken pack
+    sys.path.insert(0, os.path.join(REPO, 'tools')); import check_mods
+    for side in ('client', 'server'):
+        _, errors, _ = check_mods.check(os.path.join(mods, side), side.upper(), loader_v, mc)
+        if errors: sys.exit('%s mod set would not launch:\n  ' % side + '\n  '.join(errors))
+    # ---- .mrpack
+    files = [{'path': 'mods/' + e['file'], 'hashes': {'sha1': e['sha1'], 'sha512': e['sha512']},
+              'env': ENV[e['side']], 'downloads': [e['url']], 'fileSize': e['size']} for e in lock['mods']]
     index = {'formatVersion': 1, 'game': 'minecraft', 'versionId': PACK_VERSION, 'name': 'World Forge',
              'summary': 'Build a world out of nothing.', 'files': files,
-             'dependencies': {'minecraft': MC, 'neoforge': LOADER_VERSION}}
+             'dependencies': {'minecraft': mc, 'neoforge': loader_v}}
     mr = os.path.join(out, 'World-Forge-%s.mrpack' % PACK_VERSION)
     with zipfile.ZipFile(mr, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr('modrinth.index.json', json.dumps(index, indent=2))
+        overrides(z, 'overrides/')
+        for l in lock['local']:
+            z.write(os.path.join(LOCAL, l['file']), 'overrides/mods/' + l['file'])
+    # ---- CurseForge import zip (client jars inside)
+    cf = os.path.join(out, 'World-Forge-%s-curseforge.zip' % PACK_VERSION)
+    manifest = {'minecraft': {'version': mc, 'modLoaders': [{'id': 'neoforge-' + loader_v, 'primary': True}]},
+                'manifestType': 'minecraftModpack', 'manifestVersion': 1, 'name': 'World Forge',
+                'version': PACK_VERSION, 'author': 'World Forge', 'files': [], 'overrides': 'overrides'}
+    with zipfile.ZipFile(cf, 'w', zipfile.ZIP_DEFLATED) as z:
+        z.writestr('manifest.json', json.dumps(manifest, indent=2))
+        overrides(z, 'overrides/')
+        for n in sorted(os.listdir(os.path.join(mods, 'client'))):
+            z.write(os.path.join(mods, 'client', n), 'overrides/mods/' + n)
+    # ---- instance/ and server/
+    for name, side in (('instance', 'client'), ('server', 'server')):
+        d = os.path.join(out, name)
+        shutil.rmtree(d, ignore_errors=True)
+        shutil.copytree(os.path.join(mods, side), os.path.join(d, 'mods'))
         for sub in ('config', 'kubejs'):
-            for root, _, names in os.walk(os.path.join(OVERRIDES, sub)):
-                for n in names:
-                    p = os.path.join(root, n)
-                    z.write(p, 'overrides/' + os.path.relpath(p, OVERRIDES).replace(os.sep, '/'))
-        for name in local_only:
-            z.write(os.path.join(server, 'mods', name), 'overrides/mods/' + name)
-    srv = os.path.join(out, 'server'); shutil.rmtree(srv, ignore_errors=True)
-    for sub in ('config', 'kubejs'):
-        shutil.copytree(os.path.join(OVERRIDES, sub), os.path.join(srv, sub))
+            shutil.copytree(os.path.join(OVERRIDES, sub), os.path.join(d, sub))
+    report = ['%-6s %-34s %s' % (e['side'], e['slug'], e['version']) for e in lock['mods']]
+    report += ['local  %s' % l['file'] for l in lock['local']]
     open(os.path.join(out, 'build-report.txt'), 'w').write('\n'.join(report) + '\n')
-    print('\n'.join(report)); print('wrote', mr)
+    print('%d mods; wrote %s, %s, instance/, server/' % (len(report), mr, cf))
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1])

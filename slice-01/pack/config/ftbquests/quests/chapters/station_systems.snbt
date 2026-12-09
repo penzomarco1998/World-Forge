@@ -1,0 +1,693 @@
+{
+	id: "DF0BE815D649F1EB"
+	group: ""
+	order_index: 5
+	filename: "station_systems"
+	title: "Station Systems"
+	icon: {
+		count: 1
+		id: "functionalstorage:oak_1"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "8A734014254BCE88"
+			x: 0.0d
+			y: 0.0d
+			title: "Station Systems"
+			subtitle: "The tools around the lines"
+			description: [
+				"This chapter is the station's toolkit: storage, decoration, computers, flight, the ME network."
+				"None of it makes resources. Each tool opens when a line gives you the material it needs,"
+				"so you meet it the moment it starts saving you time."
+			]
+			dependencies: [
+				"EA4DA3F530E860D4"
+			]
+			shape: "rsquare"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3F8979CAB668DD33"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "7238312F04754552"
+			x: 2.0d
+			y: -2.0d
+			title: "A Bag Woven From Nothing"
+			subtitle: "Inventory sanity"
+			description: [
+				"A &6Backpack&r from string, Inert Matter and a chest. Leather comes later; your pockets can't wait."
+				"Upgrades follow the lines: the top tiers need a &bResonant Crystal&r (Stage IV)."
+			]
+			dependencies: [
+				"8A734014254BCE88"
+				"5FAF8FB972C112C9"
+			]
+			tasks: [
+				{
+					id: "3811B5773EB79521"
+					type: "item"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:backpack"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "B7F7175DC05C4458"
+			x: 2.0d
+			y: 0.0d
+			title: "Drawers"
+			subtitle: "One block, one material"
+			description: [
+				"&6Drawers&r hold one item in bulk: Forged Stone, Lodes, Dross. A &6Storage Controller&r (a Flux Coil at its heart)"
+				"joins them into one face your belts can feed."
+			]
+			dependencies: [
+				"8A734014254BCE88"
+				"4F4E1509E9004494"
+			]
+			tasks: [
+				{
+					id: "47C1BAD1076D8E33"
+					type: "item"
+					item: {
+						count: 1
+						id: "functionalstorage:oak_1"
+					}
+					count: 4L
+				}
+				{
+					id: "EA547FFD67699D9E"
+					type: "item"
+					item: {
+						count: 1
+						id: "functionalstorage:storage_controller"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "79F5511AB92D6465"
+			x: 4.0d
+			y: -2.0d
+			title: "Pigments"
+			subtitle: "Biomass carries colour"
+			description: [
+				"Mix 1 Biomass with an additive in a Create mixer:"
+				"&8Dross&r -> black, &fInert Matter&r -> white, sand -> brown, 2 Biomass + water -> green."
+				"Stage II adds &credstone&r -> red and &egold nugget&r -> yellow; lapis is blue. The rest mix as usual."
+			]
+			dependencies: [
+				"8A734014254BCE88"
+				"35E1861B7382F0CE"
+			]
+			tasks: [
+				{
+					id: "B41AD2CB6C837C17"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:black_dye"
+					}
+					count: 4L
+				}
+				{
+					id: "A7EDD5943F3D4047"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:white_dye"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "7FD27F451DE43121"
+			x: 6.0d
+			y: -2.0d
+			title: "Wood Grains"
+			subtitle: "One tree, many woods"
+			description: [
+				"Oak is the only wood that grows here. Soak 2 oak logs with a dye and 100 mB water in a mixer:"
+				"brown -> spruce, white -> birch, green -> jungle, orange -> acacia, black -> dark oak, red -> mangrove, pink -> cherry."
+				"Spore Acid instead of water gives crimson (red) and warped (cyan) stems."
+			]
+			dependencies: [
+				"79F5511AB92D6465"
+				"6FFF011F5FBEB3D9"
+			]
+			tasks: [
+				{
+					id: "2B9831481A5DDC99"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:spruce_log"
+					}
+					count: 4L
+				}
+				{
+					id: "CE1C45AC390700A9"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:birch_log"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "26B5E192A02E026A"
+			x: 4.0d
+			y: 0.0d
+			title: "Strata"
+			subtitle: "Stone with a trace of metal"
+			description: [
+				"Forged Stone plus a mineral trace in a mixer gives the old stones back, for building:"
+				"iron nugget -> crimsite, copper nugget -> veridium, zinc -> asurine, gold -> ochrum; sand -> tuff; brine -> dripstone."
+				"2 Forged Stone + 1 Dross compact into cobbled deepslate. A stonecutter turns Forged Stone into stone or cobble."
+				"None of these crush back into anything. They are for making the station beautiful."
+			]
+			dependencies: [
+				"8A734014254BCE88"
+				"F9334A583AB1AF64"
+			]
+			tasks: [
+				{
+					id: "EADB41937547F1C6"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:cobbled_deepslate"
+					}
+					count: 8L
+				}
+				{
+					id: "C58AD13A979E4ABB"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:crimsite"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "A6026136626BCA7C"
+			x: 6.0d
+			y: 0.0d
+			title: "A Station Worth Watching"
+			subtitle: "Build for the ending"
+			description: [
+				"The end of this pack is sitting back and watching your factory run. Make it worth watching:"
+				"Copycats, Design n' Decor, Macaw's doors/windows/roofs/bridges/lights, Framed Blocks and the Chipped workbenches"
+				"all take materials you already make. Glass windows come in Stage II."
+			]
+			dependencies: [
+				"26B5E192A02E026A"
+			]
+			tasks: [
+				{
+					id: "4E57031A876A7A64"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "386883A6FCD7FA95"
+			x: 8.0d
+			y: -1.0d
+			title: "Gravel and Flint"
+			subtitle: "Packed, not crushed"
+			description: [
+				"2 sand + 1 Dross compact into 2 gravel. 3 gravel knap into 1 flint."
+				"No hammer, no sieve: gravel is made, not broken out of stone."
+			]
+			dependencies: [
+				"26B5E192A02E026A"
+				"8F67B74DB169E47E"
+			]
+			tasks: [
+				{
+					id: "2EC8116EF155194D"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:gravel"
+					}
+					count: 8L
+				}
+				{
+					id: "C830929DA71A1E5F"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:flint"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "D637580D6BD20B99"
+			x: 10.0d
+			y: 1.0d
+			title: "A Computer for the Forge"
+			subtitle: "Count, don't guess"
+			description: [
+				"A &6Computer&r (CC: Tweaked) reads tanks and inventories over wired modems."
+				"Write a script that shows your Water, Magma and Lode rates on a &6Monitor&r: Forge stages are rates, not piles."
+			]
+			dependencies: [
+				"8A734014254BCE88"
+				"A312D30580DF8B00"
+			]
+			tasks: [
+				{
+					id: "6495576E876D97FF"
+					type: "item"
+					item: {
+						count: 1
+						id: "computercraft:computer_normal"
+					}
+					count: 1L
+				}
+				{
+					id: "2D22B249D3D345B2"
+					type: "item"
+					item: {
+						count: 1
+						id: "computercraft:monitor_normal"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "F9523E361A7940DF"
+			x: 10.0d
+			y: -1.0d
+			title: "Amethyst"
+			subtitle: "Quartz grown in Breath"
+			description: [
+				"2 quartz + 1 lapis + 100 mB Breath in a mixer: 2 amethyst shards (spyglass, pulse timer, sensors)."
+			]
+			dependencies: [
+				"386883A6FCD7FA95"
+				"C99EBFF5099FD68A"
+			]
+			tasks: [
+				{
+					id: "872E4B287B3D079C"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					count: 4L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "00DC301A3BD2E79C"
+			x: 12.0d
+			y: -1.0d
+			title: "Wax Without Bees"
+			subtitle: "Sugar, heat, biomass"
+			description: [
+				"2 sugar + 1 Biomass + 250 mB water, heated: 1 honeycomb. Wax keeps your copper bright."
+			]
+			dependencies: [
+				"7FD27F451DE43121"
+				"05F7B564B27BE660"
+			]
+			tasks: [
+				{
+					id: "04C7FD441417C5EC"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:honeycomb"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "A2A0A7A42C1CF810"
+			x: 12.0d
+			y: 2.0d
+			title: "Void Pearl"
+			subtitle: "The void, bottled"
+			description: [
+				"4 Void Motes + 1 Storm Charge + 250 mB Breath, heated: one &5ender pearl&r."
+				"Pearls open everything wireless: ME and CC wireless terminals, Tom's wireless terminal, ender drawers, magnets."
+			]
+			dependencies: [
+				"6C7282C443D03ECE"
+				"2D0084AB19B79818"
+			]
+			tasks: [
+				{
+					id: "8325573AE42F9792"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "9E8F863D12EFC5A3"
+			x: 12.0d
+			y: 4.0d
+			title: "Electricity, From Rotation Only"
+			subtitle: "Crafts & Additions"
+			description: [
+				"The &6Alternator&r turns rotation into FE; the &6Electric Motor&r turns it back. Both need a Storm Charge."
+				"FE is never free here: every joule started as Void Flux in a turbine or a turned crank."
+				"You need it for the ME network and its Charger."
+			]
+			dependencies: [
+				"8A734014254BCE88"
+				"6C7282C443D03ECE"
+			]
+			tasks: [
+				{
+					id: "31ECC4F4668E74C2"
+					type: "item"
+					item: {
+						count: 1
+						id: "createaddition:alternator"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "E6A7F7D5E042D595"
+			x: 14.0d
+			y: 3.0d
+			title: "Wings of Breath"
+			subtitle: "Flight over the void"
+			description: [
+				"A &6Jetpack&r runs on a backtank and needs two Condenser Fins. Flight is the Air line's gift: build outward, fall less."
+			]
+			dependencies: [
+				"2D0084AB19B79818"
+				"9E8F863D12EFC5A3"
+			]
+			tasks: [
+				{
+					id: "933B3EA930FA9316"
+					type: "item"
+					item: {
+						count: 1
+						id: "create_jetpack:jetpack"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "47DB9E1F0F1F4BB9"
+			x: 14.0d
+			y: 5.0d
+			title: "Lighter Than Air"
+			subtitle: "Create Aeronautics"
+			description: [
+				"Mill end stone (Forged Stone + 2 Void Motes + 50 mB Breath in a mixer) into &dend stone powder&r:"
+				"the base of levitite, which lifts flying contraptions. An airship can carry supplies to an outpost platform."
+			]
+			dependencies: [
+				"2D0084AB19B79818"
+			]
+			tasks: [
+				{
+					id: "5A60C5585B37FDED"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:end_stone"
+					}
+					count: 8L
+				}
+				{
+					id: "7102AD86A176A638"
+					type: "item"
+					item: {
+						count: 1
+						id: "aeronautics:end_stone_powder"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "B79E3DCFDABFA45B"
+			x: 14.0d
+			y: 1.0d
+			title: "Certus Quartz"
+			subtitle: "Crust and Air, crystallised again"
+			description: [
+				"2 quartz + 1 Storm Charge + 250 mB Cold Vapor in a mixer: 4 &bcertus quartz&r."
+				"No meteorites, no growing crystals: certus is made like everything else here."
+			]
+			dependencies: [
+				"3EC29A733DC77400"
+				"6C7282C443D03ECE"
+				"8A734014254BCE88"
+			]
+			tasks: [
+				{
+					id: "BF1DE29EC2D3DA18"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:certus_quartz_crystal"
+					}
+					count: 8L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "143220D147F034BB"
+			x: 16.0d
+			y: 1.0d
+			title: "Presses and Processors"
+			subtitle: "Applied Energistics"
+			description: [
+				"Each &6inscriber press&r is crafted once from 2 iron blocks, 2 Storm Charges and a core:"
+				"certus (calculation), gold block (logic), quartz block (silicon). The engineering press needs a Resonant Crystal."
+				"Sky Stone: 4 Forged Stone + 4 Void Motes + 1 Storm Charge, compacted."
+			]
+			dependencies: [
+				"B79E3DCFDABFA45B"
+				"9E8F863D12EFC5A3"
+			]
+			tasks: [
+				{
+					id: "9E8F7B8F816B600A"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:inscriber"
+					}
+					count: 1L
+				}
+				{
+					id: "630BBDA21A08904A"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:calculation_processor_press"
+					}
+					count: 1L
+				}
+				{
+					id: "69730B4AFF76C533"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:logic_processor_press"
+					}
+					count: 1L
+				}
+				{
+					id: "3AC4CCF686E69E68"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:silicon_press"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "A8C69283A8826B4C"
+			x: 18.0d
+			y: 1.0d
+			title: "The ME Network"
+			subtitle: "A Resonant heart"
+			description: [
+				"The &6ME Controller&r has a &bResonant Crystal&r at its core. From here, storage and autocrafting run themselves."
+				"There is no Matter Condenser and no singularity: storage is for running the web, not compressing it."
+			]
+			dependencies: [
+				"143220D147F034BB"
+				"9F6BD20A2AA741F3"
+			]
+			tasks: [
+				{
+					id: "673F7F32206551E8"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:controller"
+					}
+					count: 1L
+				}
+				{
+					id: "C6ED3A10E4C8DD4D"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:drive"
+					}
+					count: 1L
+				}
+				{
+					id: "0F37B4AFEBD265E6"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_4k"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "81582274CB581A3A"
+			x: 20.0d
+			y: 0.0d
+			title: "Autocrafting"
+			subtitle: "Patterns, not hands"
+			description: [
+				"&6Pattern Providers&r and &6Molecular Assemblers&r craft Charges, molds and parts on demand."
+				"Genesis asks for every line at once: let the network make the small parts."
+			]
+			dependencies: [
+				"A8C69283A8826B4C"
+			]
+			tasks: [
+				{
+					id: "B4ECCCC721F1E0F6"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:pattern_provider"
+					}
+					count: 2L
+				}
+				{
+					id: "557B19997F0F6B35"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:molecular_assembler"
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "3E51D6F881984BB0"
+			x: 20.0d
+			y: 2.0d
+			title: "Watch It Run"
+			subtitle: "The point of all this"
+			description: [
+				"An &6ME Bridge&r (Advanced Peripherals) lets a computer read the whole network."
+				"Put every Forge input on one wall of monitors. In Genesis you will want to see a stall before the Core does."
+			]
+			dependencies: [
+				"A8C69283A8826B4C"
+				"D637580D6BD20B99"
+			]
+			tasks: [
+				{
+					id: "DEBE06B3F85F5A0F"
+					type: "item"
+					item: {
+						count: 1
+						id: "advancedperipherals:me_bridge"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			id: "8CA4E522D4645C53"
+			x: 22.0d
+			y: 1.0d
+			title: "Wireless Terminal"
+			subtitle: "The station in your pocket"
+			description: [
+				"A &6wireless universal terminal&r reaches the network from anywhere on the station."
+			]
+			dependencies: [
+				"A8C69283A8826B4C"
+				"A2A0A7A42C1CF810"
+			]
+			tasks: [
+				{
+					id: "6B11EE8AAD5D11C9"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2wtlib:wireless_universal_terminal"
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [ ]
+}
