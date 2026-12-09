@@ -138,3 +138,9 @@ ServerEvents.recipes(event => {
   // ================================================================ Advanced Peripherals: no chunk loading outside Rift Links
   event.remove({ output: 'advancedperipherals:chunk_controller' })
 })
+
+// Carry On and Create contraptions must not move World Forge machines (their state lives in the block entity and the
+// Forge/Collector logic keys on position); Carry On honours this tag.
+ServerEvents.tags('block', event => {
+  event.add('c:relocation_not_supported', /^custommachinery:.*/)
+})
