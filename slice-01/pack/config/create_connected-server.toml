@@ -1,0 +1,7 @@
+# World Forge: Create Connected crank wheels match the stronger hand crank (see create-server.toml).
+
+[stressValues.v1]
+
+	[stressValues.v1.capacity]
+		crank_wheel = 32.0
+		large_crank_wheel = 32.0

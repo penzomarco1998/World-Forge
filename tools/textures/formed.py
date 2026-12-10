@@ -235,16 +235,6 @@ def coil_columns(h=16):
                 box((cx + 2, h - 2, cz + 2), (cx + 14, h, cz + 14), 'brass')]
     return out
 
-def M_flux_condenser():
-    return [platform(-16, -16, 32, 32)] + coil_columns(16)
-
-def M_flux_turbine():
-    return [platform(-16, -16, 32, 32)] + coil_columns(16) + [
-        box((-16, 16, -16), (32, 20, 32), 'plat_side', 'plat_top', 'plat_top'),
-        box((-13, 20, -8), (29, 32, 24), 'turbine_side', 'fan'),
-        box((-8, 20, -13), (24, 32, 29), 'turbine_side', 'fan'),
-    ]
-
 def M_strata_press():
     out = [platform(-16, -16, 32, 32)]
     for cx, cz in corners():
@@ -294,8 +284,6 @@ def M_forge_core():
 
 MODELS = {
     'void_collector': M_void_collector,
-    'flux_condenser': M_flux_condenser,
-    'flux_turbine': M_flux_turbine,
     'strata_press': M_strata_press,
     'cultivation_planter': M_planter,
     'station_planter': M_planter,

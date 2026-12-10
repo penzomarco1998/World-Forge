@@ -29,86 +29,103 @@ quest('manual', -2, -2, 'Reading the Station', 'Tools you already have',
        'Nothing is hidden behind a wiki. If you are stuck, a machine\'s error message is the first place to look.'],
       [check()], deps=['wake'], shape='square')
 
-quest('locker', -2, 2, 'Operator Locker', 'The starter kit',
-      ['The &6Operator Locker&r next to the Core holds a starter kit: shafts and cogwheels, a Mechanical Press and Basin,',
-       'pipes and a pump, a fluid tank, andesite alloy, some copper and iron, Machine Frames, Flux Conduits, food,',
-       'a wrench and goggles.',
+quest('locker', -2, 2, 'Operator Locker', 'A head start, not a crutch',
+      ['The &6Operator Locker&r next to the lectern holds a small kit: a wrench, goggles, food, some shafts, cogwheels,',
+       'andesite alloy, pipes, a little copper and dried kelp.',
        '',
-       'It is enough to finish Stage 0 without waste. Copper is the scarce part: spend it on Flux Coils.',
-       '',
-       'Wear the goggles.'],
-      [item('create:goggles')], deps=['wake'])
+       'Everything in it can be made from what the station produces. It only saves you the first half hour.',
+       'Wear the goggles: they show speed and stress on every Create part.'],
+      [check()], deps=['wake'], optional=True)
 
 quest('collector', 2, 0, 'What Still Runs', 'The void is not empty',
       ['The &5Void Collector&r on the east pad draws &5Void Flux&r out of open void.',
        '',
        'A Collector is a small multiblock: a &7Machine Frame&r under the controller and a &5Flux Conduit&r on top.',
        'The more open air around and below it, the more Flux it pulls: &e15, 30 or 50 mB/s&r.',
+       'It pushes its Flux into any machine, tank or pipe placed against it, so it needs no pump to start.',
        'Two Collectors closer than 4 blocks interfere and both stop. Growing means building out, not packing in.',
        '',
        'Look at the Collector (Jade shows its exposure and output).'],
       [observe('custommachinery:custom_machine_block')], deps=['wake'])
 
 quest('crank', 4, 0, 'Turn the Crank', 'Hands before machines',
-      ['The &5Flux Condenser&r next to the Collector turns 100 mB of Flux into one &5Void Mote&r.',
+      ['The &5Flux Condenser&r sits against the Collector on Pad A and turns 100 mB of Flux into one &5Void Mote&r.',
        'It needs rotation, and for now the only rotation on the station is you: hold right-click on its hand crank.',
+       'Cranking costs no hunger, and a crank gives a solid &e1024 SU&r while you hold it.',
        '',
-       'Flux reaches it through a pipe from the Collector. If the flow stops, check the pipe and the pump with goggles:',
-       'Create pumps push in the direction of their arrow.'],
+       'The Condenser drops its Motes into a Basin or chest placed against it, or keeps them in its own slot.'],
       [item(W('void_mote'), 8)], deps=['collector'], rewards=[r_item('minecraft:bread', 8)])
 
-quest('inert', 6, -1, 'Matter From Nothing', 'Compacting',
-      ['Two Motes pressed together in a Basin become &7Inert Matter&r: the feedstock of everything on this station.',
+quest('inert', 6, -1, 'Matter From Nothing', 'Four Motes, one grain of matter',
+      ['Four Motes in a 2x2 grid make one &7Inert Matter&r: the feedstock of everything on this station.',
+       'By hand it is wasteful. A Mechanical Press over a Basin does it with two Motes, so build one soon.',
        '',
-       'Place the &6Basin&r, put the &6Mechanical Press&r above it with one block of air between, and drive the press',
-       'from the crank with shafts. Drop Motes in the Basin. Hold &eW&r over the Press to see it work.'],
+       'Wood comes from the &2Station Planter&r on the west side: one log every 30 seconds.'],
       [item(W('inert_matter'), 4)], deps=['crank'])
 
-quest('coil', 6, 1, 'Flux Coil', 'Copper that remembers',
-      ['Four Motes around a copper ingot hold a charge. Almost every World Forge machine starts with a few &5Flux Coils&r.',
+quest('alloy', 8, -2, 'Andesite Alloy', 'Create, from nothing',
+      ['2 Inert Matter and 2 Motes, crossed in a 2x2 grid, make &7Andesite Alloy&r. With it: shafts, cogwheels',
+       '(shaft + plank), casings (alloy + any log) and a hand crank.',
        '',
-       'The Locker has 16 copper. More copper comes from Cupric Lodes in Stage I, so do not waste it.'],
-      [item(W('flux_coil'), 4)], deps=['crank'])
+       'Every core Create machine on this station has a recipe made from Inert Matter where it used to want iron or',
+       'copper. Press &eR&r on a Mechanical Press, a pipe or a fan to see it. Iron and copper recipes stay, and get',
+       'cheaper once Stage I gives you metal.'],
+      [item('create:andesite_alloy', 8)], deps=['inert'])
 
-quest('frames', 8, -1, 'Machine Frames', 'Every machine is a structure',
-      ['World Forge machines are multiblocks: a controller block inside a frame you build by hand.',
-       '&7Machine Frame&r: 4 Inert Matter around 1 Andesite Alloy, makes 4.',
+quest('press', 10, -2, 'Press and Basin', 'Compacting',
+      ['&6Mechanical Press&r: a shaft, an andesite casing and 3 Inert Matter. &6Basin&r: 5 andesite alloy.',
        '',
-       'Press &eR&r on any machine controller to see its full layout. A structure that is not finished says so,',
-       'and says how many parts it still needs. There is no wrench step: it forms as soon as it is complete.',
-       '',
-       'The Turbine and the Strata Press need about 35 frames between them.'],
-      [item(W('machine_frame'), 16)], deps=['inert'])
+       'Place the Basin against the Condenser so the Motes fall in, put the Press above it with one block of air between,',
+       'and drive the Press from the crank with shafts. Two Motes press into one Inert Matter: twice the hand yield.',
+       'Hold &eW&r over the Press to see it work.'],
+      [item('create:mechanical_press'), item('create:basin')], deps=['alloy'])
 
-quest('conduit', 8, 1, 'Flux Conduit', 'Where the Flux runs',
-      ['&5Flux Conduit&r: 4 Inert Matter around 1 Flux Coil, makes 4. Conduits carry Flux through a structure:',
-       'every Collector has one on top, the Turbine has eight.'],
-      [item(W('flux_conduit'), 8)], deps=['inert', 'coil'])
-
-quest('turbine', 10, 0, 'Flux Turbine', 'Burn some, build some',
-      ['The &3FLOW&r bay holds the shell of a &5Flux Turbine&r: frames and conduits already in place, the controller missing.',
-       'Craft the controller and place it in the marked centre block. If anything is missing, the controller says what.',
+quest('coil', 8, 1, 'Flux Coil', 'Matter that remembers',
+      ['Four Motes around one Inert Matter hold a charge: a &5Flux Coil&r. Almost every World Forge machine starts with a few.',
        '',
-       'The Turbine burns &e25 mB of Flux per second&r to make &e64 RPM (1024 SU)&r.',
+       'A copper ingot in the middle makes two instead. Copper comes from Cupric Lodes in Stage I.'],
+      [item(W('flux_coil'), 4)], deps=['inert'])
+
+quest('turbine', 12, 0, 'Flux Turbine', 'Burn some, build some',
+      ['The &5Flux Turbine&r is a single block: 4 Flux Coils, 2 Inert Matter, 2 shafts and an andesite casing.',
+       'Put it in the &3FLOW&r bay and pipe Flux to it, or simply place it against a Collector. A Collector fills its',
+       'neighbours one after another, so a Condenser on the same Collector drinks first until its tank is full.',
+       '',
+       'It burns &e25 mB of Flux per second&r to make &e64 RPM (2048 SU)&r.',
        'Every mB you burn is a mB you do not build with. That trade-off follows you for the whole pack.',
        'There are no water wheels, windmills or steam engines on this station.'],
-      [machine('flux_turbine')], deps=['frames', 'conduit'], rewards=[r_item('create:fluid_pipe', 8)])
+      [machine('flux_turbine')], deps=['press', 'coil'], rewards=[r_item('create:fluid_pipe', 8)])
 
-quest('power', 12, 0, 'Station Power Restored', 'Lights',
-      ['Pipe Flux into the Turbine and let it spin. The first time any Turbine runs, the station lights come back on.',
+quest('power', 14, 0, 'Station Power Restored', 'Lights',
+      ['Feed the Turbine Flux and let it spin. The first time any Turbine runs, the station lights come back on.',
        '',
-       'If it does not start: the Turbine must be a complete structure, its Flux tank must have 25 mB, and Jade says',
-       'which of the two is missing.'],
+       'If it does not start, Jade says why: usually its Flux tank has less than 25 mB.',
+       'Pipes need a &6Mechanical Pump&r (cogwheel + pipe) to move Flux; a Turbine against a Collector needs none.'],
       [stage('wf_turbine_online')], deps=['turbine'], shape='hexagon', size=1.5)
 
-quest('let_it_run', 14, -1, 'Let It Run', 'Your hands are free',
+quest('let_it_run', 16, -1, 'Let It Run', 'Your hands are free',
       ['Connect the Turbine to the Condenser and the Press with shafts, cogwheels and gearboxes, and stop cranking.',
        '',
-       'Goggles show the stress: 1024 SU runs a Condenser (128 SU at 32 RPM) and a Press with room to spare.',
+       'Goggles show the stress: 2048 SU runs a Condenser (128 SU at 32 RPM), a Press (128 SU) and a lot more.',
        'If you are still clicking, something is not connected.'],
       [item(W('void_mote'), 64)], deps=['power'])
 
-quest('edge', 14, 1, 'Edge of Nothing', 'Build outward',
+quest('frames', 12, -3, 'Machine Frames', 'Producers are structures',
+      ['The machines that make resources out of nothing, the Collectors, the Strata Press and the Planters, are',
+       'multiblocks: a controller block inside a frame you build by hand. Everything else is a single block.',
+       '&7Machine Frame&r: 4 Inert Matter around 1 Andesite Alloy, makes 4.',
+       '',
+       'Press &eR&r on a producer to see its full layout. A structure that is not finished says so, and says how many',
+       'parts it still needs. There is no wrench step: it forms as soon as it is complete.',
+       'The Strata Press needs 12 more frames on top of its laid foundation.'],
+      [item(W('machine_frame'), 12)], deps=['alloy'])
+
+quest('conduit', 12, 2, 'Flux Conduit', 'Where the Flux runs',
+      ['&5Flux Conduit&r: 4 Inert Matter around 1 Flux Coil, makes 4. Conduits carry Flux through a structure:',
+       'every Collector has one on top, the Strata Press one in its roof.'],
+      [item(W('flux_conduit'), 4)], deps=['coil'])
+
+quest('edge', 16, 1, 'Edge of Nothing', 'Build outward',
       ['One Collector will not feed a Forge. The second pad, out over the void, is waiting for a second &5Void Collector&r.',
        'Craft one and build its structure: a Machine Frame under the controller, a Flux Conduit on top.',
        '',
@@ -116,19 +133,19 @@ quest('edge', 14, 1, 'Edge of Nothing', 'Build outward',
        '&eSpacing&r: at least 4 blocks from any other Collector.',
        '&eLimit&r: 2 Collectors until the Crust stage is done, 4 in Flow, 6 after, 8 for Genesis.',
        'Past the limit you grow Collectors with Vanes and Tuners, not with more Collectors.'],
-      [machine('void_collector')], deps=['power'])
+      [machine('void_collector')], deps=['power', 'conduit'])
 
-quest('strata_press', 16, 0, 'Strata Press', 'Stage 0 complete',
+quest('strata_press', 18, 0, 'Strata Press', 'Stage 0 complete',
       ['Inert Matter pressed in layers becomes stone, and stone carries metal.',
        '',
        'Build the &6Strata Press&r in the &7CRUST&r bay: a 3x3 frame base, a frame in each corner, a frame roof with a',
        'Flux Conduit in the middle. The controller shows the layout. It needs &e64 RPM&r and runs faster if you spin it faster.',
        '',
        '&aStage 0 complete.&r Open the &7Crust&r chapter.'],
-      [machine('strata_press')], deps=['let_it_run', 'edge'], shape='hexagon', size=1.5)
+      [machine('strata_press')], deps=['let_it_run', 'edge', 'frames'], shape='hexagon', size=1.5)
 
 write_chapter('wake', '00_wake', 'Stage 0: Wake', 'minecraft:redstone_lamp',
-              ['Restore power to the station. About 3 hours.'])
+              ['Restore power to the station from its own production. About 1 to 2 hours.'])
 
 # ================================================================= STAGE I — CRUST
 quest('crust', 0, 0, 'Crust', 'Station log: the ground',
@@ -156,7 +173,7 @@ quest('andesite', 4, -1.5, 'Andesite From Strata', 'Create, properly',
        'The press picks its recipe from what you feed it: Forged Stone and Inert Matter together make andesite,',
        'Inert Matter alone makes Forged Stone.',
        '',
-       'Andesite + iron nuggets make Andesite Alloy, and with it shafts, cogwheels, casings and frames.'],
+       'Andesite + an iron nugget mixed in a Basin make Andesite Alloy: cheaper than the hand recipe, and automatic.'],
       [item('minecraft:andesite', 8)], deps=['forged_stone'])
 
 quest('ferrous', 4, 0, 'Ferrous Lode', 'Iron, compressed',
@@ -172,7 +189,7 @@ quest('cupric', 4, 1.5, 'Cupric Lode', 'Water is short',
       [item(W('cupric_lode'), 4)], deps=['forged_stone'])
 
 quest('crusher', 6, -0.75, 'The One Crusher', 'Exactly one crushing step',
-      ['A pair of &6Crushing Wheels&r breaks a Lode into 2 crushed ore and sometimes a Dross.',
+      ['A pair of &6Crushing Wheels&r (andesite alloy, Forged Stone and planks) breaks a Lode into 2 crushed ore and sometimes a Dross.',
        'Lodes are the only thing worth crushing here: no gravel, no sand, no dust chains.',
        'The wheels must spin toward each other. Hold &eW&r over them.'],
       [item('create:crushing_wheel', 2)], deps=['andesite', 'ferrous'])
@@ -182,7 +199,8 @@ quest('iron', 8, -1.5, 'First Iron', 'Smelt, or wash for nuggets',
       [item('minecraft:iron_ingot', 16)], deps=['crusher'], rewards=[r_item('sophisticatedstorage:barrel', 2)])
 
 quest('copper', 8, 0, 'Crushed Copper', 'The scarce metal',
-      ['Crush Cupric Lodes the same way. Smelt the crushed copper: Flux Coils, casings and Collectors all want it.'],
+      ['Crush Cupric Lodes the same way. Smelt the crushed copper: a copper core doubles a Flux Coil, and copper',
+       'sheets and casings open the rest of Create.'],
       [item('create:crushed_raw_copper', 4), item('minecraft:copper_ingot', 8)], deps=['crusher', 'cupric'])
 
 quest('dew', 10, -3, 'Mechanical Mixer', 'Flux Dew',
@@ -206,7 +224,7 @@ quest('storage', 10, -1.5, 'Sorted Storage', 'One screen for everything',
 
 quest('stator', 10, 0, 'Turbine Stator', 'Grow in place',
       ['One Turbine at 64 RPM cannot run a whole Crust line. Do not build five.',
-       'A &5Turbine Stator&r in the Turbine\'s stator slot raises it to 128 RPM (1536 SU) for 30 mB/s of Flux.',
+       'A &5Turbine Stator&r in the Turbine\'s stator slot raises it to 128 RPM (3072 SU) for 30 mB/s of Flux.',
        'Up to three fit, each burning a little more.'],
       [item(W('turbine_stator'))], deps=['iron', 'copper'])
 

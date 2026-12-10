@@ -156,7 +156,7 @@ quest('tuner3', 10, 1, 'Collector Tuner Mk III', 'Ten Vanes',
       ['Storm Charges and Breath upgrade a Mk II Tuner into &dMk III&r: &e10 Vanes&r per Collector.'],
       [item(W('collector_tuner_storm'))], deps=['field_out'])
 quest('stators', 8, -2, 'Full Stators', 'More power, same turbine',
-      ['A Flux Turbine grows in place: 0-3 Turbine Stators give 1024 / 1536 / 2048 / 3072 SU for 25 / 30 / 35 / 45 mB/s Flux.'],
+      ['A Flux Turbine grows in place: 0-3 Turbine Stators give 2048 / 3072 / 4096 / 6144 SU for 25 / 30 / 35 / 45 mB/s Flux.'],
       [item(W('turbine_stator'), 3)], deps=['atmo'])
 quest('air_charge', 8, 0, 'Air Charge', 'Glass, Breath, lightning',
       ['&bAir Charge&r = 1 glass + 1 Storm Charge + 200 mB Breath in the Charge Former. Fresh for 60 s.'],
@@ -165,7 +165,7 @@ quest('forge3_cycle', 10, -1, 'First Air Cycle', 'Breath into the Core',
       ['The Core\'s third tank takes &bBreath&r. Run one Stage III cycle.'],
       [stage('wf_q_forge_3')], deps=['air_charge'])
 quest('forge3', 12, 0, 'Forge Stage III: Air', 'Sustain it',
-      ['Every 30 s: &716 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge&r, &32 B Water, 400 mB Magma, 600 mB Breath&r',
+      ['Every 30 s: &720 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge&r, &32 B Water, 400 mB Magma, 600 mB Breath&r',
        'and &b1 fresh Air Charge&r, 64 RPM. &e30 cycles&r (15 minutes). When it holds, the sky opens.'],
       [stage('wf_stage_3')], deps=['forge3_cycle', 'tuner3', 'coolant', 'stators', 'cake', 'fins'], shape='gear', size=2.5)
 write_chapter('air', '03_air', 'Stage III: Air', 'minecraft:feather',
@@ -210,7 +210,7 @@ quest('forge4_cycle', 12, 1.5, 'First Life Cycle', 'Everything at once, once',
       ['Run one Stage IV cycle. If the Core waits, Jade names the missing input.'],
       [stage('wf_q_forge_4')], deps=['life_charge'])
 quest('forge4', 14, 0, 'Forge Stage IV: Life', 'Sustain it',
-      ['Every 30 s: &716 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge, 4 Living Soil, 8 Biomass, 1 Resonant Crystal&r,',
+      ['Every 30 s: &722 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge, 4 Living Soil, 8 Biomass, 1 Resonant Crystal&r,',
        '&32 B Water, 400 mB Magma, 600 mB Breath&r and &a1 fresh Life Charge&r, 64 RPM. &e30 cycles&r (15 minutes).',
        'When it holds, green spreads over the rock.'],
       [stage('wf_stage_4')], deps=['forge4_cycle', 'tuner4', 'diamond', 'specimen2'], shape='gear', size=2.5)

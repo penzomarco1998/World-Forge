@@ -29,6 +29,7 @@ block generator.
 ## Per mod
 | Mod | Tailoring |
 |---|---|
+| Create | The kinetic backbone from minute one. Every core part (press, basin, casings, pipes, tank, whisk, propeller, drill, saw, chute, funnels) has a Stage 0 recipe from Void Motes, Inert Matter and logs; iron/copper recipes stay for later. Crushing wheels have a 3x3 recipe (Forged Stone). Stronger by config (`config/create-server.toml`): hand crank 32 SU/RPM and hunger-free, core machines draw half the stress. No water wheels, windmills or steam engines: the Flux Turbine (2048 SU) is the real source. See slice-01/DESIGN.md s8. |
 | Applied Energistics 2 (+ Wireless Terminals, Advanced Peripherals) | Stage III-IV. Certus = 2 quartz + Storm Charge + 250 mB Cold Vapor (Air x Crust). Sky Stone = Forged Stone + Void Motes + Storm Charge. The four presses are crafted (iron blocks + Storm Charges + certus / gold block / quartz block / Resonant Crystal). ME Controller needs a Resonant Crystal (Stage IV). **Removed:** Matter Condenser, singularities, Quantum Ring/Link, quantum bridge card, budding certus + growth accelerator, meteorite compass, mysterious cubes. FE comes only from Crafts & Additions. |
 | Create Crafts & Additions | The only FE source, converted from SU (so it competes with everything else for Flux). Alternator and Electric Motor rebuilt to need a Storm Charge (Stage III). Its Biomass/pellets removed (World Forge Biomass/Biofuel is the heat route). |
 | Create Jetpack | Stage III: rebuilt around two Condenser Fins (flight is the Air line's gift); elytra not needed; netherite jetpack has no route. |
@@ -39,7 +40,7 @@ block generator.
 | CC: Tweaked / Advanced Peripherals | Computers at Stage II (redstone, glass) to monitor Forge rates; wireless with Void Pearls; ME Bridge at IV for dashboards. Chunk Controller removed (chunk loading stays with Rift Links). |
 | Decoration (Copycats+, Design n' Decor, Macaw's x6, FramedBlocks, Chipped, Interiors, Bits 'n' Bobs, Encased) | No changes needed: they take wood, stone, dyes and metals, which now all come from the web. They exist for the ending: a factory worth watching. |
 | Carry On | Can't pick up Custom Machinery blocks (tag `c:relocation_not_supported`, also stops contraptions moving them). |
-| Create Connected, Factory Logistics | Kinetic/logistics helpers; inputs already come from the web. Creative vessel hidden. |
+| Create Connected, Factory Logistics | Kinetic/logistics helpers; inputs already come from the web. Creative vessel hidden. Crank wheels match the hand crank (32 SU/RPM, no hunger). |
 | QoL / performance / client (JEI, Jade, AppleSkin, Mouse Tweaks, IPN, Sodium, Iris, Distant Horizons, Ambient Sounds...) | No recipes. Distant Horizons + Ambient Sounds + Particle Rain are for the ending and the Stage III sky. |
 
 ## Hidden in JEI

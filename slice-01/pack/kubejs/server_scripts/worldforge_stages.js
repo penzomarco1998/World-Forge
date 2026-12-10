@@ -20,11 +20,11 @@ const WF_FORGE = {
        items: [['worldforge:forged_stone', 10], ['worldforge:ferrous_lode', 2], ['worldforge:cupric_lode', 1], ['worldforge:pale_lode', 1]],
        fluids: [['water', 'minecraft:water', 1000], ['magma', 'minecraft:lava', 200]] },
   3: { name: 'Air', charge: 'worldforge:air_charge', cycles: 30, rpm: 64,
-       items: [['worldforge:forged_stone', 16], ['worldforge:ferrous_lode', 4], ['worldforge:cupric_lode', 3], ['worldforge:pale_lode', 2],
+       items: [['worldforge:forged_stone', 20], ['worldforge:ferrous_lode', 4], ['worldforge:cupric_lode', 3], ['worldforge:pale_lode', 2],
                ['worldforge:storm_charge', 1]],
        fluids: [['water', 'minecraft:water', 2000], ['magma', 'minecraft:lava', 400], ['breath', 'worldforge:breath', 600]] },
   4: { name: 'Life', charge: 'worldforge:life_charge', cycles: 30, rpm: 64,
-       items: [['worldforge:forged_stone', 16], ['worldforge:ferrous_lode', 4], ['worldforge:cupric_lode', 3], ['worldforge:pale_lode', 2],
+       items: [['worldforge:forged_stone', 22], ['worldforge:ferrous_lode', 4], ['worldforge:cupric_lode', 3], ['worldforge:pale_lode', 2],
                ['worldforge:storm_charge', 1], ['worldforge:living_soil', 4], ['worldforge:biomass', 8], ['worldforge:resonant_crystal', 1]],
        fluids: [['water', 'minecraft:water', 2000], ['magma', 'minecraft:lava', 400], ['breath', 'worldforge:breath', 600]] },
   5: { name: 'Genesis', charge: 'worldforge:genesis_charge', cycles: 40, rpm: 128,
@@ -85,7 +85,6 @@ for (let n = 0; n <= 3; n++) {
 }
 
 CustomMachineryEvents.recipeFunction('wf_turbine_diagnose', ctx => {
-  let wfMbErr = wfStructureCheck(ctx, 'flux_turbine'); if (wfMbErr) return ctx.error(Text.of(wfMbErr)) // an errored recipe only re-runs this function
 
   let n = Math.min(3, ctx.machine.getItemStored('stator').count), need = [25, 30, 35, 45][n]
   if (ctx.machine.getFluidStored('flux').amount < need) return ctx.error(Text.of(`Needs ${need} mB Void Flux per second (${n} Stators)`))

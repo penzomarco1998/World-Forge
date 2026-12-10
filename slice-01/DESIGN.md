@@ -20,7 +20,7 @@ Everything marked **[GUESS]** is my call where the design doc is silent. Everyth
 
 | Risk from the review | What this slice does | Status |
 |---|---|---|
-| Free Create power | Water wheel, large water wheel, windmill bearing, steam engine recipes removed. Hand crank kept (Stage 0 tutorial only, it can't run unattended). Flux Turbine is the only real SU source. | **Decided by Marco 2026-12-09** |
+| Free Create power | Water wheel, large water wheel, windmill bearing, steam engine recipes removed. Hand crank kept (it can't run unattended), now 32 SU/RPM (1024 SU held) and hunger-free. Flux Turbine is the only real SU source, 2048 SU at tier 0. See section 8. | **Decided by Marco 2026-12-09, strengthened 2026-12-10** |
 | Mob farms under dusk | Natural spawning off (`doMobSpawning false`, decided by Marco 2026-12-09). Mobs exist only when the factory makes them: a **Specimen Vat** turns Life-line inputs into a mob and spawns it next to the machine, where the player's own killing setup (Create crushing wheels, deployers) harvests the drops. See section 7. | **Decided** |
 | Infinite water | `waterSourceConversion false` (plus doInsomnia, doTraderSpawning, doPatrolSpawning false). Placing kelp, sugar cane, bamboo, cactus and saplings is blocked. No pre-placed water source blocks. Water only from the Condensation Tap or the Flux Dew route. | **[GUESS]** |
 | Automatable tree | No real tree. The Station Planter is a pre-placed machine that makes logs slowly and has no crafting recipe, so it can't be copied. No saplings exist. | **[GUESS]** |
@@ -34,7 +34,7 @@ Everything marked **[GUESS]** is my call where the design doc is silent. Everyth
 
 41 × 41 deck plus two 3 × 3 Collector pads hanging over the void off the east edge (structure 46 × 9 × 41), floating at the Skyblock Builder island height (rebuilt 2026-12-09, Marco: bigger station, multiblock machines). The world around it is pure void: Skyblock Builder's generator makes empty chunks, and Distant Horizons ships with its distant generator off (`config/DistantHorizons.toml`: `generatorPlan = "DISABLED"`, `chunkGeneratorMode = "PRE_EXISTING_ONLY"`), because its own surface generator drew fake overworld terrain in the distance. DH still renders LODs of chunks that exist, so the forming world shows from afar.
 
-Shell blocks are custom decorative blocks (drop only themselves, used by no recipe). Machines are **multiblocks**: shapes in `tools/multiblocks.py` (generates `startup_scripts/worldforge_multiblocks.js`, `global.WF_MULTIBLOCKS`), checked by tag, all rotation-symmetric (facing never matters). Every recipe of a multiblock carries a start function that names missing parts ("Structure incomplete: needs 3 Machine Frame") and a Custom Machinery structure requirement so JEI shows the shape.
+Shell blocks are custom decorative blocks (drop only themselves, used by no recipe). **Resource producers and the Forge Core are multiblocks** (Marco 2026-12-10); the Flux Condenser, Flux Turbine and every Stage II+ machine are single blocks driven by Create. Multiblocks: shapes in `tools/multiblocks.py` (generates `startup_scripts/worldforge_multiblocks.js`, `global.WF_MULTIBLOCKS`), checked by tag, all rotation-symmetric (facing never matters). Every recipe of a multiblock carries a start function that names missing parts ("Structure incomplete: needs 3 Machine Frame") and a Custom Machinery structure requirement so JEI shows the shape.
 
 Top-down map, generated from the structure file by `tools/preview_station.py` (north is up, the void is east):
 
@@ -87,9 +87,7 @@ Legend: `#` trim (edge + walkways), blank = plating, `=` railing, `*` station li
 |---|---|---|---|
 | Forge Core | 5×5 dais floor, 4 pylon posts 2 high at the corners, 5×5 conduit halo on top | 25 Dais, 8 Pylon, 16 Conduit | built, formed |
 | Void Collector | frame under, conduit on top | 1 Frame, 1 Conduit | pad A built; pad B has the frame |
-| Flux Condenser | 3×3 frame base, conduits on the 4 corners | 9 Frame, 4 Conduit | built, crank on top |
-| Flux Turbine | 3×3 frame base, 4 conduit corners, roof (5 frames + 4 conduits) | 14 Frame, 8 Conduit | casing built in the FLOW bay, no controller |
-| Strata Press | 3×3 frame base, 4 frame corners, 3×3 roof (8 frames + conduit centre) | 21 Frame, 1 Conduit | 3×3 foundation in the CRUST bay; the kit holds the other 12 Frames + Conduit |
+| Strata Press | 3×3 frame base, 4 frame corners, 3×3 roof (8 frames + conduit centre) | 21 Frame, 1 Conduit | 3×3 foundation in the CRUST bay; the player makes the other 12 Frames + Conduit |
 | Cultivation Planter | 3×3 frame base, 4 frame corners, Grow Lamp on top | 13 Frame, 1 Lamp | 3×3 foundation in the LIFE bay |
 | Hydroponic Bed ×3, Station Planter, Condensation Tap | 3×3 frame base + lamps / frames / conduits | see multiblocks.py | built, running (no controller recipe) |
 
@@ -97,29 +95,15 @@ Part recipes (Stage 0-makeable): Machine Frame ×4 = 4 Inert Matter + 1 Andesite
 
 **Working at start**
 - **Seed Collector** on pad A, two blocks off the deck: open void on every side (~134 open blocks in its band, 50 mB/s).
-- **Flux Condenser** in the FLOW gallery with a **hand crank** on top.
-- **Condensation Tap**: 10 mB/s water. **3 Hydroponic Beds**: one wheat/carrot/potato every 60 s each. **Station Planter**: 1 oak log every 45 s.
+- **Flux Condenser** (single block) against the seed Collector on pad A, **hand crank** on top. The Collector's Flux tank auto-outputs into any neighbour, so it needs no pipe or pump; the Condenser auto-outputs Motes into a neighbouring Basin or chest.
+- **Condensation Tap**: 10 mB/s water (auto-outputs to neighbours). **3 Hydroponic Beds**: one wheat/carrot/potato every 60 s each. **Station Planter**: 1 oak log every 30 s (was 45 s; logs feed casings, cogs and cranks now that the kit is small).
 - 4 barrels, a crafting table, the **Operator Locker** (kit, below). **Station lights** (unlit) switch on when Stage 0 completes.
 
 **Visible goals**
-- **Forge Core** in the middle, dark. **FLOW bay**: a finished Turbine casing waiting for its controller (Stage 0's goal). **CRUST bay** and **LIFE bay**: laid foundations with signs naming what to build. **Pad B**: a foundation frame for the second Collector. **AIR bay**: offline floor until Stage III.
+- **Forge Core** in the middle, dark. **FLOW bay**: empty module floor where the first Flux Turbine goes (Stage 0's goal). **CRUST bay** and **LIFE bay**: laid foundations with signs naming what to build. **Pad B**: a foundation frame for the second Collector. **AIR bay**: offline floor until Stage III.
 - The NW, NE and SW quadrants are empty factory floor.
 
-**Operator Locker (starter kit)** **[GUESS]**
-| Item | Qty | Why |
-|---|---|---|
-| create:shaft | 24 | first kinetic network |
-| worldforge:machine_frame / flux_conduit | 12 / 4 | with the CRUST foundation, exactly one Strata Press; spare Conduits for pad B |
-| create:cogwheel / large_cogwheel | 8 / 4 | speed changes |
-| create:gearbox | 2 | |
-| create:mechanical_press + create:basin | 1 + 1 | Mote → Inert Matter compacting |
-| create:fluid_pipe / mechanical_pump / fluid_tank | 16 / 1 / 1 | Flux plumbing |
-| create:andesite_casing | 2 | one for the Turbine, one for the Strata Press |
-| create:andesite_alloy | 16 | |
-| copper ingot / iron ingot / iron block | 16 / 8 / 1 | enough for Turbine, 1 Collector, Strata Press, then the web takes over |
-| create:wrench, create:goggles | 1 each | |
-| minecraft:dried_kelp | 18 | first belts before the Life seed exists (aligned with the audit) |
-| bread | 16 | |
+**Operator Locker (starter kit)**: a help, not the early game (Marco 2026-12-10). Wrench, goggles, 16 bread, 16 shafts, 4 cogwheels, 8 andesite alloy, 8 fluid pipes, 4 copper ingots, 18 dried kelp. Everything in it is makeable from the station's own Motes, Inert Matter and logs; it saves about the first half hour. The press, basin, casings, iron, frames and conduits of the old kit are gone.
 
 ## 3. Stage 0–I resource graph and numbers
 
@@ -143,7 +127,7 @@ Dross + Water ─► Cultivation Planter (seed Life) ─► Biomass ─► kelp 
 | Collector Vane (craft) | 1 iron + 3 Forged Stone + 1 Flux Coil → 1 Vane | | | Mk II/III Tuner recipes come with Stages II/III (Flow product, Storm Charge). **[GUESS]** |
 | Flux Condenser | 100 mB Flux → 1 Void Mote | 2 s | 32 RPM, 4 SU/RPM | hand crank can run it |
 | Create compacting | 2 Void Mote → 1 Inert Matter | Create default | press | |
-| Flux Turbine | 25 mB/s Flux → 64 RPM, 16 SU/RPM (1024 SU) | 1 s | outputs | Turbine Stator upgrade in place: +50% speed per stator, max 2 **[SPIKE: CM upgrades]** |
+| Flux Turbine | 25 mB/s Flux → 64 RPM, 32 SU/RPM (2048 SU) | 1 s | outputs | single block; 0-3 Turbine Stators: 2048 / 3072 / 4096 / 6144 SU for 25 / 30 / 35 / 45 mB/s |
 | Strata Press | 4 Inert Matter → 3 Forged Stone + 1 Dross | 5 s | 64 RPM, 8 SU/RPM | |
 | Strata Press | 2 Forged Stone + 1 Inert Matter → 2 Andesite | 5 s | same | |
 | Strata Press | 2 Forged Stone + 2 Inert Matter + 100 mB Flux → 1 Ferrous Lode | 10 s | same | |
@@ -163,17 +147,7 @@ Sustained demand: 14 Forged Stone, 2 Ferrous, 2 Cupric, 2 Charges per minute →
 
 No fetch quests: every task is "make it", "build it" or "run it". Rewards are small and never skip a step. Lore voice: the station's log, addressed to "Operator".
 
-**Stage 0 — Wake (0–3 h)**
-1. **Operator, wake up** (checkmark) — premise, the void, the dark Core.
-2. **What's still running** (observe the Seed Collector) — Flux, exposure explained.
-3. **Turn the crank** — 8 Void Motes. Reward: 8 bread.
-4. **Matter from nothing** — 4 Inert Matter (press + basin, crank-powered).
-5. **Flux Coil** — 4 Flux Coils.
-6. **Flux Turbine** — craft one. Reward: 8 fluid pipes.
-7. **Station power restored** — stage task `wf_turbine_online` (set the first time a Turbine runs). Reward: lights turn on (command).
-8. **Let it run** — 64 Void Motes (only sane with the turbine on the condenser).
-9. **Edge of nothing** — craft a second Void Collector. Description teaches exposure bands, the 4-block spacing rule and the 2-Collector limit.
-10. **Strata Press** — place one. Stage 0 complete.
+**Stage 0 — Wake (1–2 h, rewritten 2026-12-10, text in `tools/quests_early.py`)**: wake, reading the station, Operator Locker (optional), what still runs, turn the crank, matter from nothing (Inert Matter by hand), andesite alloy, press and basin, Flux Coil, Flux Turbine, station power restored, let it run, machine frames, Flux Conduit, edge of nothing (second Collector), Strata Press.
 
 **Stage I — Crust (3–12 h)**
 11. **Forged Stone** — 32 Forged Stone. Dross appears.
@@ -229,3 +203,37 @@ Proposal for when the Life line becomes the focus (first version Stage II, full 
 - Specimen roster (from the resource audit): spider (string), cow (leather), slime in Stage II; skeleton, creeper, zombie (bone, gunpowder) in Stages III–IV.
 - Anti-free-source rules for crafted mobs (from the resource audit, to script with the Vat): no breeding, no chicken eggs, no wool regrowth after shearing, no slime splitting, no zombie conversion, despawn after ~10 minutes if not killed.
 Not in slice-01 files yet; Stage 0–I needs no mob drops.
+
+## 8. Early game around Create (Marco 2026-12-10)
+
+Marco: Create easier to craft from early resources, the starter chest only a help, cranking without hunger, only resource producers and the Forge Core as multiblocks, Create stronger with more SU early.
+
+**Stage 0 from the station's own production.** The station makes Void Flux (seed Collector), Motes (Condenser + crank), logs (Station Planter, 1 per 30 s), water and food. Every core Create part has a route from those (`server_scripts/worldforge_recipes.js`, "Create, early"); Inert Matter stands in for iron plate/ingot/block and copper sheet:
+
+| Item | Early recipe | Create's own (kept) |
+|---|---|---|
+| Inert Matter | 4 Motes by hand (2x2) | 2 Motes compacting |
+| Andesite Alloy | 2 Inert Matter + 2 Motes (2x2, crossed) | andesite + iron/zinc nugget |
+| Andesite casing | alloy + any log (shapeless) | item application on stripped log |
+| Mechanical Press | shaft, casing, 3 Inert Matter | shaft, casing, iron block |
+| Whisk / Propeller | alloy + Inert Matter | alloy + iron sheets |
+| Fluid pipe x4 | Inert Matter, Mote, Inert Matter | copper sheet + ingot |
+| Fluid tank | Inert Matter, barrel, Inert Matter | copper sheets + barrel |
+| Drill / Saw | alloy, Inert Matter, casing | iron |
+| Chute x4 | Inert Matter, alloy, Inert Matter | iron |
+| Funnel x2 / Tunnel x2 | alloy + Mote | alloy + dried kelp |
+| Crushing wheel x2 | 3x3: alloy, Forged Stone, planks (Stage I) | 5x5 mechanical crafting (needs brass crafters, was unreachable in Stage I) |
+| Flux Coil | 4 Motes + 1 Inert Matter (1) | 4 Motes + copper (now 2) |
+| Flux Turbine | 4 Coils, 2 Inert Matter, 2 shafts, casing | |
+| Flux Condenser (new recipe) | Inert Matter, Mote, 2 Coils, casing, basin | |
+| Void Collector / Strata Press / Cultivation Planter | casing instead of copper casing / iron block | |
+
+Path without the kit: crank → Motes → Inert Matter by hand → alloy → press + basin (compacting doubles yield) → coils → Turbine (lights) → frames + conduit → second Collector → Strata Press. About 75 Inert Matter in all, roughly 15 B of Flux: Stage 0 is 1-2 hours now, mostly building, not grinding.
+
+**Power (pillar: free power stays hand-crank only).** `config/create-server.toml` (copied into every new world): `crankHungerMultiplier = 0`; hand crank and valve handle capacity 8 → 32 SU/RPM (1024 SU while held); Create Connected crank wheels likewise (`create_connected-server.toml`). Stress impact halved for press, crushing wheel, mixer, millstone, fan, pump, drill, saw, deployer, crafter, arm, ejector, turntable, hose pulley. The Flux Turbine doubles (2048 SU at tier 0). Picked because it keeps the decided rule (no unattended free source) while one Turbine now carries a whole Stage I line.
+
+**Multiblocks.** Kept: Void Collector, Strata Press, Cultivation Planter, Hydroponic Beds, Station Planter, Condensation Tap (resource producers) and the Forge Core. The Flux Condenser and Flux Turbine became single blocks (removed from `tools/multiblocks.py` and `tools/textures/formed.py`). Stage II+ machines were already single blocks.
+
+**Auto-output.** The Collector's Flux tank, the Tap's water tank and the Condenser's Mote slot push into neighbours (CM `config.output`), so a Turbine or Condenser placed against a Collector runs with no plumbing.
+
+**Balance.** `tools/balance.py` Turbine upkeep roughly halved (25/40/65/75/100 mB/s); Forge Stages III and IV take 20 and 22 Forged Stone per cycle (were 16) to stay inside 65-85% of supply.

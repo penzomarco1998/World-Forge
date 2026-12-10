@@ -8,7 +8,8 @@
   },
   "tooltips": [
     "Condenses Void Flux into Void Motes.",
-    "Needs rotation (32 RPM)."
+    "Needs rotation (32 RPM).",
+    "Drops Motes into a Basin or chest placed against it."
   ],
   "components": [
     {
@@ -24,7 +25,16 @@
     {
       "type": "custommachinery:item",
       "id": "out",
-      "mode": "output"
+      "mode": "output",
+      "config": {
+        "front": "output",
+        "back": "output",
+        "left": "output",
+        "right": "output",
+        "top": "output",
+        "bottom": "output",
+        "output": true
+      }
     }
   ],
   "gui": [
