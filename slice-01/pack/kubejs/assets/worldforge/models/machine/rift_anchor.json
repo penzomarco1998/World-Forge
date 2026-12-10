@@ -3,7 +3,7 @@
  "textures": {
   "top": "worldforge:block/machine/casing_top",
   "bottom": "worldforge:block/machine/casing_bottom",
-  "side": "worldforge:block/machine/casing_side",
+  "side": "worldforge:block/machine/casing_side_port",
   "front": "worldforge:block/machine/rift_anchor_front",
   "particle": "worldforge:block/machine/casing_side"
  }

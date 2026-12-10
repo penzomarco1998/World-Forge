@@ -17,12 +17,25 @@ says that in three layers:
 Each Forge stage has a signature hue, used on its Charges, keys and machines:
 Crust amber, Flow teal-blue, Air pale sky, Life green, Genesis gold. Resonant materials are teal.
 
-## Rules
+## Rules (Forgeworks v3, hand-drawn, 2026-12-10)
 
-- 5-tone ramps per material (`tools/textures/pixel.py`, `P`), light from the top-left.
-- Items: a shaded silhouette with a 1 px outline in the darkened touching colour. No pure black.
-- Blocks: low-contrast noise base, then a few crisp details (bevel, rivets, seams). Terrain blocks stay
-  quiet so the ending's world reads as natural.
+Marco's bar: the art must feel made by a person, not generated. So:
+
+- **Every block, machine casing/window and formed-model texture is a hand-authored 16x16 character map**
+  (`tools/textures/hm_blocks.py`, `hm_formed.py`, window templates and casing in `machines.py`; legend and
+  renderer in `handmade.py`). Edit the map, not the PNG. Items are hand-drawn maps too (`items.py`).
+- **Strict palette**: only the 5 tones of each material ramp (`pixel.py` `P`, hue-shifted once: cool violet shadows,
+  warm highlights), plus a white glint on glow cores. No blended colours, no gradients, no noise fills. Helpers that
+  shade (`paint.shade`, `pixel.polish`) step a pixel one tone along its own ramp.
+- **One light**: top-left. Raised edges: light tone on top/left, dark on bottom/right. Recesses the opposite.
+- **Natural blocks** follow vanilla: two or three base tones in irregular hand-placed patches; a dark patch gets a
+  lit pixel on its upper-left edge and the darkest tone only on its lower-right edge. Terrain stays quiet so the
+  ending's world reads as natural.
+- **Items**: drawn maps, then `polish` (edge pixels step one tone toward the light / away from it, and a selective
+  outline from the touching material's own dark tones, never black).
+- **Machines**: shared casing (light-steel frame, brass corner bolts, recessed panel) and a window whose shape tells
+  the family: porthole (Flux/void), glass tank (growing things), louvred grille (air), furnace hatch (heat). The
+  8x8 motif inside is hand-drawn (`machines.ICON`); idle drops its accent two tones, running lights it and the lamp.
 - Families share a shape and swap the palette: lodes, Culture Slides, Charges, Rift Keys, Tuners,
   Specimen Templates. One look per family, so players learn the family at a glance.
 - Machines: shared casing (side, top with a Create-style shaft collar, bottom) and a front "screen" with

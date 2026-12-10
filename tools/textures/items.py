@@ -1,12 +1,12 @@
 """World Forge item sprites. Each function returns a 16x16 RGBA image."""
 import math, random
 from PIL import Image
-from pixel import P, Sprite, outline_pass, mix, darker
+from pixel import P, Sprite, outline_pass, polish, mix, darker
 
 def sp(rows, legend, seed=1):
     return Sprite(rows, legend, seed).render()
 
-def sphere(img, cx, cy, r, rname, glow=False, rough=0.0, seed=3):
+def sphere(img, cx, cy, r, rname, glow=False, rough=0.0, seed=3, bias=0.0):
     rnd = random.Random(seed)
     px = img.load()
     R = P[rname]
@@ -20,7 +20,7 @@ def sphere(img, cx, cy, r, rname, glow=False, rough=0.0, seed=3):
             light = (-dx * 0.55 - dy * 0.65) / r + nz * 0.8
             if glow:
                 light = 1.2 - d / r * 1.3
-            t = 1 + light * 1.6 + (rnd.uniform(-rough, rough))
+            t = 1 + bias + light * 1.6 + (rnd.uniform(-rough, rough))
             px[x, y] = R[max(0, min(4, int(round(t))))]
     return img
 
@@ -32,7 +32,7 @@ def put(img, pts, col):
     return img
 
 def finish(img):
-    return outline_pass(img)
+    return polish(img)
 
 # ---------------------------------------------------------------- Flux line
 def void_mote():
@@ -71,7 +71,75 @@ def iso_cube(rname, rough='fr', seed=1, marks=None):
            'k': (rname, 0, 'f'), 'h': (rname, 4, 'f')}
     return finish(sp(rows, leg, seed))
 
+from handmade import draw as _draw
+
+INERT = [
+    '................',
+    '.......DD.......',
+    '.....DDEDDD.....',
+    '...DDDDDDDDDD...',
+    '..DDEDDDDDCDDD..',
+    '..CCDDDDDDDDBB..',
+    '..CCCCDDDDBBBB..',
+    '..CCACCCBBBBBB..',
+    '..CCAACCBBBABB..',
+    '..CCCCCCBBBAAB..',
+    '..CDCCCCBBBBBB..',
+    '..CCCCCCBBBBBB..',
+    '...CCCCCBBBBB...',
+    '....CCCCBBBB....',
+    '......CCBB......',
+    '................',
+]
+
+DROSS = [
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '.......DD.......',
+    '.....DDCDD......',
+    '....DCCCCBD.D...',
+    '...DCCKCCCBDCC..',
+    '..DCCCCCBCCCCBB.',
+    '..CCBCCCCCKCCCB.',
+    '.CCCCCKBCCCCBCB.',
+    '.CBCCCCCCCBCCBB.',
+    '................',
+    '................',
+]
+
+BIOFUEL = [
+    '................',
+    '................',
+    '......EEDD......',
+    '....EEEDDDDD....',
+    '...DEEDDDDDDD...',
+    '...CCDDDDDDBB...',
+    '...CCCCDDBBBB...',
+    '...CCCCCBBBBB...',
+    '...GGGGGGGGGG...',
+    '...CCCCCBBBBB...',
+    '...CDCCCBBABB...',
+    '...GGGGGGGGGG...',
+    '...CCCCCBBBBB...',
+    '....CCCCBBBB....',
+    '......CCBB......',
+    '................',
+]
+
 def inert_matter():
+    return finish(_draw(INERT, 'inert'))
+
+def dross():
+    return finish(_draw(DROSS, 'slag', m3='ember'))
+
+def biofuel():
+    return finish(_draw(BIOFUEL, 'fuel', 'bio'))
+
+def _old_inert_matter():
     return iso_cube('inert', marks=[(5, 8, 'k'), (6, 9, 'k'), (6, 10, 'k'), (10, 9, 'k'), (11, 10, 'k'),
                                     (7, 3, 'h'), (6, 4, 'h')], seed=4)
 
@@ -98,7 +166,7 @@ def flux_coil():
     return finish(sp(rows, leg))
 
 # ---------------------------------------------------------------- Crust seed
-def dross():
+def _old_dross():
     rows = [
         '................',
         '................',
@@ -140,19 +208,53 @@ LODE = [
     '................',
 ]
 
+LODE_MAP = [
+    '................',
+    '................',
+    '.....DDDD.......',
+    '....DCCCCDDD....',
+    '...DCJIGCCCCD...',
+    '..DCCIHGBCCCCB..',
+    '..CCCGGBCCDDCB..',
+    '.DCCCCBCCDCCCBB.',
+    '.CCBCCCCCCJIGCB.',
+    '.CCCCCDCCCIHHGB.',
+    '.CCJIGCCCCGHGBB.',
+    '..CIGBCCBCCGBB..',
+    '..BCBBCCCCBBBB..',
+    '...BBBBCCBBBA...',
+    '.....AABBAA.....',
+    '................',
+]
+
 def lode(metal, rock='rock', seed=2):
-    return finish(sp(LODE, {'R': (rock, 2, 'ar'), 'M': (metal, 3, 'a')}, seed))
+    """Lode: a rock chunk (A-E rock) with three hand-placed metal nuggets (F-J metal), each with a lit tip."""
+    return finish(_draw(LODE_MAP, rock, metal))
 
 # ---------------------------------------------------------------- Life seed
-def biomass():
-    img = Image.new('RGBA', (16, 16))
-    sphere(img, 8.5, 9, 5.2, 'bio', rough=0.5, seed=5)
-    sphere(img, 5, 6.5, 2.6, 'bio', rough=0.4, seed=6)
-    sphere(img, 11.5, 6, 2.2, 'bio', rough=0.4, seed=8)
-    put(img, [(9, 10), (6, 11), (11, 12)], P['life'][4])
-    return finish(img)
+BIOMASS = [
+    '................',
+    '................',
+    '....DDD...DD....',
+    '...DEDCD.DEDC...',
+    '...DDCCBDDCCB...',
+    '...CCCBDDDDCB...',
+    '....BBDEDDDCCB..',
+    '..DDCDDDCCCCCB..',
+    '.DEDCCDCCCJCBB..',
+    '.DDCCCCCCCCCCB..',
+    '.CCCJCCCCBCCBB..',
+    '.CCCCCCBCCCCBA..',
+    '..BCCCCCCCJBBA..',
+    '...BBCCCCBBBA...',
+    '....AABBBBAA....',
+    '................',
+]
 
-def biofuel():
+def biomass():
+    return finish(_draw(BIOMASS, 'bio', 'life'))
+
+def _old_biofuel():
     rows = [
         '................',
         '................',
@@ -194,8 +296,23 @@ SLIDE = [
 ]
 
 def slide(sample):
-    leg = {'G': ('glass', 3, 'a'), 'g': ('glass', 2, 'f'), 'L': ('paper', 3, 'f'), 'S': (sample, 3, 'a')}
-    return finish(sp(SLIDE, leg))
+    """Culture Slide: glass slide with a paper label and a domed culture drop (meniscus highlight)."""
+    leg = {'G': ('glass', 3, 'a'), 'g': ('glass', 3, 'f'), 'L': ('paper', 3, 'f'), 'S': (sample, 2, 'a')}
+    img = sp(SLIDE, leg)
+    px = img.load()
+    for x in range(6, 15):                  # reflection streak across the glass
+        y = 12 - (x - 6)
+        if 5 <= y <= 11 and px[x, y][3] and SLIDE[y][x] == 'G':
+            px[x, y] = P['glass'][4]
+    for y in (6, 8, 10):                     # label lines
+        px[3, y] = P['paper'][1]; px[4, y] = P['paper'][1] if y != 10 else P['paper'][3]
+    R = P[sample]
+    for (x, y) in ((8, 6), (9, 6), (7, 7), (7, 8)):
+        px[x, y] = R[4]
+    px[8, 7] = (255, 255, 255, 255)
+    for (x, y) in ((10, 10), (11, 9), (11, 8)):
+        px[x, y] = R[1]
+    return finish(img)
 
 # ---------------------------------------------------------------- Upgrades
 def ring_sprite(r_out, r_in, rname, tone=2):
@@ -340,7 +457,7 @@ def specimen(kind):
     px = img.load()
     for y in range(3, 11):
         for x in range(4, 12):
-            px[x, y] = mix(P['void'][0], P['void'][1], (y - 3) / 10)
+            px[x, y] = P['void'][0] if y < 7 else P['void'][1]
     rows, leg = ICONS[kind]
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
