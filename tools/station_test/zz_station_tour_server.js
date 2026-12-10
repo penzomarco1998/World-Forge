@@ -9,7 +9,7 @@ function stO(server) {
 }
 // [x, y, z (deck-relative), yaw, pitch, label]
 const ST_VIEWS = [
-  [20.5, 1, 31.5, 180, 0, 'spawn, facing the Core'],
+  [20.5, 2, 25.5, 180, 0, 'walkway toward the Core (spawn is z 31, logged at login)'],
   [20.5, 1, 26.5, 0, -5, 'Operator Quarters from the walkway'],
   [62, 28, 62, 135, 28, 'aerial from the south-east'],
   [-28, -8, 20.5, -90, -6, 'hull from the west, below the deck'],
@@ -20,7 +20,11 @@ const ST_VIEWS = [
   [-30, -14, -30, -45, -18, 'night, lights on, from below'],
 ]
 let stT = -1
-PlayerEvents.loggedIn(e => { stT = 0; stLog('login') })
+PlayerEvents.loggedIn(e => {
+  stT = 0
+  let O = stO(e.server), p = e.player
+  stLog('login at ' + Math.floor(p.x) + ',' + Math.floor(p.y) + ',' + Math.floor(p.z) + ' deck-relative ' + (Math.floor(p.x) - O[0]) + ',' + (Math.floor(p.y) - O[1]) + ',' + (Math.floor(p.z) - O[2]) + ' (expected 20,1,31)')
+})
 ServerEvents.tick(e => {
   if (stT < 0) return
   let t = ++stT, server = e.server
