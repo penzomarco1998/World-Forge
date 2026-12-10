@@ -17,7 +17,7 @@ Steps:
 """
 import json, os, shutil, subprocess, sys, zipfile
 
-PACK_VERSION = '0.12.0'
+PACK_VERSION = '0.12.1'
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OVERRIDES = os.path.join(REPO, 'slice-01', 'pack')
 LOCK = os.path.join(REPO, 'pack', 'mods.lock.json')
