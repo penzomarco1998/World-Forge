@@ -90,12 +90,15 @@ function wfwColumn(out, core, dx, dz, r, inner, top, opts) {
     out.push([x, y, z, blk, WFW_DECO])
   }
   for (let y = surface + 1; y <= sea; y++) out.push([x, y, z, 'worldforge:forged_sea', null])
-  if (opts.life && surface > sea + 1 && n < 0.012) wfwTree(out, x, surface + 1, z, r)
+  if (opts.life && surface > sea + 1 && n < 0.012) wfwTree(out, x, surface + 1, z, r, core.y - 3)
 }
 // Trees vary: short broad ones, tall narrow ones and low bushes (picked by noise), so the grown world never
 // reads as one stamped tree.
-function wfwTree(out, x, y, z, r) {
+// maxY: the highest block a tree may use (one below the deck plane: terrain never rises into the build space).
+function wfwTree(out, x, y, z, r, maxY) {
   let n = wfNoise(x, z, 77)
+  if (maxY !== undefined && y + (n < 0.7 ? 5 : 8) > maxY) n = 0.2   // no room: a bush instead
+  if (maxY !== undefined && y + 1 > maxY) return
   if (n < 0.25) { // bush
     for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) if (Math.abs(dx) + Math.abs(dz) < 2 || n < 0.1)
       out.push([x + dx, y, z + dz, 'worldforge:forged_leaves', null, r])
@@ -156,7 +159,7 @@ function wfVisualLife(server) {
     if (r < WFW.RESERVED || r > 52) continue
     let x = core.x + dx, z = core.z + dz
     list.push([x, top, z, wfNoise(dx, dz, 31) < 0.7 ? 'worldforge:forged_moss' : 'worldforge:forged_soil', ['worldforge:barren_rock'], r])
-    if (wfNoise(dx, dz, 41) < 0.01) wfwTree(list, x, top + 1, z, r)
+    if (wfNoise(dx, dz, 41) < 0.01) wfwTree(list, x, top + 1, z, r, core.y - 3)
   }
   list.sort((a, b) => a[5] - b[5])
   wfwPlace(server, core.level, list, 'Moss and young trees spread over the rock.')
