@@ -29,7 +29,7 @@ const DT_STEPS = [
    (l, p) => { dtCheck('sneak pad north (16 of 25)', dtCount(l, PL, DX - 1, DX + 3, DZ - 5, DZ - 1), 16); dtCheck('plating left', dtInv(p, PL), 0) }],
   [`${DX + 0.5} ${DY + 1} ${DZ + 1.5} 90 90`, [`item replace entity @a weapon.offhand with ${GR} 8`],
    (l, p) => { dtCheck('grating pier west (8 of 24)', dtCount(l, GR, DX - 8, DX - 1, DZ, DZ + 2), 8); dtCheck('grating left', dtInv(p, GR), 0) }],
-  [`${DX + 0.5} ${DY + 1} ${DZ + 1.5} 90 90`, [],
+  [`${DX + 0.5} ${DY + 1} ${DZ + 1.2} 90 90`, [],
    (l, p) => { dtCheck('no material: nothing new', dtCount(l, GR, DX - 8, DX - 1, DZ, DZ + 2) + dtCount(l, PL, DX - 8, DX - 1, DZ, DZ + 2), 8) }],
   [`${DX + 20.5} ${DY + 1} ${DZ + 0.5} -90 54.7`, [`give @a ${PL} 20`],
    (l, p) => { dtCheck('side face pier west, lane stops at block', dtCount(l, PL, DX + 14, DX + 21, DZ - 1, DZ + 1), 18); dtCheck('plating left', dtInv(p, PL), 3) }],
