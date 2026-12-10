@@ -163,7 +163,9 @@ ServerEvents.recipes(event => {
   // One recipe; the amount is worked out at start and added at the end of each 1 s cycle.
   cm('void_collector', 20, [fn('start', 'wf_collector_start'), fn('end', 'wf_collector_end')])
 
-  cm('flux_condenser', 40, [suIn(32, 4), fluidIn(WF('void_flux'), 100, 'flux'), itemOut(WF('void_mote'), 1, 'out')])
+  // End function: quest flag wf_q_hands_free when a cycle finishes with nobody near (worldforge_logic.js).
+  cm('flux_condenser', 40, [suIn(32, 4), fluidIn(WF('void_flux'), 100, 'flux'), itemOut(WF('void_mote'), 1, 'out'),
+    fn('end', 'wf_condenser_end')])
 
   // Turbine: 25 mB/s -> 64 RPM @ 32 SU/RPM (2048 SU). First run anywhere flips the Stage 0 flag.
   // Grows in place with 0-3 Turbine Stators in its stator slot (check phase picks the matching tier):

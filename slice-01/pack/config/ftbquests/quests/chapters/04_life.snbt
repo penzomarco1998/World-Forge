@@ -25,7 +25,17 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "09A8182C29D6BDF7"
+					type: "xp"
+					xp: 50
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:moss_block"
+			}
 		}
 		{
 			id: "1F6BD20A2AA741F3"
@@ -58,7 +68,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "12A19C842B387710"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "4C1863E131C8E257"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:rotation_speed_controller"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "71292619CFB6AAAD"
@@ -88,7 +113,22 @@
 					dimension: "worldforge:hollow_grove"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "01FB3441DC7E2F68"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "1C0740FD35D4844B"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:rift_key"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "1ABC0C13C4EE0950"
@@ -121,7 +161,22 @@
 					count: 16L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "7304E9D8955202F4"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "4265888B9B8BCC19"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:item_vault"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "3A49D235176068E5"
@@ -154,7 +209,22 @@
 					count: 8L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "05756F0769959DAB"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "72F82DEF84510B63"
+					type: "item"
+					item: {
+						count: 1
+						id: "functionalstorage:oak_1"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "0D4F577B18C685B3"
@@ -183,7 +253,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "24A5DD50F23CAF2C"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "74F237E12009EE91"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:shield"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "14359318EC454474"
@@ -203,7 +288,22 @@
 					count: 2L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "485F051D0A7C05E6"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "4E25E531B8C6FCC9"
+					type: "item"
+					item: {
+						count: 1
+						id: "functionalstorage:gold_upgrade"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "57898F024572F958"
@@ -223,7 +323,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "42D40250A9B1A339"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "7BD738D65F9CAB4B"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:void_grating"
+					}
+					count: 32
+				}
+			]
 		}
 		{
 			id: "3A1A92D367C12023"
@@ -243,7 +358,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "47508D16118D2CED"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "1D0A63FF09E2ABDF"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:mechanical_arm"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "0EE469787371CC7E"
@@ -259,7 +389,26 @@
 					stage: "wf_q_forge_4"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "4A7D65231DFB2B93"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "09F62D79A35ECF1F"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:display_board"
+					}
+					count: 8
+				}
+			]
+			icon: {
+				count: 1
+				id: "worldforge:life_charge"
+			}
 		}
 		{
 			id: "546CB4DB608A0931"
@@ -280,7 +429,47 @@
 					stage: "wf_stage_4"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "6A3BDEE6DEDD4E20"
+					type: "xp"
+					xp: 400
+				}
+				{
+					id: "127E0B70D8BEA75D"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:mechanical_crafter"
+					}
+					count: 4
+				}
+				{
+					id: "21D4CA4C58EF6F60"
+					type: "command"
+					command: "/title @p subtitle {\"text\":\"Station log, entry 7: something is growing.\",\"color\":\"gray\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "7959E9A4D9FD091E"
+					type: "command"
+					command: "/title @p title {\"text\":\"FORGE STAGE IV HOLDS\",\"color\":\"green\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "36AB77633B5E2D37"
+					type: "command"
+					command: "/playsound minecraft:ui.toast.challenge_complete master @p"
+					permission_level: 2
+					silent: true
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:moss_block"
+			}
 		}
 	]
 	quest_links: [ ]
