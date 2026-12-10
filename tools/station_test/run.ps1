@@ -13,6 +13,8 @@ robocopy "$repo\slice-01\pack\config" "$Client\config" /E /NFL /NDL /NJH /NJS | 
 Copy-Item "$PSScriptRoot\zz_station_tour_server.js" "$Client\kubejs\server_scripts\"
 Copy-Item "$PSScriptRoot\zz_station_tour_client.js" "$Client\kubejs\client_scripts\"
 Remove-Item -Recurse -Force "$Client\saves\wftest" -ErrorAction SilentlyContinue; robocopy $World "$Client\saves\wftest" /E /NFL /NDL /NJH /NJS | Out-Null
+# Custom dimensions make every World Forge world "experimental"; pre-confirm the one-time warning screen.
+python -c "import nbtlib,sys; f=nbtlib.load(sys.argv[1]); f['Data']['confirmedExperimentalSettings']=nbtlib.Byte(1); f.save()" "$Client\saves\wftest\level.dat"
 Remove-Item "$Client\screenshots\stour_*" -ErrorAction SilentlyContinue
 (Get-Content "$Client\options.txt") -replace 'pauseOnLostFocus:true', 'pauseOnLostFocus:false' | Set-Content "$Client\options.txt"
 $tmp = "$env:TEMP\wf_launch_client.py"; (Get-Content $Launcher) -replace "'-Xmx8G'", "'-Xmx5G'" | Set-Content $tmp
