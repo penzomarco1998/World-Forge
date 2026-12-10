@@ -56,6 +56,36 @@ P = {
     'shelf':   ramp('#0c2226', '#163a40', '#22565c', '#33747a', '#58a0a0'),
 }
 
+# ---------------------------------------------------------------- v2: hue-shifted ramps
+# Hand-made pixel art never darkens by adding black: shadows drift toward cool blue-violet, highlights toward warm
+# yellow. Every ramp above is shifted that way once, here, so all art (items, blocks, machines, GUIs) shares one light.
+import colorsys
+_COOL, _WARM = 0.69, 0.12           # hue targets (HLS hue, 0..1)
+
+def _hue_lerp(h, target, t):
+    d = ((target - h + 0.5) % 1.0) - 0.5
+    return (h + d * t) % 1.0
+
+def hue_shift(r, amount=0.22, keep=()):
+    out = []
+    for i, c in enumerate(r):
+        k = (i - (len(r) - 1) / 2) / ((len(r) - 1) / 2)      # -1 darkest .. +1 lightest
+        h, l, s = colorsys.rgb_to_hls(*(v / 255 for v in c[:3]))
+        if k < 0:
+            h = _hue_lerp(h, _COOL, amount * -k) if s > 0.04 else _COOL
+            s = min(1.0, s + 0.07 * -k)
+        elif k > 0:
+            h = _hue_lerp(h, _WARM, amount * k * 0.8) if s > 0.04 else _WARM
+            s = min(1.0, s + (0.05 if s < 0.15 else -0.04) * k)
+        rr, gg, bb = colorsys.hls_to_rgb(h, l, s)
+        out.append((int(round(rr * 255)), int(round(gg * 255)), int(round(bb * 255)), 255))
+    return out
+
+for _k in list(P):
+    if _k in ('void', 'storm'):     # the glow colours keep their own hue (only one glow colour in the pack)
+        continue
+    P[_k] = hue_shift(P[_k], 0.12 if _k in ('steel', 'steel_l', 'glass', 'air') else 0.22)
+
 def mix(c1, c2, t):
     return tuple(int(round(c1[i] * (1 - t) + c2[i] * t)) for i in range(3)) + (255,)
 
@@ -155,6 +185,68 @@ def outline_pass(img, strength=0.55):
             if ns:
                 c = min(ns, key=lambda c: c[0] + c[1] + c[2])
                 o[x, y] = darker(c, strength)
+    return out
+
+def _cool_dark(c, f):
+    """Darken toward a cool violet-blue instead of black (hand-pixelled outlines/shadows)."""
+    cool = (34, 26, 58)
+    k = 1 - f
+    return tuple(int(c[i] * f + cool[i] * k * 0.55) for i in range(3)) + (255,)
+
+def _warm_light(c, f):
+    warm = (255, 236, 190)
+    return tuple(min(255, int(c[i] + (warm[i] - c[i]) * f)) for i in range(3)) + (c[3],)
+
+def polish(img, light=0.16, dark=0.22, outline=True):
+    """Forgeworks v2 item finish.
+    1. Volume: a height field from the distance to the silhouette edge; pixels whose slope faces the top-left light
+       are warmed and lifted, the ones facing away are cooled and darkened. Gives every sprite one light direction.
+    2. Selective outline: 1px outline in the darkened colour of the touching pixel, lighter on the lit
+       (top/left) side, darkest on the shadow (bottom/right) side, never pure black."""
+    w, h = img.size
+    src = img.load()
+    solid = lambda x, y: 0 <= x < w and 0 <= y < h and src[x, y][3] > 0
+    dist = {}
+    for y in range(h):
+        for x in range(w):
+            if not solid(x, y):
+                continue
+            d = 0
+            while d < 3 and all(solid(x + dx, y + dy) for dx in range(-d - 1, d + 2) for dy in range(-d - 1, d + 2)):
+                d += 1
+            dist[x, y] = d
+    out = img.copy()
+    o = out.load()
+    H = lambda x, y: dist.get((x, y), -1)
+    for (x, y), d in dist.items():
+        gx = H(x + 1, y) - H(x - 1, y)
+        gy = H(x, y + 1) - H(x, y - 1)
+        lam = (gx + gy) / 2.0           # >0: height grows toward bottom-right -> surface faces top-left
+        if d >= 3:
+            continue
+        c = src[x, y]
+        if lam > 0:
+            o[x, y] = _warm_light(c, light * min(1.0, lam))
+        elif lam < 0:
+            o[x, y] = _cool_dark(c, 1 - dark * min(1.0, -lam))
+    if outline:
+        res = out.copy()
+        r = res.load()
+        for y in range(h):
+            for x in range(w):
+                if solid(x, y):
+                    continue
+                ns = []
+                for dx, dy, side in ((0, -1, 'b'), (-1, 0, 'r'), (1, 0, 'l'), (0, 1, 't')):
+                    if solid(x + dx, y + dy):
+                        ns.append((o[x + dx, y + dy], side))
+                if not ns:
+                    continue
+                c = min((n[0] for n in ns), key=lambda c: c[0] + c[1] + c[2])
+                # outline pixel lies on the shadow side if the sprite is above/left of it
+                shadow = any(sd in ('b', 'r') for _, sd in ns)
+                r[x, y] = _cool_dark(c, 0.42 if shadow else 0.6)
+        out = res
     return out
 
 def upscale(img, k):

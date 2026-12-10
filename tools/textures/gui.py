@@ -25,24 +25,39 @@ def _canvas(w, h, transparent=True):
 
 
 # ------------------------------------------------------------------ small elements
+from paint import surface, rim, recess, shade, bolt, screw, glow as bloom, disc, ring, tone_mix
+
 def slot(output=False):
+    """Recessed slot: shadowed top/left lip, lit bottom/right lip, soft inner gradient. Output slots get a brass
+    lip and a faint warm floor so products stand out."""
     c = _canvas(18, 18, False)
-    c.fill(mix(S[0], S[1], 0.35), 0, 0, 18, 18)
+    for y in range(18):
+        for x in range(18):
+            c.set(x, y, tone_mix('steel', 0.55 + (x + y) / 34 * 0.6, 4))
     if output:
-        c.bevel(0, 0, 18, 18, B[1], B[3], corner=B[2])
-        c.bevel(1, 1, 17, 17, S[0], S[2])
+        rim(c, 'brass', 0, 0, 18, 18, hi=1, lo=3, mid=2)
+        rim(c, 'steel', 1, 1, 17, 17, hi=0, lo=2, mid=1)
+        for y in range(2, 16):
+            for x in range(2, 16):
+                c.set(x, y, mix(c.px[x, y], B[1], 0.12))
     else:
-        c.bevel(0, 0, 18, 18, S[0], SL[2], corner=S[2])
+        rim(c, 'steel', 0, 0, 18, 18, hi=0, lo=3, mid=1)
+        for x in range(1, 17): shade(c, x, 1, 0.8)
     return c.img
 
 
 def tank(h=52):
+    """Fluid tank window: dark violet-tinted glass, gauge ticks, two reflection streaks."""
     c = _canvas(18, h, False)
-    c.fill(mix(S[0], V[0], 0.35), 0, 0, 18, h)
-    c.bevel(0, 0, 18, h, S[0], SL[2], corner=S[2])
+    for y in range(h):
+        for x in range(18):
+            c.set(x, y, mix(tone_mix('steel', 0.4 + x / 17 * 0.5, 4), V[0], 0.35))
+    rim(c, 'steel', 0, 0, 18, h, hi=0, lo=3, mid=1)
     for y in range(h - 6, 2, -10):          # gauge ticks (right edge), long every other
-        c.hline(y, 13 if (h - y) % 20 else 10, 17, SL[1])
-    c.vline(2, 2, h - 2, mix(S[1], V[1], 0.4))  # glass glint
+        for x in range(13 if (h - y) % 20 else 10, 17):
+            c.set(x, y, SL[2]); c.set(x, y + 1, S[0])
+    for y in range(2, h - 2):                # glass glints
+        c.set(2, y, mix(c.px[2, y], SL[3], 0.45)); c.set(4, y, mix(c.px[4, y], SL[3], 0.18))
     return c.img
 
 
@@ -63,6 +78,7 @@ ARROW = [
 
 
 def progress(filled):
+    """Progress arrow. Empty: a recessed steel channel. Filled: glowing Flux with a bright core line."""
     c = _canvas(24, 16)
     for y, row in enumerate(ARROW):
         for x, ch in enumerate(row):
@@ -70,42 +86,45 @@ def progress(filled):
                 c.set(x, y + 2, V[1] if filled else S[0])
             elif ch == 'o':
                 if filled:
-                    t = 4 if y in (5, 6) else 3 if y in (4, 7) else 2
-                    c.set(x, y + 2, V[t])
+                    t = 4.4 if y in (5, 6) else 3.3 if y in (4, 7) else 2.4
+                    col = tone_mix(V, t - x * 0.02, 3)
+                    if y == 5 and x % 4 == 1: col = (255, 250, 255, 255)
+                    c.set(x, y + 2, col)
                 else:
-                    c.set(x, y + 2, S[2] if y < 6 else S[1])
+                    c.set(x, y + 2, S[1] if y < 5 else S[2] if y < 8 else S[3])
     return c.img
 
 
 def lamp(state):
+    """Status lamp: brass bezel, domed lens with a specular point. Idle dim, running violet, errored red."""
     c = _canvas(12, 12)
-    lens = {'idle': (S[1], S[2], S[3]), 'running': (V[2], V[3], V[4]),
-            'errored': (P['red'][2], P['red'][3], P['red'][4])}[state]
-    for y in range(12):
-        for x in range(12):
-            d = ((x - 5.5) ** 2 + (y - 5.5) ** 2) ** 0.5
-            if d < 6:
-                if d > 4: c.set(x, y, B[1] if d > 5 else B[3] if x + y < 11 else B[2])
-            if d <= 4:
-                hl = ((x - 4) ** 2 + (y - 4) ** 2) ** 0.5
-                c.set(x, y, lens[2] if hl < 1.5 else lens[1] if d < 3 else lens[0])
+    ramp = {'idle': S, 'running': V, 'errored': P['red']}[state]
+    ring(c, 6, 6, 6.0, 4.4, 'brass', 4, 0)
+    if state == 'idle':
+        disc(c, 6, 6, 4.4, ramp, t_hi=2.4, t_lo=0.6)
+    else:
+        disc(c, 6, 6, 4.4, ramp, t_hi=4.6, t_lo=2.2)
+    c.set(4, 4, (255, 255, 255, 255) if state != 'idle' else SL[3])
     return c.img
 
 
 def bar(fill=None, h=52):
     c = _canvas(10, h, False)
     if fill is None:
-        c.fill(mix(S[0], S[1], 0.4), 0, 0, 10, h)
+        for y in range(h):
+            for x in range(10):
+                c.set(x, y, tone_mix('steel', 0.6 + x / 9 * 0.5, 4))
         for y in range(h - 5, 1, -5):
-            c.hline(y, 1, 9, S[0])
-        c.bevel(0, 0, 10, h, S[0], SL[2], corner=S[2])
+            for x in range(2, 8): c.set(x, y, S[0])
+        rim(c, 'steel', 0, 0, 10, h, hi=0, lo=3, mid=1)
         return c.img
     R = P[fill]
     for y in range(h):
         for x in range(10):
-            c.set(x, y, R[4] if x in (3, 4) else R[3] if x in (2, 5) else R[2])
-        if y % 5 == 0: c.hline(y, 1, 9, R[1])
-    c.bevel(0, 0, 10, h, S[0], SL[2], corner=S[2])
+            c.set(x, y, tone_mix(R, 4.2 - abs(x - 3.5) * 0.6, 3))
+        if y % 5 == 0:
+            for x in range(1, 9): c.set(x, y, R[1])
+    rim(c, 'steel', 0, 0, 10, h, hi=0, lo=3, mid=1)
     return c.img
 
 
@@ -137,16 +156,26 @@ def panel(mid, gui):
     icon, accent = MACHINES.get(mid, ('core', 'void'))
     A = P[accent]
     c = Canvas(W, H)
-    c.noise('steel', 2, 0.35, seed=zlib.crc32(mid.encode()) % 997, blob=6)
-    # outer frame: dark rim, brass bevel, inner shadow
+    # panel face: soft light-steel gradient (light from the top-left) with faint brushed lines
+    for y in range(H):
+        for x in range(W):
+            t = 2.55 - (x / W) * 0.35 - (y / H) * 0.55
+            col = tone_mix('steel', t, 6)
+            if y % 3 == 0 and (x * 7 + y) % 13 > 3:
+                col = mix(col, S[3], 0.10)
+            c.set(x, y, col)
+    # outer frame: dark rim, two-tone brass bevel, inner shadow
     c.bevel(0, 0, W, H, S[0], S[0])
-    c.bevel(1, 1, W - 1, H - 1, B[3], B[1], corner=B[2])
-    c.bevel(2, 2, W - 2, H - 2, B[2], B[0])
-    c.bevel(3, 3, W - 3, H - 3, SL[1], S[0])
+    rim(c, 'brass', 1, 1, W - 1, H - 1, hi=4, lo=1, mid=2)
+    rim(c, 'brass', 2, 2, W - 2, H - 2, hi=3, lo=0, mid=1)
+    rim(c, 'steel', 3, 3, W - 3, H - 3, hi=0, lo=3, mid=1)
+    for x in range(4, W - 4): shade(c, x, 4, 0.85)
     for (x, y) in ((5, 5), (W - 7, H - 7), (5, H - 7), (W - 7, 5)):
-        c.rivet(x, y, 'brass')
-    # title rule in the machine's accent hue
-    c.hline(15, 7, W - 7, A[2]); c.hline(16, 7, W - 7, A[0])
+        bolt(c, x, y, 'brass')
+    # title rule in the machine's accent hue, brightest under the title and fading out to the right
+    for x in range(7, W - 7):
+        k = 1 - (x - 7) / max(1, W - 14)
+        c.set(x, 15, mix(S[1], A[3], 0.25 + 0.75 * k)); c.set(x, 16, mix(S[0], A[1], 0.2 + 0.6 * k))
     arrow, bin_, bout = _bays(gui)
     ax, ay = arrow['x'], arrow['y']
     if bin_ is None:
@@ -158,15 +187,19 @@ def panel(mid, gui):
     for x in range(bin_[2] - 2, bout[0] + 2):
         c.set(x, cy - 3, S[0]); c.set(x, cy + 2, S[0])
         for dy, t in ((-2, 1), (-1, 2), (0, 2), (1, 1)):
-            c.set(x, cy + dy, V[t] if (x // 3) % 4 else V[3 if dy in (-1, 0) else 2])
+            c.set(x, cy + dy, V[t + (1 if dy == -1 else 0)] if (x // 3) % 4 else V[3 if dy in (-1, 0) else 2])
     # status lamp socket (brass ring sits in it; tooltip = why the machine is idle)
     st = next(g for g in gui if g['type'] == 'custommachinery:status')
     sx, sy = st['x'], st['y']
-    c.fill(S[0], sx - 1, sy - 1, sx + 13, sy + 13); c.bevel(sx - 2, sy - 2, sx + 14, sy + 14, S[0], SL[1])
+    c.fill(S[0], sx - 1, sy - 1, sx + 13, sy + 13); rim(c, 'steel_l', sx - 2, sy - 2, sx + 14, sy + 14, hi=0, lo=2, mid=1)
     c.vline(sx + 6, cy + 3, sy - 2, S[0]); c.vline(sx + 5, cy + 3, sy - 2, SL[0])
     for (x0, y0, x1, y1), out in ((bin_, False), (bout, True)):
-        c.fill(mix(S[1], S[2], 0.35), x0, y0, x1, y1)
-        c.bevel(x0, y0, x1, y1, S[0], SL[1])
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                c.set(x, y, tone_mix('steel', 1.75 - (y - y0) / max(1, y1 - y0) * 0.4, 6))
+        rim(c, 'steel_l', x0, y0, x1, y1, hi=0, lo=2, mid=1)
+        for x in range(x0 + 1, x1 - 1): shade(c, x, y0 + 1, 0.8)
+        for y in range(y0 + 1, y1 - 1): shade(c, x0 + 1, y, 0.85)
         if out:  # brass corner brackets mark where products come out
             for (px, py, dx, dy) in ((x0, y0, 1, 1), (x1 - 1, y0, -1, 1), (x0, y1 - 1, 1, -1), (x1 - 1, y1 - 1, -1, -1)):
                 for k in range(4):
@@ -181,7 +214,7 @@ def panel(mid, gui):
             c.img.paste(badge, (bx, by))
     # inventory shelf
     iy = 88 - 4
-    c.hline(iy, 7, W - 7, S[0]); c.hline(iy + 1, 7, W - 7, SL[1])
+    c.hline(iy, 7, W - 7, S[0]); c.hline(iy + 1, 7, W - 7, SL[2])
     return c.img
 
 

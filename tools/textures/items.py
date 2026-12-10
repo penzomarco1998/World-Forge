@@ -1,12 +1,12 @@
 """World Forge item sprites. Each function returns a 16x16 RGBA image."""
 import math, random
 from PIL import Image
-from pixel import P, Sprite, outline_pass, mix, darker
+from pixel import P, Sprite, outline_pass, polish, mix, darker
 
 def sp(rows, legend, seed=1):
     return Sprite(rows, legend, seed).render()
 
-def sphere(img, cx, cy, r, rname, glow=False, rough=0.0, seed=3):
+def sphere(img, cx, cy, r, rname, glow=False, rough=0.0, seed=3, bias=0.0):
     rnd = random.Random(seed)
     px = img.load()
     R = P[rname]
@@ -20,7 +20,7 @@ def sphere(img, cx, cy, r, rname, glow=False, rough=0.0, seed=3):
             light = (-dx * 0.55 - dy * 0.65) / r + nz * 0.8
             if glow:
                 light = 1.2 - d / r * 1.3
-            t = 1 + light * 1.6 + (rnd.uniform(-rough, rough))
+            t = 1 + bias + light * 1.6 + (rnd.uniform(-rough, rough))
             px[x, y] = R[max(0, min(4, int(round(t))))]
     return img
 
@@ -32,7 +32,7 @@ def put(img, pts, col):
     return img
 
 def finish(img):
-    return outline_pass(img)
+    return polish(img)
 
 # ---------------------------------------------------------------- Flux line
 def void_mote():
@@ -140,8 +140,29 @@ LODE = [
     '................',
 ]
 
+LODE_NUGGETS = [(5.5, 6, 1.8), (10.5, 9.5, 2.1), (5, 11, 1.2)]
+
 def lode(metal, rock='rock', seed=2):
-    return finish(sp(LODE, {'R': (rock, 2, 'ar'), 'M': (metal, 3, 'a')}, seed))
+    """Lode: a rough rock chunk studded with glinting metal nuggets (each lit, with a specular point)."""
+    img = Image.new('RGBA', (16, 16))
+    sphere(img, 8.5, 9.4, 5.6, rock, rough=0.5, seed=seed, bias=0.7)
+    sphere(img, 5.5, 6.5, 3.6, rock, rough=0.5, seed=seed + 1, bias=0.9)
+    sphere(img, 11, 6, 3.0, rock, rough=0.5, seed=seed + 2, bias=0.8)
+    px = img.load()
+    for (cx, cy, r) in LODE_NUGGETS:
+        for y in range(16):
+            for x in range(16):
+                dx, dy = x + 0.5 - cx, y + 0.5 - cy
+                d = math.hypot(dx, dy)
+                if d <= r and px[x, y][3]:
+                    l = (-dx - dy) / (r * 1.4)
+                    t = 2.4 + l * 1.6
+                    px[x, y] = P[metal][max(0, min(4, int(round(t))))]
+                elif d <= r + 0.9 and px[x, y][3] and dx + dy > 0:
+                    px[x, y] = P[rock][0]            # dark socket on the shadow side of each nugget
+        gx, gy = int(cx - r * 0.45), int(cy - r * 0.45)
+        px[gx, gy] = (255, 255, 250, 255)
+    return finish(img)
 
 # ---------------------------------------------------------------- Life seed
 def biomass():
@@ -194,8 +215,23 @@ SLIDE = [
 ]
 
 def slide(sample):
-    leg = {'G': ('glass', 3, 'a'), 'g': ('glass', 2, 'f'), 'L': ('paper', 3, 'f'), 'S': (sample, 3, 'a')}
-    return finish(sp(SLIDE, leg))
+    """Culture Slide: glass slide with a paper label and a domed culture drop (meniscus highlight)."""
+    leg = {'G': ('glass', 3, 'a'), 'g': ('glass', 3, 'f'), 'L': ('paper', 3, 'f'), 'S': (sample, 2, 'a')}
+    img = sp(SLIDE, leg)
+    px = img.load()
+    for x in range(6, 15):                  # reflection streak across the glass
+        y = 12 - (x - 6)
+        if 5 <= y <= 11 and px[x, y][3] and SLIDE[y][x] == 'G':
+            px[x, y] = mix(px[x, y], (255, 255, 255, 255), 0.55)
+    for y in (6, 8, 10):                     # label lines
+        px[3, y] = P['paper'][1]; px[4, y] = P['paper'][1] if y != 10 else P['paper'][3]
+    R = P[sample]
+    for (x, y) in ((8, 6), (9, 6), (7, 7), (7, 8)):
+        px[x, y] = R[4]
+    px[8, 7] = (255, 255, 255, 255)
+    for (x, y) in ((10, 10), (11, 9), (11, 8)):
+        px[x, y] = R[1]
+    return finish(img)
 
 # ---------------------------------------------------------------- Upgrades
 def ring_sprite(r_out, r_in, rname, tone=2):
