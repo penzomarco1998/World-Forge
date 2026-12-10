@@ -41,7 +41,7 @@ StartupEvents.registry('item', event => {
 })
 
 StartupEvents.registry('block', event => {
-  // Station shell: decorative, drops itself, used by no recipe.
+  // Station shell: drops itself. Station Plating is also the expansion deck (recipes + Deck Layer: worldforge_platform.js).
   const shell = (id, name) => event.create('worldforge:' + id)
     .displayName(name).soundType('metal').hardness(3.0).resistance(6.0)
     .requiresTool(true).tagBlock('minecraft:mineable/pickaxe').texture('worldforge:block/' + id)

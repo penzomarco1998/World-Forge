@@ -236,6 +236,23 @@ quest('vane', 12, -0.75, 'Collector Vanes', 'Reach into the void',
        'Place them and watch the Collector\'s Vane bar fill.'],
       [item(W('collector_vane'), 3), stage('wf_q_vanes')], deps=['iron', 'edge'])
 
+quest('deck', 4, 3, 'Room to Grow', 'The station is only the start',
+      ['The station deck ends where the builders stopped. Past the railing there is only void, and you can build on it.',
+       '',
+       '&7Station Plating&r is pressed from Forged Stone: 4 Forged Stone in a square make 4 by hand,',
+       'a &6Mechanical Press&r makes 2 from each one. Every deck block is stone the Forge did not get, so grow on purpose.',
+       '',
+       'The &eDeck Layer&r lays it for you. Right-click the side of an edge block: a 3-wide pier, up to 8 blocks out.',
+       'Sneak for a 5x5 pad. Click the top of an edge block to lay the way you are looking.'],
+      [item(W('deck_layer')), stage('wf_q_deck')], deps=['forged_stone'], rewards=[r_item(W('station_plating'), 16)])
+
+quest('grating', 14, -2, 'Walkways Over Nothing', 'Floor the void can see through',
+      ['Solid deck under a Collector steals its exposure. &7Void Grating&r does not: Collectors and Vanes treat it as open void.',
+       '4 Station Plating around a Flux Coil make 4 Grating. Hold Grating in your off-hand and the Deck Layer lays it instead.',
+       '',
+       'Piers of Grating out to Collector pads keep every pad at full exposure.'],
+      [item(W('void_grating'), 16)], deps=['vane', 'deck'])
+
 quest('planter', 6, 3, 'Dross Has a Use', 'The seed of the Life line',
       ['The &2Cultivation Planter&r in the &aLIFE&r bay feeds on Dross and water and grows &2Biomass&r.',
        'Structure: a 3x3 frame base, a frame in each corner, and a &eGrow Lamp&r (4 Motes + 1 Forged Stone) above the controller.',

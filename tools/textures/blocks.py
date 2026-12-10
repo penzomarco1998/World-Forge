@@ -188,6 +188,26 @@ def collector_vane():
         c.set(x, y, V[4]); c.set(x + 1, y, V[3])
     return c.img
 
+def void_grating():
+    """Open steel grid with void showing through (cutout): Collectors read it as open void."""
+    c = Canvas()
+    for y in range(16):
+        for x in range(16):
+            c.set(x, y, (0, 0, 0, 0))
+    for k in (0, 5, 10, 15):
+        for i in range(16):
+            c.set(i, k, S[3] if k in (0, 5) else S[2]); c.set(k, i, S[3] if k in (0, 5) else S[2])
+    for k in (1, 6, 11):
+        for i in range(16):
+            if c.get(i, k)[3] == 0: c.set(i, k, S[1])
+            if c.get(k, i)[3] == 0: c.set(k, i, S[1])
+    c.bevel(0, 0, 16, 16, SL[3], S[0])
+    for (x, y) in ((0, 0), (15, 0), (0, 15), (15, 15)):
+        c.set(x, y, B[3])
+    for (x, y) in ((5, 5), (10, 10), (5, 10), (10, 5)):
+        c.set(x, y, V[3])
+    return c.img
+
 def tower_section():
     C = P['copper']
     c = Canvas().noise('copper', 1, 0.4, 23, blob=4)
@@ -328,6 +348,7 @@ BLOCKS = {
     'station_light_on': lambda: station_light(True),
     'barren_rock': barren_rock,
     'collector_vane': collector_vane,
+    'void_grating': void_grating,
     'forged_stone': forged_stone,
     'tower_section': tower_section,
     'brine_vent': brine_vent,

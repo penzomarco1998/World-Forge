@@ -355,6 +355,62 @@
 			rewards: [ ]
 		}
 		{
+			id: "4CB40192E1D31D37"
+			x: 4.0d
+			y: 3.0d
+			dependencies: [
+				"429FFE95D93F1F11"
+			]
+			tasks: [
+				{
+					id: "420F946978E09F6A"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:deck_layer"
+					}
+					count: 1L
+				}
+				{
+					id: "16EA733B4460975A"
+					type: "gamestage"
+					stage: "wf_q_deck"
+				}
+			]
+			rewards: [
+				{
+					id: "69F196047C5F193F"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:station_plating"
+					}
+					count: 16
+				}
+			]
+		}
+		{
+			id: "56348CD300C41D5E"
+			x: 14.0d
+			y: -2.0d
+			dependencies: [
+				"1A37731D259FE7AD"
+				"4CB40192E1D31D37"
+			]
+			tasks: [
+				{
+					id: "5BB9A940F1D7AA2C"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:void_grating"
+					}
+					count: 16L
+				}
+			]
+			rewards: [ ]
+		}
+		{
 			id: "35E1861B7382F0CE"
 			x: 6.0d
 			y: 3.0d
