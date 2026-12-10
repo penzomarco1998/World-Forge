@@ -72,6 +72,14 @@ StartupEvents.registry('block', event => {
   deco('petrified_wood', 'Petrified Wood', 'wood')
   deco('petrified_leaves', 'Petrified Canopy', 'grass')
 
+  // Derelict Forges: the ruins of the failed stations in each fragment (no drops: a ruin is never a mine).
+  deco('derelict_plating', 'Derelict Plating', 'metal')
+  deco('derelict_casing', 'Derelict Casing', 'metal')
+  deco('derelict_core', 'Dead Forge Core', 'metal')
+  // Operator Terminal: holds one of the failed operator's logs (use it to read). Unbreakable like the vents.
+  event.create('worldforge:operator_terminal').displayName('Operator Terminal').soundType('metal')
+    .texture('worldforge:block/operator_terminal').hardness(-1).resistance(3600000).lightLevel(5)
+
   // Stage visuals and Genesis terrain (no drops, so the ending never feeds the web).
   deco('forged_sea', 'Forged Sea').lightLevel(2)
   deco('forged_soil', 'Forged Soil', 'gravel')

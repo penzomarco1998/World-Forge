@@ -290,6 +290,8 @@ for (let mbId of Object.keys(global.WF_MULTIBLOCKS)) wfRegisterStructureFn(mbId)
 // Adds the structure function (first, so nothing is consumed while incomplete) and, unless this is a
 // diagnosis recipe, the CM structure requirement for the JEI preview. No-op for single-block machines.
 function wfWithStructure(machine, requirements, diagnosis) {
+  // Every working recipe ends with the machine's cycle effect (worldforge_fx.js): the factory you watch at the end.
+  if (!diagnosis) requirements = requirements.concat([{ type: 'custommachinery:function', phase: 'end', id: 'wf_fx_' + machine }])
   let mb = global.WF_MULTIBLOCKS[machine]
   if (!mb) return requirements
   let head = [{ type: 'custommachinery:function', phase: 'start', id: 'wf_mb_' + machine }]

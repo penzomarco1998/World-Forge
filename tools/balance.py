@@ -27,7 +27,7 @@ R = {
   'flow_charge': (1, {'forged': 1, 'water': 250, 'magma': 100}, 5, 'Charge Former'),
   'breath':      (150, {'vapor': 200, 'flux': 100}, 5, 'Atmospheric Condenser'),
   'cold_vapor':  (50, {}, 0, '-'),              # byproduct of breath
-  'storm':       (1, {}, 90, 'Charge Collector (station)'),
+  'storm':       (1, {}, 6, 'Charge Collector (Ashen Field)'),   # 90 s at the station; the Field outpost is the real source
   'glass':       (1, {'forged': 1, 'brine': 50}, 2.5, 'Leaching Vat'),
   'air_charge':  (1, {'glass': 1, 'breath': 200, 'storm': 1}, 5, 'Charge Former'),
   'spore_acid':  (100, {'biomass': 2, 'water': 250}, 10, 'Spore Culturer'),
@@ -83,6 +83,16 @@ TURBINE_MB = {1: 25, 2: 40, 3: 65, 4: 75, 5: 100}
 # Fractional Tower cooled by Cold Vapor from Stage III: x1.5 output for the same Flux -> fluid costs / 1.5
 COOLED_FROM = 3
 
+# Custom Machinery Create 'scaling' (checked in CM Create 1.2.7 bytecode, 2026-12-10): recipe speed = network RPM /
+# the recipe's RPM, every tick, uncapped. So machines grow in place by spinning faster (Stators, speed controllers),
+# and the stress they draw grows with RPM, so the Turbines (= Flux) pay for it. Base RPM per machine and the network
+# RPM a player has at each stage (Turbine Stators: 64 -> 128 at Stage I-II, 256 with 3 Stators from Stage III).
+BASE_RPM = {'Flux Condenser': 32, 'Strata Press': 64, 'Cultivation Planter': 32, 'Lode Smelter': 64, 'Leaching Vat': 32,
+            'Spore Culturer': 32, 'Atmospheric Condenser': 64, 'Charge Former': 64, 'Resonance Chamber': 128,
+            'Cultivation Vat': 64, 'Fractional Tower': 64}
+NET_RPM = {1: 128, 2: 128, 3: 256, 4: 256, 5: 256}
+MAX_COPIES = 4   # anti-spam target: at the stage's network RPM no machine type needs more than this many running
+
 def report():
     ok = True
     for st, need in FORGE.items():
@@ -97,7 +107,11 @@ def report():
         if flag != 'OK': ok = False
         print('Stage %d: %5.0f mB Flux per cycle -> %4.0f mB/s with turbines; supply %4d mB/s; %3.0f%% [%s]'
               % (st, flux, per_s, SUPPLY[st], share * 100, flag))
-        print('   machines busy (avg running): ' + ', '.join('%s %.1f' % (k, v / CYCLE[st]) for k, v in sorted(machines.items()) if v / CYCLE[st] >= 0.05))
+        print('   machines busy at base RPM: ' + ', '.join('%s %.1f' % (k, v / CYCLE[st]) for k, v in sorted(machines.items()) if v / CYCLE[st] >= 0.05))
+        geared = {k: v / CYCLE[st] / max(1.0, NET_RPM[st] / BASE_RPM.get(k, NET_RPM[st])) for k, v in machines.items()}
+        print('   at %d RPM: ' % NET_RPM[st] + ', '.join('%s %.1f' % (k, v) for k, v in sorted(geared.items()) if v >= 0.05))
+        spam = [k for k, v in geared.items() if v > MAX_COPIES]
+        if spam: ok = False; print('   SPAM: more than %d copies of %s' % (MAX_COPIES, ', '.join(spam)))
     c, m = unit_costs()
     print('Unit Flux cost (mB): ' + ', '.join('%s %.0f' % (k, c[k]) for k in ['inert','forged','ferrous','cupric','pale','water','magma','breath','living_soil','resonant']))
     return ok

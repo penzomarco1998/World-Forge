@@ -157,6 +157,31 @@ ServerEvents.recipes(event => {
   cm('cultivation_vat', 200, [suIn(64, 16), itemIn(WF('living_soil'), 1, [], 0.25), fluidIn('minecraft:water', 250, 'water'),
     fluidIn(WF('breath'), 50, 'breath'), itemOut(WF('biomass'), 6, 'out1'), itemOut('minecraft:oak_log', 2, 'out2')], { priority: 1 })
 
+  // ---------------------------------------------------------------- second routes (design doc s10, 2026-12-10)
+  // Every Forge material gets a second route once its inputs exist (Stage III+), each with its own trade-off:
+  // it skips the Flux-heavy main route but pulls a byproduct of another line or an outpost.
+  // Forged Stone, "quenched": Magma set by Cold Vapor in a Mechanical Press over a Basin. No Dross comes back,
+  // and it eats the Tower's magma and the Condenser's Cold Vapor instead of Inert Matter.
+  event.custom({ type: 'create:compacting', ingredients: [{ type: 'neoforge:single', fluid: 'minecraft:lava', amount: 250 },
+    { type: 'neoforge:single', fluid: WF('cold_vapor'), amount: 100 }], results: [{ id: WF('forged_stone'), count: 2 }] })
+  // Lodes without Inert Matter (Strata Press; priority above the main routes so a press fed these uses them):
+  // Ferrous from the Ashen Field's Cinder + Smelter heat; Cupric from the Shelf's Deep Brine; Pale etched by Spore Acid.
+  cm('strata_press', 200, [suIn(64, 8), itemIn(WF('forged_stone'), 2), itemIn(WF('cinder'), 1),
+    fluidIn(WF('residual_heat'), 100, 'fluid'), itemOut(WF('ferrous_lode'), 1, 'out1')], { priority: 5 })
+  cm('strata_press', 200, [suIn(64, 8), itemIn(WF('forged_stone'), 2),
+    fluidIn(WF('deep_brine'), 100, 'fluid'), itemOut(WF('cupric_lode'), 1, 'out1')], { priority: 5 })
+  cm('strata_press', 200, [suIn(64, 8), itemIn(WF('forged_stone'), 2), itemIn(WF('dross'), 1),
+    fluidIn(WF('spore_acid'), 100, 'fluid'), itemOut(WF('pale_lode'), 1, 'out1')], { priority: 5 })
+  // Magma without the Tower: Forged Stone and Dross melted in a superheated Basin (blaze cake = Storm Charge).
+  event.custom({ type: 'create:mixing', heat_requirement: 'superheated', ingredients: [{ item: WF('forged_stone') }, { item: WF('forged_stone') },
+    { item: WF('dross') }], results: [{ id: 'minecraft:lava', amount: 250 }] })
+  // Living Soil without a Grove Spore: half the yield, double the Breath and Acid (the station-only route).
+  cm('cultivation_vat', 200, [suIn(64, 16), itemIn('minecraft:dirt', 1), itemIn(WF('biomass'), 4),
+    fluidIn(WF('breath'), 200, 'breath'), fluidIn(WF('spore_acid'), 200, 'acid'), itemOut(WF('living_soil'), 1, 'out1')], { priority: 0 })
+  // Resonant Crystal from the Shelf's lapis instead of redstone.
+  cm('resonance_chamber', 200, [suIn(128, 16), itemIn('minecraft:quartz', 1), itemIn('minecraft:lapis_lazuli', 2),
+    itemIn(WF('storm_charge'), 1, 'storm'), fluidIn(WF('cold_vapor'), 100, 'cold'), itemOut(WF('resonant_crystal'), 1, 'out')])
+
   // ---------------------------------------------------------------- Forge Core: Stages II-V and upkeep
   for (let s = 2; s <= 5; s++) {
     let d = WF_FORGE[s]

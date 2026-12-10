@@ -92,12 +92,35 @@ function wfwColumn(out, core, dx, dz, r, inner, top, opts) {
   for (let y = surface + 1; y <= sea; y++) out.push([x, y, z, 'worldforge:forged_sea', null])
   if (opts.life && surface > sea + 1 && n < 0.012) wfwTree(out, x, surface + 1, z, r)
 }
+// Trees vary: short broad ones, tall narrow ones and low bushes (picked by noise), so the grown world never
+// reads as one stamped tree.
 function wfwTree(out, x, y, z, r) {
-  for (let i = 0; i < 5; i++) out.push([x, y + i, z, 'worldforge:forged_log', null, r])
-  for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let dy = 3; dy <= 5; dy++) {
-    if (Math.abs(dx) + Math.abs(dz) + Math.max(0, dy - 4) * 2 > 3) continue
-    if (dx == 0 && dz == 0 && dy < 5) continue
+  let n = wfNoise(x, z, 77)
+  if (n < 0.25) { // bush
+    for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) if (Math.abs(dx) + Math.abs(dz) < 2 || n < 0.1)
+      out.push([x + dx, y, z + dz, 'worldforge:forged_leaves', null, r])
+    out.push([x, y + 1, z, 'worldforge:forged_leaves', null, r])
+    return
+  }
+  let h = n < 0.7 ? 5 : 7, rad = n < 0.7 ? 2 : 1
+  for (let i = 0; i < h; i++) out.push([x, y + i, z, 'worldforge:forged_log', null, r])
+  for (let dx = -rad; dx <= rad; dx++) for (let dz = -rad; dz <= rad; dz++) for (let dy = h - 2; dy <= h; dy++) {
+    if (Math.abs(dx) + Math.abs(dz) + Math.max(0, dy - (h - 1)) * 2 > rad + 1) continue
+    if (dx == 0 && dz == 0 && dy < h) continue
     out.push([x + dx, y + dy, z + dz, 'worldforge:forged_leaves', null, r])
+  }
+  if (rad == 1) out.push([x, y + h + 1, z, 'worldforge:forged_leaves', null, r])
+}
+
+// A few harmless animals (no loot, persistent) on fresh ground between two radii.
+function wfwAnimals(server, core, inner, outer, n, delay) {
+  for (let i = 0; i < n; i++) {
+    let a = (i + Math.random()) / n * Math.PI * 2, r = inner + Math.random() * (outer - inner)
+    let x = Math.round(core.x + Math.cos(a) * r), z = Math.round(core.z + Math.sin(a) * r)
+    let kind = ['minecraft:sheep', 'minecraft:cow', 'minecraft:rabbit', 'minecraft:fox', 'minecraft:chicken', 'minecraft:horse'][i % 6]
+    let y = core.y - 8 + Math.min(4, wfwHeight(x - core.x, z - core.z)) + 2
+    server.scheduleInTicks(delay + i * 20, () => server.runCommandSilent(
+      `execute in minecraft:overworld run summon ${kind} ${x} ${y} ${z} {DeathLootTable:"minecraft:empty",PersistenceRequired:1b,Tags:["wf_genesis_life"]}`))
   }
 }
 
@@ -153,14 +176,7 @@ function wfGenesis(server) {
     'Look around.')
   server.runCommandSilent('worldforge stage wf_genesis')
   // a few harmless animals, with no loot, so the new world has life in it
-  for (let i = 0; i < 12; i++) {
-    let a = i / 12 * Math.PI * 2, r = 70 + (i % 3) * 20
-    let x = Math.round(core.x + Math.cos(a) * r), z = Math.round(core.z + Math.sin(a) * r)
-    let kind = ['minecraft:sheep', 'minecraft:cow', 'minecraft:rabbit', 'minecraft:fox'][i % 4]
-    let y = core.y - 8 + Math.min(4, wfwHeight(x - core.x, z - core.z)) + 1
-    server.scheduleInTicks(900 + i * 20, () => server.runCommandSilent(
-      `execute in minecraft:overworld run summon ${kind} ${x} ${y} ${z} {DeathLootTable:"minecraft:empty",PersistenceRequired:1b,Tags:["wf_genesis_life"]}`))
-  }
+  wfwAnimals(server, core, 60, 140, 18, 900)
 }
 
 function wfGrowRing(server) {
@@ -170,6 +186,7 @@ function wfGrowRing(server) {
   let next = Math.min(WFW.GROW_MAX, r + WFW.GROW_STEP)
   server.persistentData.putInt('wf_world_r', next)
   wfwPlace(server, core.level, wfwBand(core, r, next, { life: true, depth: 8 }), `The world grows to ${next} blocks.`)
+  wfwAnimals(server, core, r, next, 4, 600)
 }
 
 // Core ambience after Genesis: lit while upkeep runs, dim when supply stalls (nothing reverts).
@@ -194,28 +211,111 @@ const WF_FRAGMENTS = {
 const wfFragByKey = id => { for (let k of Object.keys(WF_FRAGMENTS)) if (WF_FRAGMENTS[k].key == id) return k; return null }
 const wfFragOpen = (server, k) => server.persistentData.getBoolean('wf_frag_' + k)
 
-// Lore: the failed operators' last log entries (design doc s6.3).
+// Lore: the failed operators' logs (design doc s6.3), one entry per Operator Terminal in each fragment's ruin.
+// Station numbers match the quest book (the player runs Station 12).
 const WF_LORE = {
-  shelf: ['Operator log, Forge 31. Day 212.', 'The tower runs day and night. Water everywhere, brine in every seam.',
-    'Nothing takes the vapor. The pressure keeps rising and we have no Air line to vent it.',
-    'I have opened every valve I have. The sea is coming up through the deck.',
-    'If you are reading this: a line nobody drains is not a line. It is a flood.'],
-  field: ['Operator log, Forge 58. Day 340.', 'More charge than we could ever use. The storm never stops here.',
-    'We built Air first, then Air again. No soil, no spores, nothing living to hold it.',
-    'Energy with nothing to anchor it just burns. The Core ignited for nine seconds and went dark.',
-    'Build something that lives before you build something that strikes.'],
-  grove: ['Operator log, Forge 77. Day 515.', 'The vault is full of seeds. The trees took, for a while.',
-    'We rushed the Life line. The rock under the soil was thin and cracked, the Crust never kept up.',
-    'The forest grew faster than the ground could hold it. Now it is stone, standing.',
-    'Every line has to keep up with every other line. That is the whole secret of the Forge.']
+  shelf: [
+    ['Station 7, operator log. Day 9.', 'Tower is up. Six sections, all fractions flowing. Water, brine, vapor, magma.',
+      'We drain the water and the magma. The rest goes to holding tanks for now. We will build the rest of the web later.'],
+    ['Station 7, operator log. Day 140.', 'Holding tanks full. We vent vapor over the side. The void will not take it.',
+      'It hangs around the deck like fog. The brine has started eating the plating.'],
+    ['Station 7, operator log. Day 212.', 'Nothing takes the vapor. The pressure keeps rising and we have no Air line to vent it.',
+      'I have opened every valve I have. The sea is coming up through the deck.',
+      'If you are reading this: a line nobody drains is not a line. It is a flood.']],
+  field: [
+    ['Station 9, operator log. Day 31.', 'More charge than we could ever use. The storm never stops here.',
+      'We put collectors on every surface. Forty of them. The Core hums all night.'],
+    ['Station 9, operator log. Day 288.', 'We built Air first, then Air again. No soil, no spores, nothing living.',
+      'The engineers say the charge needs something to hold it. Something that grows. We have rock and lightning.'],
+    ['Station 9, operator log. Day 340.', 'The Core ignited for nine seconds and went dark. Energy with nothing to anchor it just burns.',
+      'The ash is everything we built. Build something that lives before you build something that strikes.']],
+  grove: [
+    ['Station 11, operator log. Day 60.', 'The vault is full of seeds. We planted all of them at once.',
+      'The trees took in a week. The Core loved it: Life at three times the rate we asked for.'],
+    ['Station 11, operator log. Day 300.', 'Roots in every seam. The Crust line was never more than two presses.',
+      'We kept feeding the forest and starving the rock. The deck has started to sink.'],
+    ['Station 11, operator log. Day 515.', 'The forest grew faster than the ground could hold it. Now it is stone, standing.',
+      'Every line has to keep up with every other line. That is the whole secret of the Forge.',
+      'Station 12, if they send one: build them all together.']]
+}
+// Terminal positions in each ruin (index = log entry). Kept in sync with wfRuin().
+const WF_TERMINALS = {
+  shelf: [[-8, 61, -3], [3, 61, 12], [-11, 61, 3]],
+  field: [[7, 61, -4], [14, 61, 5], [-9, 61, 12]],
+  grove: [[-7, 60, 1], [5, 61, -10], [11, 61, 3]]
 }
 
-// Lore is shown as the station log on a player's first arrival in each fragment.
+// On arrival: a short signal pointing at the ruin; the logs themselves are read at the terminals.
 function wfTellLore(server, player, k) {
   if (player.persistentData.getBoolean('wf_lore_' + k)) return
   player.persistentData.putBoolean('wf_lore_' + k, true)
-  WF_LORE[k].forEach((line, i) => server.scheduleInTicks(40 + i * 60, () =>
-    player.tell(Text.of(i == 0 ? '[Recovered log] ' + line : '  ' + line).color(i == 0 ? 0xAA88FF : 0xC8C8D8))))
+  server.scheduleInTicks(40, () => player.tell(Text.of(`[Signal] ${WF_FRAGMENTS[k].name}: a dead station. Three operator terminals still answer.`).color(0xAA88FF)))
+}
+function wfReadTerminal(server, player, k, i) {
+  let log = WF_LORE[k][i]
+  log.forEach((line, n) => server.scheduleInTicks(n * 40, () =>
+    player.tell(Text.of(n == 0 ? '[Recovered log ' + (i + 1) + '/3] ' + line : '  ' + line).color(n == 0 ? 0xAA88FF : 0xC8C8D8))))
+  server.runCommandSilent(`execute as ${player.username} at @s run playsound minecraft:block.beacon.activate block @s ~ ~ ~ 0.4 1.6`)
+  let read = player.persistentData.getString('wf_logs_' + k) || ''
+  if (read.indexOf(String(i)) < 0) read += String(i)
+  player.persistentData.putString('wf_logs_' + k, read)
+  if (read.length >= 3) wfQuestFlag(server, 'wf_q_logs_' + k)
+}
+BlockEvents.rightClicked('worldforge:operator_terminal', event => {
+  let { block, player, server } = event
+  if (!player || String(event.hand) != 'MAIN_HAND') return
+  let dim = String(block.dimension), k = null
+  for (let f of Object.keys(WF_FRAGMENTS)) if (WF_FRAGMENTS[f].dim == dim) k = f
+  if (!k) return
+  let i = WF_TERMINALS[k].findIndex(t => t[0] == block.x && t[1] == block.y && t[2] == block.z)
+  if (i < 0) i = 0
+  wfReadTerminal(server, player, k, i)
+  event.cancel()
+})
+
+// The ruin of each failed Forge: what stalled is what you see (design doc s6.3, environmental storytelling).
+// Blocks are no-drop set dressing, so a ruin is never a mine. set(x, y, z, block) overwrites the disc.
+function wfRuin(k, set) {
+  let deck = (x0, x1, z0, z1, y, holes, seed) => {
+    for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) {
+      let n = wfNoise(x, z, seed)
+      if (n < holes) continue
+      set(x, y, z, n > 0.93 ? 'worldforge:derelict_casing' : 'worldforge:derelict_plating')
+    }
+  }
+  let post = (x, y, z, h, top) => { for (let i = 0; i < h; i++) set(x, y + i, z, 'worldforge:derelict_casing'); if (top) set(x, y + h, z, top) }
+  if (k == 'shelf') {
+    // Station 7: a flooded deck, its Fractional Tower toppled across the shelf, sea welling through the plating.
+    deck(-13, -6, -5, 5, 60, 0.12, 11)
+    for (let x = -12; x <= -7; x++) for (let z = -4; z <= 4; z++) if (wfNoise(x, z, 12) < 0.3) set(x, 60, z, 'worldforge:forged_sea')
+    set(-10, 61, 0, 'worldforge:derelict_core')
+    post(-6, 61, 9, 3, null)                                     // the tower's stump
+    for (let x = -5; x <= 5; x++) if (x != -1 && x != 3) set(x, 61, 10, 'worldforge:derelict_casing') // the fallen tower
+    for (let x = -4; x <= 4; x += 4) set(x, 62, 10, 'worldforge:derelict_casing')
+    set(6, 61, 9, 'worldforge:derelict_casing'); set(7, 61, 8, 'worldforge:derelict_plating')
+    ;[[-12, -5], [-6, -5], [-13, 5]].forEach(c => post(c[0], 61, c[1], 2, null)) // holding tanks, burst
+  } else if (k == 'field') {
+    // Station 9: forty collectors and nothing living. A scorched deck, the Core ringed by dead conductor posts.
+    deck(4, 16, -6, 6, 60, 0.1, 21)
+    for (let x = 4; x <= 16; x++) for (let z = -6; z <= 6; z++) if (wfNoise(x, z, 22) < 0.18) set(x, 61, z, 'worldforge:ash_drift')
+    set(10, 61, 0, 'worldforge:derelict_core')
+    ;[[8, -2], [12, -2], [8, 2], [12, 2]].forEach(c => post(c[0], 61, c[1], 3, 'worldforge:scorched_rock'))
+    for (let i = 0; i < 12; i++) { // the collector array, spread over the field
+      let a = i / 12 * Math.PI * 2 + 0.3, x = Math.round(Math.cos(a) * 9 - 2), z = Math.round(Math.sin(a) * 11)
+      if (x > 2 && Math.abs(z) < 8) continue
+      post(x, 61, z, 1 + (i % 2), null)
+    }
+  } else {
+    // Station 11: the deck sank under its own forest. Planters still hold stone trees; the Core is half buried.
+    deck(-13, -6, -7, 3, 59, 0.15, 31)
+    for (let x = -13; x <= -6; x++) for (let z = -7; z <= 3; z++) set(x, 60, z, 'minecraft:air')
+    ;[[-12, -6], [-12, -2], [-8, -6]].forEach(c => { set(c[0], 60, c[1], 'worldforge:derelict_casing'); set(c[0], 61, c[1], 'worldforge:petrified_leaves') })
+    set(-10, 60, -3, 'worldforge:derelict_core')
+    for (let y = 60; y < 66; y++) set(-10, y, 1, 'worldforge:petrified_wood') // grown through the deck
+    for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let dy = 64; dy <= 67; dy++)
+      if (Math.abs(dx) + Math.abs(dz) <= 3 - (dy == 67 ? 1 : 0) && !(dx == 0 && dz == 0 && dy < 66)) set(-10 + dx, dy, 1 + dz, 'worldforge:petrified_leaves')
+  }
+  WF_TERMINALS[k].forEach(t => set(t[0], t[1], t[2], 'worldforge:operator_terminal'))
 }
 
 function wfBuildFragment(server, k) {
@@ -234,19 +334,22 @@ function wfBuildFragment(server, k) {
     if (k == 'shelf' && n < 0.18 && d > 4) set(x, 60, z, 'worldforge:forged_sea')
     if (k == 'grove' && n < 0.25) set(x, 60, z, 'worldforge:forged_moss')
   }
-  // resource spots
+  wfRuin(k, set)
+  // resource spots (after the ruin, so a ruin never covers one)
   let spots = { shelf: [[6, 6], [-6, 6], [6, -6], [-6, -6]], field: [], grove: [[5, 0], [-5, 0], [0, 5], [0, -5], [8, 8], [-8, -8]] }[k]
-  spots.forEach(s => set(s[0], 60, s[1], k == 'shelf' ? 'worldforge:brine_vent' : 'worldforge:seed_vault'))
-  if (k == 'grove') [[10, -3], [-10, 3], [3, 10], [-3, -10], [11, 9]].forEach(t => {
+  spots.forEach(s => { set(s[0], 60, s[1], k == 'shelf' ? 'worldforge:brine_vent' : 'worldforge:seed_vault'); set(s[0], 61, s[1], 'minecraft:air') })
+  if (k == 'grove') [[10, -3], [3, 10], [-3, -10], [11, 9]].forEach(t => {
     for (let y = 61; y < 67; y++) set(t[0], y, t[1], 'worldforge:petrified_wood')
     for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let dy = 65; dy <= 68; dy++)
       if (Math.abs(dx) + Math.abs(dz) <= 3 - (dy == 68 ? 1 : 0)) set(t[0] + dx, dy, t[1] + dz, 'worldforge:petrified_leaves')
   })
   if (k == 'field') for (let i = 0; i < 8; i++) {
     let a = i / 8 * Math.PI * 2, x = Math.round(Math.cos(a) * 14), z = Math.round(Math.sin(a) * 14)
+    if (x > 2 && Math.abs(z) < 8) continue // the ruin deck
     for (let y = 61; y < 65 + (i % 3); y++) set(x, y, z, 'worldforge:scorched_rock')
   }
   set(0, 61, 0, 'worldforge:return_anchor')
+  for (let y = 61; y <= 63; y++) for (let dx = -1; dx <= 1; dx++) for (let dz = 1; dz <= 3; dz++) if (y > 61 || dx || dz != 0) set(dx, y, dz, 'minecraft:air') // arrival spot clear
   wfwPlace(server, level, Object.keys(cells).map(c => cells[c]), null)
   // the outpost's own machines chunk-load themselves (chunkload component); the build area only while placing
   server.scheduleInTicks(400, () => server.runCommandSilent(`execute in ${f.dim} run forceload remove -24 -24 24 24`))

@@ -568,3 +568,6 @@ def bucket_fluid():
                 g = 255 if (x + y) % 5 == 0 else 220
                 img.putpixel((x, y), (g, g, g, 255))
     return img
+# Derelict Forges (fragment ruins)
+for _k in ('derelict_plating', 'derelict_casing', 'derelict_core', 'operator_terminal'):
+    BLOCKS[_k] = getattr(_hm, _k)

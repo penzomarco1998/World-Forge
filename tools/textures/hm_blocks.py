@@ -807,3 +807,89 @@ SHELF2 = [
 def forged_log(): return draw(BARK3, 'wood')
 def petrified_wood(): return draw(BARK3, 'petri')
 def shelf_rock(): return draw(SHELF2, 'shelf')
+
+# ---------------------------------------------------------------- derelict Forges (fragment ruins, 2026-12-10)
+# Wrecks of the failed operators' stations: the station's own deck/casing, rusted (copper k-l as rust),
+# cracked (steel 0), the void glow gone grey. Set dressing only: no drops.
+DERELICT_PLATING = [
+    'CCCCCCCCCCCCCCCB',
+    'CDDDDDDDDDDDDDCB',
+    'CDECCCCllCCCECBB',
+    'CDCBCCClmlCCCBCB',
+    'CDCCCCCClCCCCCCB',
+    'CDCCC0CCCCCCCCCB',
+    'CDCCCC0CCCClCCCB',
+    'CDCCCC00CClmlCCB',
+    'CDCCCCCC0CClCCCB',
+    'CDClCCCCC0CCCCCB',
+    'CDlmlCCCCC0CCCCB',
+    'CDClCCCCCCC0CCCB',
+    'CDECCCCCCCCCCECB',
+    'CDCBCCCCllCCCBCB',
+    'CBBBBBBBlmBBBBBB',
+    'BBBBBBBBBBBBBBBA',
+]
+
+DERELICT_CASING = [
+    '4333333333333330',
+    '3pq2222222222qp0',
+    '3q222222222222q0',
+    '3222111111112220',
+    '32210000000l1220',
+    '3221011101lm1220',
+    '3221000000l01220',
+    '3221010110001220',
+    '3221000000001220',
+    '32210l1011101220',
+    '3221lm0000001220',
+    '3222111111112220',
+    '3222222l22222220',
+    '3q22222lm22222q0',
+    '3pq222222222mqp0',
+    '0000000000000000',
+]
+
+# The dead Core: the station's Forge pymon mool with the void heart burnt out to grey.
+DERELICT_CORE = [
+    'pqqqqqqqqqqqqqqp',
+    'q11111111111111q',
+    'q10000000000001q',
+    'q10022222222001q',
+    'q10230000003201q',
+    'q10201111110201q',
+    'q10201233210201q',
+    'q10201340310201q',
+    'q10201300210201q',
+    'q10201222210201q',
+    'q10201111110201q',
+    'q10230000003201q',
+    'q10022222222001q',
+    'q10000000000001q',
+    'q11111111111111q',
+    'pqqqqqqqqqqqqqqp',
+]
+
+# Operator terminal: a console still holding its last log; the screen keeps a faint violet glow.
+OPERATOR_TERMINAL = [
+    '4333333333333330',
+    '3222222222222210',
+    '3200000000000010',
+    '320vvvvvvvvvvv10',
+    '320vxxxwvvvvvv10',
+    '320vvvvvvvvvvv10',
+    '320vxxwxxwvvvv10',
+    '320vvvvvvvvvvv10',
+    '320vxwxxvvvvvv10',
+    '320vvvvvvvvvyv10',
+    '3200000000000010',
+    '3222222222222210',
+    '32p2q2r2222kl210',
+    '3222222222222210',
+    '3111111111111110',
+    '0000000000000000',
+]
+
+def derelict_plating(): return draw(DERELICT_PLATING, 'deck')
+def derelict_casing(): return draw(DERELICT_CASING)
+def derelict_core(): return draw(DERELICT_CORE)
+def operator_terminal(): return draw(OPERATOR_TERMINAL)
