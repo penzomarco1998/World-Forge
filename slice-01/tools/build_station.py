@@ -22,7 +22,7 @@ Station look (2026-12-10, Marco: "make the station better"; built from Create, C
 World Forge shell blocks, no new block ids):
   hull     a stepped keel under the deck (6 layers, industrial iron hull, trim bands with station lights)
            so the station reads as a ship in the void from every side; keel lights at the bottom
-  arch     metal girder arch over the Forge dais with station lights on the ring
+  arch     metal girder posts and a trim ring over the Forge dais with station lights
   south    Operator Quarters: a cabin (windows, door, cage lamps, bed, toolbox, storage wall, locker)
            with an Observation Deck on its roof (catwalk stairs up the west side); spawn in front of it
   bins     Mote Bin next to the Condenser, a barrel against each Hydroponic Bed and the Station Planter,
@@ -245,18 +245,18 @@ for x in range(CORE[0] - 1, CORE[0] + 2):
     for z in range(CORE[2] - 1, CORE[2] + 2):
         put(x, -Y0, z, LIGHT)
 
-# ---- arch over the Forge dais: girder posts at the dais corners, a girder ring at y7 with station lights
+# ---- arch over the Forge dais: girder posts at the dais corners, a trim ring at y7 with station lights
 # at its corners and mid-points (open in the middle: nothing hangs over the Core).
 A0, A1, AY = 16, 24, 7
 for (x, z) in [(A0, A0), (A1, A0), (A0, A1), (A1, A1)]:
     for y in range(1, AY):
         put(x, y, z, 'create:metal_girder', {'axis': 'y', 'top': 'false', 'bottom': 'false', 'x': 'false', 'z': 'false', 'waterlogged': 'false'})
     put(x, AY, z, LIGHT)
-for i in range(A0 + 1, A1):
+for i in range(A0 + 1, A1):           # ring: station trim (girder beams render end caps next to lights)
     for z in (A0, A1):
-        put(i, AY, z, *((LIGHT, {}) if i == CORE[0] else ('create:metal_girder', {'axis': 'x', 'top': 'false', 'bottom': 'false', 'x': 'false', 'z': 'false', 'waterlogged': 'false'})))
+        put(i, AY, z, LIGHT if i == CORE[0] else TRIM)
     for x in (A0, A1):
-        put(x, AY, i, *((LIGHT, {}) if i == CORE[2] else ('create:metal_girder', {'axis': 'z', 'top': 'false', 'bottom': 'false', 'x': 'false', 'z': 'false', 'waterlogged': 'false'})))
+        put(x, AY, i, LIGHT if i == CORE[2] else TRIM)
 
 # ---- encode
 palette, index = [], {}
