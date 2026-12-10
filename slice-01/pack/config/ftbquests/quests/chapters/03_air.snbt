@@ -25,7 +25,17 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "6B76325DB483A679"
+					type: "xp"
+					xp: 40
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:feather"
+			}
 		}
 		{
 			id: "2D0084AB19B79818"
@@ -58,7 +68,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "0C6B6279B1591C19"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "0E2934A47A29480B"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "5C8F6D596F7CA714"
@@ -78,7 +103,22 @@
 					count: 2L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "7CDC0C4A7073D0A2"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "62D6B5D72291580B"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:spout"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "3EC29A733DC77400"
@@ -94,7 +134,26 @@
 					stage: "wf_q_cooled"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "2D2E8B02CCBC6B27"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "37EA518435474E5B"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:smart_fluid_pipe"
+					}
+					count: 4
+				}
+			]
+			icon: {
+				count: 1
+				id: "worldforge:cold_vapor_bucket"
+			}
 		}
 		{
 			id: "6C7282C443D03ECE"
@@ -127,7 +186,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "6D1C241A09393DBB"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "33BD96DF96C58D97"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:lightning_rod"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "19A36B2A1997427E"
@@ -157,7 +231,22 @@
 					dimension: "worldforge:ashen_field"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "61A6DAEB83EBE809"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "5F4217F3D89CA318"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:rift_key"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "2852FB7112018676"
@@ -186,7 +275,22 @@
 					count: 8L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "63E3732B1087D78A"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "5D33A7671FE4E596"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:item_vault"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "7DA879AE5F468410"
@@ -206,7 +310,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "7068A5F4E81B3140"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "56FD4DE1255E8CC2"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:blaze_burner"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "1D6B3E15E6DDF0A8"
@@ -226,7 +345,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "48093EBF8BAD8AC3"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "7ED46C12060680E9"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:void_grating"
+					}
+					count: 32
+				}
+			]
 		}
 		{
 			id: "02E6BD7B539175B6"
@@ -246,7 +380,22 @@
 					count: 3L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "13D2A31A6201B2EC"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "03A3DCFAE13DFED4"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:rotation_speed_controller"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "4C9A475CF2069E6C"
@@ -267,7 +416,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "155376EDAC6E05E1"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "582F25E05EAF5A75"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:mechanical_arm"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "39ED207AFE585324"
@@ -283,7 +447,35 @@
 					stage: "wf_q_forge_3"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "21F65E8AF51D61C8"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "6CAD58AC9E215B1E"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:display_link"
+					}
+					count: 1
+				}
+				{
+					id: "4CA92736594CBEEA"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:display_board"
+					}
+					count: 4
+				}
+			]
+			icon: {
+				count: 1
+				id: "worldforge:air_charge"
+			}
 		}
 		{
 			id: "2CA38EE296561418"
@@ -306,7 +498,47 @@
 					stage: "wf_stage_3"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "406AE1A39D09B410"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "638D91F28262AA24"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:copper_backtank"
+					}
+					count: 1
+				}
+				{
+					id: "766480C999C0125C"
+					type: "command"
+					command: "/title @p subtitle {\"text\":\"Station log, entry 6: there is a sky.\",\"color\":\"gray\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "1554933979D45499"
+					type: "command"
+					command: "/title @p title {\"text\":\"FORGE STAGE III HOLDS\",\"color\":\"aqua\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "7B9C0BFD61F0DCB1"
+					type: "command"
+					command: "/playsound minecraft:ui.toast.challenge_complete master @p"
+					permission_level: 2
+					silent: true
+				}
+			]
+			icon: {
+				count: 1
+				id: "minecraft:feather"
+			}
 		}
 	]
 	quest_links: [ ]

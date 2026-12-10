@@ -79,9 +79,32 @@ def bucket(fluid_id):
     return item(fluid_id + '_bucket') if ':' in fluid_id else item(W(fluid_id + '_bucket'))
 def r_item(id, n=1): return {'type': 'item', 'item': {'count': 1, 'id': id}, 'count': n}
 def r_xp(n): return {'type': 'xp', 'xp': n}
+def r_cmd(cmd):
+    # Runs on the server for the claiming player (@p = that player). Used for the station-log title cards only.
+    return {'type': 'command', 'command': cmd, 'permission_level': 2, 'silent': True}
+def r_title(title, sub, color='gold'):
+    t = '{"text":"%s","color":"%s"}' % (title, color)
+    st = '{"text":"%s","color":"gray"}' % sub
+    return [r_cmd('/title @p subtitle ' + st), r_cmd('/title @p title ' + t),
+            r_cmd('/playsound minecraft:ui.toast.challenge_complete master @p')]
 
 TASK_TYPES = {'item', 'checkmark', 'observation', 'gamestage', 'dimension'}
-REWARD_TYPES = {'item', 'xp'}
+REWARD_TYPES = {'item', 'xp', 'command'}
+
+# Reward rules (docs/quests.md): rewards save time, never a production line. These may never be rewards:
+# anything that counts toward a Forge stage, opens a stage, or is a resource producer.
+FORBIDDEN_REWARDS = {W(x) for x in (
+    'inert_matter', 'forged_stone', 'dross', 'ferrous_lode', 'cupric_lode', 'pale_lode', 'biomass', 'biofuel',
+    'crust_charge', 'flow_charge', 'air_charge', 'life_charge', 'genesis_charge', 'storm_charge', 'cinder',
+    'resonant_crystal', 'living_soil', 'grove_spore', 'dormant_seed', 'turbine_stator', 'collector_vane',
+    'collector_tuner', 'collector_tuner_storm', 'collector_tuner_resonant', 'condenser_fin', 'tower_section',
+    'rift_key_shelf', 'rift_key_field', 'rift_key_grove', 'charge_mold')} | {
+    'custommachinery:custom_machine_item', 'functionalstorage:water_generator_upgrade',
+    'sophisticatedbackpacks:infinity_upgrade', 'minecraft:water_bucket', 'minecraft:lava_bucket',
+    'minecraft:iron_ingot', 'minecraft:copper_ingot', 'minecraft:gold_ingot', 'create:zinc_ingot', 'minecraft:diamond'}
+MAX_REWARD_STACK = 32
+# XP per quest by chapter (set before each chapter); milestone quests (gear shape) get 4x.
+XP = [10]
 
 # ---------------------------------------------------------------- book model
 chapters = []          # (meta, quests)
@@ -90,8 +113,10 @@ lang = {}              # translation key -> str or list
 all_quests = {}        # key -> (chapter filename, quest dict)
 order = [0]
 
-def quest(key, x, y, title, subtitle, desc, tasks, deps=(), rewards=(), shape=None, size=None, optional=False):
+def quest(key, x, y, title, subtitle, desc, tasks, deps=(), rewards=(), shape=None, size=None, optional=False, xp=None):
     if key in all_quests: raise SystemExit('duplicate quest key: ' + key)
+    rewards = [r_xp(xp if xp is not None else XP[0] * (4 if shape == 'gear' else 1))] + [
+        x for r in rewards for x in (r if isinstance(r, list) else [r])]
     q = {'id': qid(key), 'x': D(x), 'y': D(y), 'dependencies': [qid(d) for d in deps]}
     if shape: q['shape'] = shape
     if size: q['size'] = D(size)
@@ -99,6 +124,7 @@ def quest(key, x, y, title, subtitle, desc, tasks, deps=(), rewards=(), shape=No
     q['tasks'] = [dict({'id': qid('%s/t%d' % (key, i))}, **t) for i, t in enumerate(tasks)]
     q['rewards'] = [dict({'id': qid('%s/r%d' % (key, i))}, **r) for i, r in enumerate(rewards)]
     q['_key'], q['_deps'] = key, list(deps)
+    q['_lore'] = shape in ('gear', 'heart') or tasks == [check()] or optional
     lang['quest.%s.title' % q['id']] = title
     if subtitle: lang['quest.%s.quest_subtitle' % q['id']] = subtitle
     if desc: lang['quest.%s.quest_desc' % q['id']] = list(desc)
@@ -120,6 +146,24 @@ def write_chapter(key, filename, title, icon, subtitle=None):
 for part in ('quests_early.py', 'quests_late.py', 'quests_mods.py'):
     exec(open(os.path.join(HERE, part)).read())
 
+# ---------------------------------------------------------------- icons
+# Quests without an item task would show FTB's default icons (a game controller for stage tasks, a picture for
+# observation). Give them a pack item instead.
+ICONS = {
+    'wake': 'minecraft:redstone_lamp', 'manual': 'minecraft:book', 'locker': 'minecraft:chest',
+    'collector': W('flux_conduit'), 'power': 'minecraft:lantern', 'let_it_run': 'create:hand_crank',
+    'crust': W('forged_stone'), 'forge_ready': W('crust_charge'), 'forge1': W('forged_stone'),
+    'flow': 'minecraft:water_bucket', 'forge2_cycle': W('flow_charge'), 'forge2': 'minecraft:water_bucket',
+    'air': 'minecraft:feather', 'coolant': W('cold_vapor_bucket'), 'forge3_cycle': W('air_charge'), 'forge3': 'minecraft:feather',
+    'life': 'minecraft:moss_block', 'forge4_cycle': W('life_charge'), 'forge4': 'minecraft:moss_block',
+    'genesis': 'minecraft:nether_star', 'forge5_cycle': W('genesis_charge'), 'forge5': 'minecraft:nether_star',
+    'look': 'minecraft:spyglass', 'upkeep': 'minecraft:grass_block', 'sys': 'functionalstorage:oak_1',
+    'decor': 'create:copycat_panel', 'shelf_go': W('rift_key_shelf'),
+}
+for k, q in all_quests.items():
+    if k in ICONS: q['icon'] = {'count': 1, 'id': ICONS[k]}
+    elif not any(t['type'] == 'item' for t in q['tasks']): print('WARN %s has no item task and no icon' % k)
+
 # ---------------------------------------------------------------- checks
 errors = []
 def err(m): errors.append(m)
@@ -134,6 +178,12 @@ for k, q in all_quests.items():
             err('%s: machine task without component matching' % k)
     for r in q['rewards']:
         if r['type'] not in REWARD_TYPES: err('%s: reward type %s' % (k, r['type']))
+        if r['type'] == 'item':
+            rid = r['item']['id']
+            if rid in FORBIDDEN_REWARDS or 'creative' in rid: err('%s: %s may not be a reward' % (k, rid))
+            if r['count'] > MAX_REWARD_STACK: err('%s: reward of %d %s is too big' % (k, r['count'], rid))
+    if not [r for r in q['rewards'] if r['type'] == 'item'] and not q.get('_lore'):
+        err('%s gives no item reward (add one, or mark it lore=True)' % k)
 ids = {}
 for meta, qs in chapters:
     for o in [meta] + qs + [x for q in qs for x in q['tasks'] + q['rewards']]:
@@ -179,11 +229,16 @@ for q in all_quests.values():
         if t['type'] == 'item': task_items.add(t['item']['id'])
     for r in q['rewards']:
         if r['type'] == 'item': task_items.add(r['item']['id'])
-icon_items = {m['icon']['id'] for m, _ in chapters}
+icon_items = {m['icon']['id'] for m, _ in chapters} | set(ICONS.values())
 # Parts added by the station rebuild (multiblock machines); not in older registry dumps.
 PENDING = {W('machine_frame'), W('flux_conduit'), W('grow_lamp'), W('forge_pylon')}
 # Craftable once PR 10 (levitite compacting recipe) merges.
 PENDING |= {'aeronautics:levitite'}
+# Expandable platform (PR 13), newer than the registry dumps.
+PENDING |= {W('deck_layer'), W('station_plating'), W('void_grating')}
+# Station add-ons (station thread, branch claude/project-thread-rhoyn4).
+PENDING |= {'createdeco:industrial_iron_catwalk', 'createdeco:industrial_iron_catwalk_stairs',
+            'createdeco:yellow_industrial_iron_lamp', 'escalated:metal_walkway_steps', 'create_hypertube:hypertube'}
 def load(path): return {l.strip() for l in open(path, encoding='utf-8', errors='replace') if l.strip()}
 if ITEMS_FILE:
     reg = load(ITEMS_FILE)
