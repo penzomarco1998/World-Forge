@@ -1,5 +1,5 @@
 # World Forge: Create tuned for the early game (Marco 2026-12-10: Create stronger, more SU early, cranking
-# costs no hunger). NeoForge copies this file into every NEW world's serverconfig/ and fills in every key
+# costs no hunger). NeoForge 1.21 reads server configs from config/ (a world's serverconfig/ can override) and fills in every key
 # not listed here with Create's default. Free power stays hand-crank only (no water wheels, windmills or
 # steam engines craftable); the crank is 4x stronger, the Flux Turbine (KubeJS) twice as strong, and the
 # core processing machines draw half the stress.

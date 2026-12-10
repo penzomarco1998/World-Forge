@@ -174,7 +174,8 @@
 	quest.1ABC0C13C4EE0950.title: "Seed Vault Outpost"
 	quest.1D2F0D88DA57F423.quest_desc: [
 		"The &5Flux Turbine&r is a single block: 4 Flux Coils, 2 Inert Matter, 2 shafts and an andesite casing."
-		"Put it in the &3FLOW&r bay and pipe Flux to it, or simply place it against a Collector."
+		"Put it in the &3FLOW&r bay and pipe Flux to it, or simply place it against a Collector. A Collector fills its"
+		"neighbours one after another, so a Condenser on the same Collector drinks first until its tank is full."
 		""
 		"It burns &e25 mB of Flux per second&r to make &e64 RPM (2048 SU)&r."
 		"Every mB you burn is a mB you do not build with. That trade-off follows you for the whole pack."
@@ -322,7 +323,7 @@
 	quest.2C41219107E71CE6.quest_subtitle: "Station log, entry 1"
 	quest.2C41219107E71CE6.title: "Operator, Wake Up"
 	quest.2CA38EE296561418.quest_desc: [
-		"Every 30 s: &716 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge&r, &32 B Water, 400 mB Magma, 600 mB Breath&r"
+		"Every 30 s: &720 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge&r, &32 B Water, 400 mB Magma, 600 mB Breath&r"
 		"and &b1 fresh Air Charge&r, 64 RPM. &e30 cycles&r (15 minutes). When it holds, the sky opens."
 	]
 	quest.2CA38EE296561418.quest_subtitle: "Sustain it"
@@ -628,7 +629,7 @@
 	quest.52A5F6421F646F81.quest_subtitle: "Exactly one crushing step"
 	quest.52A5F6421F646F81.title: "The One Crusher"
 	quest.546CB4DB608A0931.quest_desc: [
-		"Every 30 s: &716 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge, 4 Living Soil, 8 Biomass, 1 Resonant Crystal&r,"
+		"Every 30 s: &722 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge, 4 Living Soil, 8 Biomass, 1 Resonant Crystal&r,"
 		"&32 B Water, 400 mB Magma, 600 mB Breath&r and &a1 fresh Life Charge&r, 64 RPM. &e30 cycles&r (15 minutes)."
 		"When it holds, green spreads over the rock."
 	]

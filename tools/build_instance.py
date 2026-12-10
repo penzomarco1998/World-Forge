@@ -28,7 +28,7 @@ ENV = {'both': {'client': 'required', 'server': 'required'},
 SIDES = {'both': ('client', 'server'), 'client': ('client',), 'server': ('server',)}
 
 def overrides(z, prefix):
-    for sub in ('config', 'defaultconfigs', 'kubejs'):
+    for sub in ('config', 'kubejs'):
         for root, _, names in os.walk(os.path.join(OVERRIDES, sub)):
             for n in names:
                 p = os.path.join(root, n)
@@ -72,7 +72,7 @@ def main(out):
         d = os.path.join(out, name)
         shutil.rmtree(d, ignore_errors=True)
         shutil.copytree(os.path.join(mods, side), os.path.join(d, 'mods'))
-        for sub in ('config', 'defaultconfigs', 'kubejs'):
+        for sub in ('config', 'kubejs'):
             shutil.copytree(os.path.join(OVERRIDES, sub), os.path.join(d, sub))
     report = ['%-6s %-34s %s' % (e['side'], e['slug'], e['version']) for e in lock['mods']]
     report += ['local  %s' % l['file'] for l in lock['local']]
