@@ -3,7 +3,7 @@
 const GT_Screenshot = Java.loadClass('net.minecraft.client.Screenshot')
 const GT_Hand = Java.loadClass('net.minecraft.world.InteractionHand')
 const GT_N = 27
-let gtLast = null, gtStep = -1, gtShots = 0, gtTick = 0
+let gtLast = null, gtStep = -1, gtShots = 0, gtTick = 0, gtSkips = 0
 ClientEvents.tick(e => {
   let mc = Client
   if (!mc.player) return
@@ -21,12 +21,12 @@ ClientEvents.tick(e => {
       if (hit && String(hit.getType()) == 'BLOCK') mc.gameMode.useItemOn(mc.player, GT_Hand.MAIN_HAND, hit)
     }
     if (gtStep == 70) {
-      if (!mc.screen) { console.info('[GUITEST] no screen, skipped'); gtStep = -1; return }
+      if (!mc.screen) { console.info('[GUITEST] no screen, skipped'); gtSkips++; gtStep = -1; return }
       let k = gtShots++
       console.info('[GUITEST] screen ' + k + ' = ' + mc.screen.getTitle().getString())
       GT_Screenshot.grab(mc.gameDirectory, 'guitest_' + k + '.png', mc.getMainRenderTarget(), m => console.info('[GUITEST] shot ' + k))
     }
     if (gtStep == 85) { if (mc.screen) mc.screen.onClose(); gtStep = -1; if (gtShots >= GT_N) gtStep = -1000 }
   } catch (err) { console.info('[GUITEST] error ' + err); gtStep = -1 }
-  if (gtShots >= GT_N && !mc.screen) { gtShots = -999; console.info('[GUITEST] all shots done'); mc.stop() }
+  if (gtShots >= 0 && gtShots + gtSkips >= GT_N && !mc.screen) { gtShots = -999; console.info('[GUITEST] all shots done'); mc.stop() }
 })

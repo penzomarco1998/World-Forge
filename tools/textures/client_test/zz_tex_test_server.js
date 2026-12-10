@@ -4,8 +4,11 @@ const TT_BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 const SMALL = ['void_collector', 'flux_condenser', 'flux_turbine', 'strata_press', 'cultivation_planter', 'hydroponic_bed_wheat', 'condensation_tap']
 function texLog(m) { console.info('[TEXTEST] ' + m) }
 // withController=false: plain parts only (no controller, so the structure check can't form it: the "before" row)
+// Single-block machines (Flux Condenser/Turbine since PR 14) have no shape: just place the machine in both rows.
+function isMb(mid) { return !!global.WF_MULTIBLOCKS[mid] }
 function buildMb(server, level, x, y, z, mid, withController) {
-  for (let c of global.WF_MULTIBLOCKS[mid].cells)
+  if (!isMb(mid)) withController = true
+  else for (let c of global.WF_MULTIBLOCKS[mid].cells)
     level.getBlock(x + c[0], y + c[1], z + c[2]).set(global.WF_MB_PARTS[c[3]].block)
   if (withController) server.runCommandSilent(`setblock ${x} ${y} ${z} custommachinery:custom_machine_block{machineID:"worldforge:${mid}"}`)
 }
@@ -20,13 +23,14 @@ const WFTexTest = {
         SMALL.forEach((mid, i) => {
           let x = X0 + i * 9
           buildMb(server, level, x, 101, row[0], mid, row[1])
-          if (row[1]) global.WFFormed.form(level, new TT_BlockPos(x, 101, row[0]), i == 2 ? 'east' : 'north', 'worldforge:' + mid)
+          if (row[1] && isMb(mid)) global.WFFormed.form(level, new TT_BlockPos(x, 101, row[0]), i == 2 ? 'east' : 'north', 'worldforge:' + mid)
         })
         buildMb(server, level, X0 + 70, 101, row[0] + 2, 'forge_core', row[1])
         if (row[1]) global.WFFormed.form(level, new TT_BlockPos(X0 + 70, 101, row[0] + 2), 'north', 'worldforge:forge_core')
       }
       // report formed states
       SMALL.concat(['forge_core']).forEach((mid, i) => {
+        if (!isMb(mid)) return
         let x = mid == 'forge_core' ? X0 + 70 : X0 + i * 9, z = mid == 'forge_core' ? 522 : 520
         let n = 0
         for (let c of global.WF_MULTIBLOCKS[mid].cells) if (String(level.getBlock(x + c[0], 101 + c[1], z + c[2]).id).startsWith('worldforge:formed_')) n++
@@ -62,7 +66,7 @@ const WFTexTest = {
       [X0 + 13.5, 106, 512, 0, 30]][k]
     if (k == 8) {
       let level = server.overworld()
-      global.WFFormed.unform(level, new TT_BlockPos(X0 + 18, 101, 520), 'flux_turbine', null)
+      if (isMb('flux_turbine')) global.WFFormed.unform(level, new TT_BlockPos(X0 + 18, 101, 520), 'flux_turbine', null)
       global.WFFormed.unform(level, new TT_BlockPos(X0, 101, 520), 'void_collector', null)
       texLog('unform done')
     }
