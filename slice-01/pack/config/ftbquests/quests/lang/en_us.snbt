@@ -570,6 +570,17 @@
 	]
 	quest.4C9A475CF2069E6C.quest_subtitle: "Glass, Breath, lightning"
 	quest.4C9A475CF2069E6C.title: "Air Charge"
+	quest.4CB40192E1D31D37.quest_desc: [
+		"The station deck ends where the builders stopped. Past the railing there is only void, and you can build on it."
+		""
+		"&7Station Plating&r is pressed from Forged Stone: 4 Forged Stone in a square make 4 by hand,"
+		"a &6Mechanical Press&r makes 2 from each one. Every deck block is stone the Forge did not get, so grow on purpose."
+		""
+		"The &eDeck Layer&r lays it for you. Right-click the side of an edge block: a 3-wide pier, up to 8 blocks out."
+		"Sneak for a 5x5 pad. Click the top of an edge block to lay the way you are looking."
+	]
+	quest.4CB40192E1D31D37.quest_subtitle: "The station is only the start"
+	quest.4CB40192E1D31D37.title: "Room to Grow"
 	quest.4D9090E210AFA11D.quest_desc: [
 		"Run the tower until every fraction flows, and bottle one bucket of each."
 		"Magma is lava. Water is real water. Neither comes back for free: there are no infinite sources here,"
@@ -633,6 +644,14 @@
 	]
 	quest.55B4A14C834ECB5A.quest_subtitle: "Every machine is a structure"
 	quest.55B4A14C834ECB5A.title: "Machine Frames"
+	quest.56348CD300C41D5E.quest_desc: [
+		"Solid deck under a Collector steals its exposure. &7Void Grating&r does not: Collectors and Vanes treat it as open void."
+		"4 Station Plating around a Flux Coil make 4 Grating. Hold Grating in your off-hand and the Deck Layer lays it instead."
+		""
+		"Piers of Grating out to Collector pads keep every pad at full exposure."
+	]
+	quest.56348CD300C41D5E.quest_subtitle: "Floor the void can see through"
+	quest.56348CD300C41D5E.title: "Walkways Over Nothing"
 	quest.5637580D6BD20B99.quest_desc: [
 		"A &6Computer&r (CC: Tweaked) reads tanks and inventories over wired modems."
 		"Write a script that shows your Water, Magma and Lode rates on a &6Monitor&r: Forge stages are rates, not piles."

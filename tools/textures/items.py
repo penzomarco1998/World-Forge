@@ -553,6 +553,30 @@ def crystal_cluster(rname):
 def genesis_charge():
     return charge('genesis', cap='brass', sparkle=True)
 
+def deck_layer():
+    rows = [
+        '................',
+        '.......PPPPPPP..',
+        '......PPPPPPPP..',
+        '.....PPPPPPPPP..',
+        '.....PPPPPPPPP..',
+        '.....PPPPPPPPP..',
+        '.....BBBBBBBBB..',
+        '.......BVVB.....',
+        '......III.......',
+        '.....III........',
+        '....III.........',
+        '...WWW..........',
+        '..WWW...........',
+        '.WWW............',
+        '.WW.............',
+        '................',
+    ]
+    leg = {'P': ('steel_l', 2, 'a'), 'B': ('brass', 3, 'a'), 'V': ('void', 3, 'g'), 'I': ('iron', 2, 'a'), 'W': ('wood', 2, 'a')}
+    img = finish(sp(rows, leg))
+    put(img, [(7, 2), (8, 2), (9, 2)], P['steel_l'][4])
+    return img
+
 ITEMS = {
     'void_mote': void_mote,
     'inert_matter': inert_matter,
@@ -579,6 +603,7 @@ ITEMS = {
     'life_charge': lambda: charge('life'),
     'genesis_charge': genesis_charge,
     'charge_mold': charge_mold,
+    'deck_layer': deck_layer,
     'specimen_arachnid': lambda: specimen('arachnid'),
     'specimen_bovine': lambda: specimen('bovine'),
     'specimen_gelatinous': lambda: specimen('gelatinous'),
