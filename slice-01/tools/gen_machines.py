@@ -117,12 +117,14 @@ machine('forge_core', 'Forge Core', 'minecraft:beacon',
 
 for crop, name in [('wheat', 'Wheat'), ('carrot', 'Carrot'), ('potato', 'Potato')]:
     machine('hydroponic_bed_' + crop, 'Hydroponic Bed (%s)' % name, 'minecraft:moss_block',
-            ["Station life support. Slow. Cannot be rebuilt."],
-            [slot('out', 'output', 120, 35)])
+            ["Station life support. Slow. Cannot be rebuilt.",
+             "Pushes its harvest into a barrel, chest or funnel placed against it."],
+            [slot('out', 'output', 120, 35, auto=True)])
 
 machine('station_planter', 'Station Planter', 'minecraft:rooted_dirt',
-        ["Grows a little wood for the operator. Slow. Cannot be rebuilt."],
-        [slot('out', 'output', 120, 35)])
+        ["Grows a little wood for the operator. Slow. Cannot be rebuilt.",
+         "Pushes its logs into a barrel, chest or funnel placed against it."],
+        [slot('out', 'output', 120, 35, auto=True)])
 
 machine('condensation_tap', 'Condensation Tap', 'minecraft:cauldron',
         ["Condenses station humidity. 600 mB per minute. Cannot be rebuilt.",
