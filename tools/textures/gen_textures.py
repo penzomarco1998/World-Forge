@@ -44,7 +44,7 @@ def main():
         models = []
         for i in range(n):
             name = blk if i == 0 else f'{blk}_{i}'
-            if i:
+            if True:   # write the base model too, not relying on KubeJS' generated one
                 jdump({'parent': 'minecraft:block/cube_all', 'textures': {'all': f'worldforge:block/{name}'}},
                       f'models/block/{name}.json')
             for rot in (0, 90, 180, 270):
