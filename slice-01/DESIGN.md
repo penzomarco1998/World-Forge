@@ -81,7 +81,7 @@ Top-down map, generated from the structure file by `tools/preview_station.py` (n
 =                                       #                                       = . . . . .
 * = = = = = = = = = = = = = = = = = = = * = = = = = = = = = = = = = = = = = = = * . . . . .
 ```
-Legend: `#` trim (edge + walkways), blank = plating, `=` railing, `*` station light (unlit), `d` Forge dais, `O` Forge Core, `p` pylon / `o` Flux Conduit / `f` Machine Frame / `l` Grow Lamp (multiblock parts, topmost shown), `b` AIR bay (offline), `!` signs, `C` seed Collector (pad A), `x` hand crank on the Flux Condenser, `H` Hydroponic Beds, `P` Station Planter, `W` Condensation Tap, `s` barrels, `T` lectern, `w` crafting table, `c` Operator Locker, `@` spawn (facing north, toward the Core). Corner and mid-edge pylons are 5 high with a light on top.
+Legend: `#` trim (edge + walkways), blank = plating, `=` railing, `*` station light (unlit), `d` Forge dais, `O` Forge Core, `p` pylon / `o` Flux Conduit / `f` Machine Frame / `l` Grow Lamp (multiblock parts, topmost shown), `b` AIR bay (offline), `!` signs, `C` seed Collector (pad A), `x` hand crank on the Flux Condenser, `H` Hydroponic Beds, `P` Station Planter, `W` Condensation Tap, `s` barrels, `T` lectern, `w` crafting table, `c` Operator Locker, `@` spawn (facing north, toward the Core; moved to z 31 in front of the Operator Quarters on 2026-12-10, map above is older). Corner and mid-edge pylons are 5 high with a light on top.
 
 | Multiblock | Shape (around the controller) | Parts | At start |
 |---|---|---|---|
@@ -92,6 +92,14 @@ Legend: `#` trim (edge + walkways), blank = plating, `=` railing, `*` station li
 | Hydroponic Bed ×3, Station Planter, Condensation Tap | 3×3 frame base + lamps / frames / conduits | see multiblocks.py | built, running (no controller recipe) |
 
 Part recipes (Stage 0-makeable): Machine Frame ×4 = 4 Inert Matter + 1 Andesite Alloy; Flux Conduit ×4 = 4 Inert Matter + 1 Flux Coil; Grow Lamp = 4 Void Motes + 1 Forged Stone; Forge Pylon = Forged Stone / Flux Conduit / Forged Stone.
+
+**Station look and comfort (2026-12-10, Marco: "make the station better").** Built from Create, Create Deco and the shell blocks, no new block ids (`tools/build_station.py`):
+- **Hull**: a stepped keel of 6 layers under the deck (Create Deco industrial iron hull, station-trim bands with a station light every 4, a 3x3 keel light). The template's deck is at template y 6 and `templates.json5` offsets it by -6, so the deck stays at the island height and all deck-relative coordinates are unchanged. Terrain never reaches it (reserved radius 36).
+- **Forge arch**: metal girder posts at the dais corners and a trim ring at y 7 with station lights; nothing hangs over the Core.
+- **Operator Quarters** (x13-27, z33-39): industrial iron cabin with windows, door and lit cage lamps; inside a storage wall (8 barrels), lectern, crafting table, Operator Locker, a Create toolbox and a bed. The **Observation Deck** on its roof (catwalk stairs on the west side) is where the ending is watched from. Spawn moved to (20, 1, 31), in front of the cabin, facing the Core.
+- **Bins**: Mote Bin against the Condenser; Wheat/Carrot/Potato Bins against the Beds and a Log Bin against the Station Planter, which now auto-output like the Collector; a Water Reserve tank on the Condensation Tap. No more emptying machine GUIs by hand.
+- Collector pads: catwalk gangways, girder struts down to a light. Pad A still has ~133 open blocks (50 mB/s band needs 110).
+- `function worldforge:station/lights_on` switches every light (deck, arch, roof, hull, keel) in two fills.
 
 **Working at start**
 - **Seed Collector** on pad A, two blocks off the deck: open void on every side (~134 open blocks in its band, 50 mB/s).

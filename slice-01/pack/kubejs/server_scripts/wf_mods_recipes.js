@@ -143,6 +143,19 @@ ServerEvents.recipes(event => {
   event.replaceInput({ output: 'functionalstorage:storage_controller' }, 'minecraft:quartz_block', WF('flux_coil'))
   event.replaceInput({ output: 'functionalstorage:configuration_tool' }, 'minecraft:emerald', 'minecraft:lapis_lazuli')
 
+  // ================================================================ Station add-ons (2026-12-10: the station rebuild)
+  // Create Deco (hull, catwalks, cage lamps, sheet metal, windows, doors), Create: Escalated (walkway steps, iron =
+  // Stage I) and Create: Hypertubes (brass + glass panes, precision mechanism = Stage II) keep their own recipes:
+  // every input already comes out of the web. Prismatic Shine glass casings are glass + alloy/copper/brass (Stage II
+  // glass). Its illumination casings wanted prismarine (no route in the void): the glow is void violet, so they take
+  // a Void Mote instead.
+  ;['andesite', 'copper', 'brass', 'train'].forEach(m => {
+    event.remove({ id: 'createprism:item_application/' + m + '_illumination_casing' })
+    event.custom({ type: 'create:item_application',
+      ingredients: [{ item: 'createprism:' + m + '_clear_glass_casing' }, { item: WF('void_mote') }],
+      results: [{ id: 'createprism:' + m + '_illumination_casing' }] })
+  })
+
   // ================================================================ Advanced Peripherals: no chunk loading outside Rift Links
   event.remove({ output: 'advancedperipherals:chunk_controller' })
 })

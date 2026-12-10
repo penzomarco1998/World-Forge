@@ -9,10 +9,11 @@
 
   "netherSpreads": [],
 
-  // Direction key = facing on spawn: the player faces north, toward the Forge Core.
+  // Direction key = facing on spawn: the player faces north, toward the Forge Core, with the Operator
+  // Quarters behind. Template coords: the deck is at template y 6 (the hull hangs below it).
   "spawnPointReferences": {
     "world_forge_station": {
-      "north": [ [ 20, 1, 35 ] ],
+      "north": [ [ 20, 7, 31 ] ],
       "south": [],
       "east": [],
       "west": []
@@ -36,7 +37,8 @@
       "spawns": "world_forge_station",
       "surroundingBlocks": "world_forge_station",
       "spreads": "world_forge_station",
-      "offset": [ 0, 0, 0 ]
+      // -6: the hull under the deck; keeps the deck (and so every deck-relative position) at the island height
+      "offset": [ 0, -6, 0 ]
     }
   ]
 }

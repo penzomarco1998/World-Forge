@@ -7,13 +7,23 @@
     }
   },
   "tooltips": [
-    "Grows a little wood for the operator. Slow. Cannot be rebuilt."
+    "Grows a little wood for the operator. Slow. Cannot be rebuilt.",
+    "Pushes its logs into a barrel, chest or funnel placed against it."
   ],
   "components": [
     {
       "type": "custommachinery:item",
       "id": "out",
-      "mode": "output"
+      "mode": "output",
+      "config": {
+        "front": "output",
+        "back": "output",
+        "left": "output",
+        "right": "output",
+        "top": "output",
+        "bottom": "output",
+        "output": true
+      }
     }
   ],
   "gui": [
