@@ -29,9 +29,13 @@ ServerEvents.tick(e => {
   if (stT < 0) return
   let t = ++stT, server = e.server
   try {
+    if (t == 80) {
+      let O = stO(server), p = server.getPlayerList().getPlayers()[0]
+      if (p) stLog('spawned at ' + Math.floor(p.x) + ',' + Math.floor(p.y) + ',' + Math.floor(p.z) + ' deck-relative ' + (Math.floor(p.x) - O[0]) + ',' + (Math.floor(p.y) - O[1]) + ',' + (Math.floor(p.z) - O[2]) + ' (expected 20,1,31)')
+    }
     if (t == 100) { server.runCommandSilent('gamemode spectator WFTest'); server.runCommandSilent('time set 6000'); server.runCommandSilent('gamerule doDaylightCycle false') }
-    if (t >= 200 && (t - 200) % 140 == 0) {
-      let k = (t - 200) / 140
+    if (t >= 400 && (t - 400) % 140 == 0) {
+      let k = (t - 400) / 140
       if (k >= ST_VIEWS.length) return
       if (k == 8) { server.runCommandSilent('time set 18000'); server.runCommandSilent('function worldforge:station/lights_on') }
       let v = ST_VIEWS[k], O = stO(server)
