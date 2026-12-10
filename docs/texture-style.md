@@ -17,12 +17,23 @@ says that in three layers:
 Each Forge stage has a signature hue, used on its Charges, keys and machines:
 Crust amber, Flow teal-blue, Air pale sky, Life green, Genesis gold. Resonant materials are teal.
 
-## Rules
+## Rules (Forgeworks v2, 2026-12-10)
 
-- 5-tone ramps per material (`tools/textures/pixel.py`, `P`), light from the top-left.
-- Items: a shaded silhouette with a 1 px outline in the darkened touching colour. No pure black.
-- Blocks: low-contrast noise base, then a few crisp details (bevel, rivets, seams). Terrain blocks stay
-  quiet so the ending's world reads as natural.
+- 5-tone ramps per material (`tools/textures/pixel.py`, `P`), light from the top-left. Every ramp is
+  **hue-shifted** once (`hue_shift`): shadows drift toward cool blue-violet, highlights toward warm yellow, so the
+  whole pack shares one light. Never darken with black.
+- Painting toolkit: `tools/textures/paint.py`. Smooth surfaces are soft quantised gradients (`surface`,
+  `tone_mix`), not random noise; raised parts get a highlight/shadow rim (`rim`, `recess`) and cast a 1px cool
+  occlusion shadow down-right (`shade`, `bolt`); wear is a few deliberate scratches; glows bloom onto neighbours
+  (`glow`); glass gets reflection streaks (`glass`).
+- Natural blocks use Voronoi slabs (`stone`): one flat tone per slab, a thin dark crack on its bottom/right, a light
+  lip on top. Leaves are small lit leaf clusters over a dark canopy (`leaves`). Terrain stays quiet so the ending's
+  world reads as natural.
+- Items: drawn shapes, then `polish`: a height field from the silhouette gives every sprite volume toward the
+  top-left light, and a selective outline (lighter on the lit side, darkest bottom/right, never black).
+- Machines: a shared frame (light-steel bevel, recessed panel, brass corner bolts) and a window whose shape tells
+  the family: porthole (Flux/void machines), glass tank (growing things), louvred grille (air), furnace hatch
+  (heat). Running fronts light the motif, bloom, and turn on the status lamp in the top frame.
 - Families share a shape and swap the palette: lodes, Culture Slides, Charges, Rift Keys, Tuners,
   Specimen Templates. One look per family, so players learn the family at a glance.
 - Machines: shared casing (side, top with a Create-style shaft collar, bottom) and a front "screen" with
