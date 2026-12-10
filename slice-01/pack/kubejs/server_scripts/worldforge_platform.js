@@ -74,7 +74,10 @@ BlockEvents.rightClicked(event => {
   let player = event.player, level = event.level, b = event.block
   let face = String(event.facing).toLowerCase()
   let dir = face
-  if (face == 'up' || face == 'down') dir = String(player.getDirection()).toLowerCase() // top face: lay the way you look
+  if (face == 'up' || face == 'down') { // top face: lay the way the player looks (yaw 0 = south, 90 = west)
+    let q = Math.floor(((player.yaw % 360) + 360 + 45) / 90) % 4
+    dir = ['south', 'west', 'north', 'east'][q]
+  }
   let step = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] }[dir]
   let msg = null, laid = 0
   if (!step) msg = Text.red('Aim at the edge of the deck')
