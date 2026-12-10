@@ -38,8 +38,8 @@ def slot(output=False):
         rim(c, 'brass', 0, 0, 18, 18, hi=1, lo=3, mid=2)
         rim(c, 'steel', 1, 1, 17, 17, hi=0, lo=2, mid=1)
     else:
-        rim(c, 'steel', 0, 0, 18, 18, hi=0, lo=3, mid=1)
-        for x in range(1, 17): shade(c, x, 1, 0.8)
+        rim(c, 'steel', 0, 0, 18, 18, hi=0, lo=4, mid=2)       # vanilla-style: dark top/left, light bottom/right
+        for x in range(1, 17): c.set(x, 1, S[0])
     return c.img
 
 

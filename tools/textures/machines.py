@@ -9,14 +9,14 @@ from handmade import draw, legend
 # Light-steel frame with brass corner bolts around a recessed station-steel panel, like Create's casings frame
 # their centre. Recess: shadow on the top/left inner edge, light on the bottom/right inner edge.
 def _casing(panel):
-    rows = ['tr' + 'd' * 12 + 'tr',
-            'rp' + 'c' * 12 + 'rp',
+    rows = ['t' + 'd' * 14 + 'r',
+            'd' + 'c' * 14 + 'a',
             'dc' + '0' * 12 + 'ba']
     for r in panel:
         rows.append('dc0' + r + '3ba')
     rows += ['dc' + '0' + '3' * 11 + 'ba',
-             'tr' + 'b' * 12 + 'tr',
-             'rp' + 'a' * 12 + 'rp']
+             'd' + 'b' * 14 + 'a',
+             'r' + 'a' * 14 + 'p']
     return rows
 
 SIDE_PANEL = ['2222222222', '1000000001', '2333333332', '2222222222', '1000000001', '2333333332',
@@ -26,7 +26,18 @@ TOP_PANEL = ['2222222222', '222tssr222', '22tq00rq22', '2tq0FG0rq2', '2s0FHHG0q2
 BOTTOM_PANEL = ['2222222222', '2312222312', '2112222112', '2222222222', '2222222222', '2222222222',
                 '2222222222', '2312222312', '2112222112', '2222222222']
 
-def casing_side(): return draw(_casing(SIDE_PANEL))
+# side panels per window family, so a row of different machines does not read as one grid
+SIDE_PANELS = {
+    'grille': SIDE_PANEL,                                                         # louvred vents
+    'port':   ['2222222222', '2222222222', '222tssr222', '22tq00rq22', '22s0xx0q22',
+               '22s0xx0q22', '22rq00qp22', '222rqqp222', '2222222222', '2222222222'],  # Flux pipe stub
+    'screen': ['2222222222', '2000000002', '20FFGFFG32', '20FGFFGF32', '2033333332',
+               '2222222222', '2000000002', '20FFGFFG32', '20FGFFGF32', '2033333332'],  # two glass slits
+    'hatch':  ['2222222222', '2121212122', '2131313132', '2131313132', '2131313132',
+               '2131313132', '2131313132', '2131313132', '2333333332', '2222222222'],  # heat fins
+}
+def casing_side(family='grille'):
+    return draw(_casing(SIDE_PANELS[family]), m2='glass')
 def casing_top(): return draw(_casing(TOP_PANEL), m2='wood')
 def casing_bottom(): return draw(_casing(BOTTOM_PANEL))
 

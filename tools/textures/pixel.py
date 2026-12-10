@@ -54,6 +54,7 @@ P = {
     'leaf':    ramp('#12300f', '#1e4c18', '#2f6e24', '#47963a', '#78c25c'),
     'petri':   ramp('#3a3530', '#5a524a', '#7f766a', '#a49a8a', '#c8bfae'),
     'shelf':   ramp('#0c2226', '#163a40', '#22565c', '#33747a', '#58a0a0'),
+    'deck':    ramp('#2e2c2c', '#4a4644', '#68625c', '#88827a', '#aea89e'),   # warm deck grey (sits by Create andesite)
 }
 
 # ---------------------------------------------------------------- v2: hue-shifted ramps
@@ -84,7 +85,7 @@ def hue_shift(r, amount=0.22, keep=()):
 for _k in list(P):
     if _k in ('void', 'storm'):     # the glow colours keep their own hue (only one glow colour in the pack)
         continue
-    P[_k] = hue_shift(P[_k], 0.12 if _k in ('steel', 'steel_l', 'glass', 'air') else 0.22)
+    P[_k] = hue_shift(P[_k], 0.12 if _k in ('steel', 'steel_l', 'glass', 'air', 'deck', 'wood', 'petri', 'soil', 'clay') else 0.22)
 
 def mix(c1, c2, t):
     return tuple(int(round(c1[i] * (1 - t) + c2[i] * t)) for i in range(3)) + (255,)

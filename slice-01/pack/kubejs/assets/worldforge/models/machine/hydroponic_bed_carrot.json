@@ -3,7 +3,7 @@
  "textures": {
   "top": "worldforge:block/machine/casing_top",
   "bottom": "worldforge:block/machine/casing_bottom",
-  "side": "worldforge:block/machine/casing_side",
+  "side": "worldforge:block/machine/casing_side_screen",
   "front": "worldforge:block/machine/hydroponic_bed_carrot_front",
   "particle": "worldforge:block/machine/casing_side"
  }

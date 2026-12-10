@@ -567,3 +567,202 @@ def petrified_wood(): return draw(BARK, 'petri')
 def forged_leaves(): return draw(LEAVES, 'leaf')
 def petrified_leaves(): return draw(LEAVES, 'petri')
 def brine_vent(): return draw(BRINE_VENT, 'shelf', 'flow')
+
+# ================================================================ review round (in-game check, 2026-12-10)
+# Deck plating: warm deck grey (A-E 'deck'), no per-block bevel. Three variants + random rotation (blockstate) so a
+# floor never reads as tile. Features differ per variant: a weld seam, a rivet line, scuffs, a dent.
+PLATING_V = [[
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCDCCCCCCCCCCCCC',
+    'CCCBCCCCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+    'DDDDDDDDDDDDDDDD',
+    'BBBBBBBBBBBBBBBB',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCCCDCCCCC',
+    'CDCCCCCCCCCBCCCC',
+    'CBCCCCCCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCDDCCCCCC',
+    'CCCCCCCCCBBCCCCC',
+    'CCCCCCCCCCCCCCCC',
+], [
+    'CCCCCCCCCCCCCDBC',
+    'CCCCCCCCCCCCCDBC',
+    'CCCCCCCCCCCCCDBC',
+    'CCCCCCCCCCCCCDBC',
+    'CCCCCCCCCCCCCEBC',
+    'CCDCCCCCCCCCCBAC',
+    'CCCBCCCCCCCCCDBC',
+    'CCCCCCCCCCCCCDBC',
+    'CCCCCCCCCCCCCDBC',
+    'CCCCCCCCCCCCCEBC',
+    'CCCCCCCCCCCCCBAC',
+    'CCCCCCDDCCCCCDBC',
+    'CCCCCDCCBCCCCDBC',
+    'CCCCCCBBCCCCCDBC',
+    'CCCCCCCCCCCCCEBC',
+    'CCCCCCCCCCCCCBAC',
+], [
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCEBCCCCCCEBCCC',
+    'CCCBACCCCCCBACCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCDCCCCCCCC',
+    'CCCCCCDCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCCCCDCCCC',
+    'CCCEBCCCCCCCBCCC',
+    'CCCBACCCCCCEBCCC',
+    'CCCCCCCCCCCBACCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+]]
+
+def station_plating(v=0): return draw(PLATING_V[v], 'deck')
+
+# Logs: three close wood tones, broken bark lines, one knot (oak_log's approach).
+BARK2 = [
+    'DCCDCCCDCCDCCCDC',
+    'DCCDCCBDCCDCCCDC',
+    'DCCCCCBDCCDCCBDC',
+    'DCBCCCCDCCCCCBCC',
+    'CCBCDCCCCBCCDCCC',
+    'CCBCDCCCCBCCDCCD',
+    'CCCCDCCBCBCCDCCD',
+    'CDCCCCCBCCCCCCCD',
+    'CDCCCBDDBCCDCCBC',
+    'CDCBCDBBADCDCCBC',
+    'CCCBCCDABCCDCCBC',
+    'CCCBCCCCCCCCDCCC',
+    'DCCCCDCCCBCCDCCC',
+    'DCCCCDCCCBCCDCBC',
+    'DCBCCDCCCCCCCCBC',
+    'DCBCCCCCDCCCCCBC',
+]
+
+# Leaves: lit clumps, dark gaps, a few see-through holes (render type cutout).
+LEAVES2 = [
+    'CDDCB.BCDDCBBCDC',
+    'DEDCBBCDEDCBCDED',
+    'CDCBACCDDCBACCDC',
+    'BCBA.BBCCBA.BBCB',
+    'BBCDDCBBB.BCDDCB',
+    'BCDEDCBCDCBDEDCB',
+    'ACCDCBACDEDCDCBA',
+    '.BBCBA.BCDCBCBA.',
+    'CDCBBCDCBCBBBCDC',
+    'DEDCBDEDCBA.CDED',
+    'CDCBACDCBBBCDDCB',
+    'BCBA.BCBACDEDCBA',
+    'BBCDCBBA.BCDCBA.',
+    'BCDEDCBBCDCBBBCD',
+    'ACCDCBACDEDCBCDE',
+    '.BBCBA.BCDCBA.BC',
+]
+
+# Moss: flat, lighter, wide soft clumps (moss_block's approach).
+MOSS2 = [
+    'DDDCCCDDDDCCCDDD',
+    'DEDDCCDDEDDCCDED',
+    'DDDCCBCDDDCCBDDD',
+    'CCCCBBCCCCCBBCCC',
+    'CCDDDCCCCDDDCCCC',
+    'CDDEDDCCDDEDDCCB',
+    'CCDDDCCBCDDDCCBB',
+    'BCCCCCBBCCCCCBBC',
+    'DDCCCDDDCCBCDDDC',
+    'DEDCCDDEDCCDDEDD',
+    'DDDCBCDDDCBCDDDC',
+    'CCCBBCCCCBBCCCCC',
+    'CCDDDCCCDDDCCCCD',
+    'CDDEDDCDDEDDCCDD',
+    'BCDDDCBCDDDCBCDD',
+    'BBCCCBBBCCCBBBCC',
+]
+
+# Scorched rock: quiet dark stone, embers only inside two cracks.
+SCORCHED2 = [
+    'CCCCDCCCCCCCCCCC',
+    'CCCCCCCCCCCBCCCC',
+    'CCBCCCCCCCBACCCC',
+    'CCCCCCCCCBACCCCD',
+    'CCCCCDCCBANCCCCC',
+    'CCCCCCCBAMCCCCCC',
+    'DCCCCCBANCCCCBCC',
+    'CCCCCBAMCCCCCCCC',
+    'CCCCCCBACCCCCCCC',
+    'CCBCCCCCCCCCCDCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCDCCCCCCC',
+    'CCCCCCCCCCBABAAB',
+    'CCDCCCCCCBANMNAC',
+    'ABAACCCCCCBAABCC',
+    'CNAMBCCCCCCCCCCC',
+]
+
+def forged_log(): return draw(BARK2, 'wood')
+def petrified_wood(): return draw(BARK2, 'petri')
+def forged_leaves(): return draw(LEAVES2, 'leaf')
+def petrified_leaves(): return draw([r.replace('.', 'A') for r in LEAVES2], 'petri')
+def forged_moss(): return draw(MOSS2, 'moss')
+def scorched_rock(): return draw(SCORCHED2, 'ash', m3='ember')
+
+# Sea: one hand-drawn tileable water tile; the animation rolls it (2 px right, 1 px down per frame).
+SEA = [
+    'CCCCCCCCCCCCCCCC',
+    'CCCDDDCCCCCCCCCC',
+    'CCDEEDDCCCCCBBCC',
+    'CCCCCCCCCCCBBCCC',
+    'BBCCCCCCCCCCCCCC',
+    'CBBCCCCCCDDCCCCC',
+    'CCCCCCCCDEEDDCCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCCCCCCCCBBC',
+    'CDDCCCCCCCCCBBCC',
+    'DEEDDCCCCCCCCCCC',
+    'CCCCCCCCCCCCCCCC',
+    'CCCCCCBBCCCCCCCC',
+    'CCCCCBBCCCCCDDDC',
+    'CCCCCCCCCCCDEEDD',
+    'CCCCCCCCCCCCCCCC',
+]
+
+def forged_sea_frames(n=8):
+    from PIL import Image
+    base = draw(SEA, 'sea')
+    frames = []
+    for f in range(n):
+        im = Image.new('RGBA', (16, 16))
+        dx, dy = (f * 2) % 16, f % 16
+        for y in range(16):
+            for x in range(16):
+                im.putpixel(((x + dx) % 16, (y + dy) % 16), base.getpixel((x, y)))
+        frames.append(im)
+    return frames_strip(frames)
+
+# Machine frame (multiblock part): framed louvre panel instead of the diagonal brace (no repeating diagonal).
+MACHINE_FRAME2 = [
+    'tsddddddddddddrq',
+    'sdccccccccccccbq',
+    'dc000000000000ba',
+    'dc022222222223ba',
+    'dc010000000013ba',
+    'dc023333333323ba',
+    'dc022222222223ba',
+    'dc010000000013ba',
+    'dc023333333323ba',
+    'dc022222222223ba',
+    'dc010000000013ba',
+    'dc023333333323ba',
+    'dc022222222223ba',
+    'dc033333333333ba',
+    'rbbbbbbbbbbbbbbq',
+    'qaaaaaaaaaaaaaap',
+]
+def machine_frame(): return draw(MACHINE_FRAME2)

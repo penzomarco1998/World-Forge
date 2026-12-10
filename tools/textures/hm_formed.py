@@ -29,9 +29,9 @@ PLAT_SIDE = [
     '1111111111111111',
     '2222222222222222',
     '0000000000000000',
-    'DD11DD11DD11DD11',
-    'C11CC11CC11CC11C',
-    '11CC11CC11CC11CC',
+    'DDDDDDDDDDDDDDDD',
+    'CCCCCCCCCCCCCCCC',
+    'BBBBBBBBBBBBBBBB',
     '3333333333333333',
     '2222222222222222',
     '2243222222224322',
@@ -41,7 +41,7 @@ PLAT_SIDE = [
     '0000000000000000',
 ]
 
-BRASS = [
+BRASS_OLD = [
     'tttttttttttttttq',
     'tssssssssssssssq',
     'tsssssssssssssrq',
@@ -58,6 +58,25 @@ BRASS = [
     'tsrrrrrrrrrrrrrq',
     'trrrrrrrrrrrrrrq',
     'qqqqqqqqqqqqqqqp',
+]
+
+BRASS = [
+    'ttttttttttttttts',
+    'tsssssssssssssrq',
+    'tssssssssssssrrq',
+    'tsssssssssssrrrq',
+    'tsssttsssssrrrrq',
+    'tssssssssssrrrrq',
+    'tsssssssssrrrrrq',
+    'tssssssssrrrrrrq',
+    'tsssssssrrrrrrrq',
+    'tssssssrrrrrrrrq',
+    'tsssssrrrrrrttrq',
+    'tssssrrrrrrrrrrq',
+    'tsssrrrrrrrrrrrq',
+    'tssrrrrrrrrrrrrq',
+    'tsqqqqqqqqqqqqqq',
+    'sqqqqqqqqqqqqqqp',
 ]
 
 POST = [
@@ -212,23 +231,42 @@ HALO = [
     'pppppppppppppppp',
 ]
 
+OBELISK_OLD = [
+    'c1111100z0111110',
+    'c1111100y0111110',
+    'c1111100y0111110',
+    'c1111100y0111110',
+    'ttttttttWtttttts',
+    'qqqqqqqqyqqqqqqp',
+    'c1111100y0111110',
+    'c1111100z0111110',
+    'c1111100y0111110',
+    'c1111100y0111110',
+    'c1111100y0111110',
+    'c1111100z0111110',
+    'ttttttttWtttttts',
+    'qqqqqqqqyqqqqqqp',
+    'c1111100y0111110',
+    'c1111100y0111110',
+]
+
 OBELISK = [
-    'c1111100z0111110',
-    'c1111100y0111110',
-    'c1111100y0111110',
-    'c1111100y0111110',
+    'd2222210z0222221',
+    'd2222210y0222221',
+    'd3333310y0333331',
+    'd2222210y0222221',
     'ttttttttWtttttts',
     'qqqqqqqqyqqqqqqp',
-    'c1111100y0111110',
-    'c1111100z0111110',
-    'c1111100y0111110',
-    'c1111100y0111110',
-    'c1111100y0111110',
-    'c1111100z0111110',
+    'd2222210y0222221',
+    'd2222210z0222221',
+    'd2222210y0222221',
+    'd3333310y0333331',
+    'd2222210y0222221',
+    'd2222210z0222221',
     'ttttttttWtttttts',
     'qqqqqqqqyqqqqqqp',
-    'c1111100y0111110',
-    'c1111100y0111110',
+    'd2222210y0222221',
+    'd2222210y0222221',
 ]
 
 CORE_CAGE = [
@@ -252,21 +290,21 @@ CORE_CAGE = [
 
 # bed: soil rows (A-E soil), water channels (F-J flow), plants (K-O life), crop tips (crop char 'X','Y')
 BED = [
-    '2GHGGHGGHGGHGGH0',
-    '2CCLCCCCLCCCCLC0',
-    '2CLMLCCCLMLCCLM0',
-    '2CXYMCCCXYMCCXY0',
-    '2BCLBCBCCLCBCCL0',
-    '2GGHGGGHGGGHGGG0',
-    '2CCCCLCCCCLCCCC0',
-    '2CCCLMLCCLMLCCC0',
-    '2CCCXYMCCXYMCCC0',
-    '2BCBCLCBCCLCBCB0',
-    '2GHGGGHGGGHGGGH0',
-    '2CLCCCCLCCCCLCC0',
-    '2LMLCCLMLCCLMLC0',
-    '2XYMCCXYMCCXYMC0',
-    '2CLCBCBLCBCBLCB0',
+    '2CCCCCCCCCCCCCC0',
+    '2BBBBBBBBBBBBBB0',
+    '2GHIHGGHIHGGHIH0',
+    '2CCCCCCCCCCCCCC0',
+    '2CXCCXCCXCCXCCC0',
+    '2LMLLMLLMLLMLLC0',
+    '2BLBBLBBLBBLBBB0',
+    '2CCCCCCCCCCCCCC0',
+    '2CCXCCXCCXCCXCC0',
+    '2CLMLLMLLMLLMLL0',
+    '2BBLBBLBBLBBLBB0',
+    '2CCCCCCCCCCCCCC0',
+    '2BBBBBBBBBBBBBB0',
+    '2GHIHGGHIHGGHIH0',
+    '2CCCCCCCCCCCCCC0',
     '2000000000000000',
 ]
 

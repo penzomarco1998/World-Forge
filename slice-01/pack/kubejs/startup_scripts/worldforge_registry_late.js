@@ -78,7 +78,7 @@ StartupEvents.registry('block', event => {
   deco('forged_moss', 'Forged Moss', 'moss')
   deco('forged_stone_deco', 'Weathered Stone')
   deco('forged_log', 'Grown Trunk', 'wood')
-  deco('forged_leaves', 'Grown Canopy', 'grass').notSolid()
+  deco('forged_leaves', 'Grown Canopy', 'grass').notSolid().renderType('cutout')
   deco('forged_sand', 'Forged Shore', 'sand')
 })
 

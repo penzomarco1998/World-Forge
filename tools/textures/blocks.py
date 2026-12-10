@@ -527,9 +527,12 @@ BLOCKS = {
 # versions stay only as helpers (plating() etc. are used by other modules' previews).
 import hm_blocks as _hm
 BLOCKS.update({k: getattr(_hm, k) for k in BLOCKS if hasattr(_hm, k)})
+BLOCKS['station_plating'] = lambda: _hm.station_plating(0)
+BLOCKS['station_plating_1'] = lambda: _hm.station_plating(1)   # random variants, see gen_textures VARIANTS
+BLOCKS['station_plating_2'] = lambda: _hm.station_plating(2)
 BLOCKS['station_light_off'] = lambda: _hm.station_light(False)
 BLOCKS['station_light_on'] = lambda: _hm.station_light(True)
-ANIMATED = {'forged_sea': (forged_sea_frames, 4)}
+ANIMATED = {'forged_sea': (_hm.forged_sea_frames, 5)}
 
 # ---------------------------------------------------------------- fluids (greyscale: KubeJS tints them per fluid)
 FLUIDS = ['void_flux', 'residual_heat', 'brine', 'deep_brine', 'vapor', 'breath', 'cold_vapor', 'spore_acid']
