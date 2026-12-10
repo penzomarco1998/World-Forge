@@ -17,23 +17,25 @@ says that in three layers:
 Each Forge stage has a signature hue, used on its Charges, keys and machines:
 Crust amber, Flow teal-blue, Air pale sky, Life green, Genesis gold. Resonant materials are teal.
 
-## Rules (Forgeworks v2, 2026-12-10)
+## Rules (Forgeworks v3, hand-drawn, 2026-12-10)
 
-- 5-tone ramps per material (`tools/textures/pixel.py`, `P`), light from the top-left. Every ramp is
-  **hue-shifted** once (`hue_shift`): shadows drift toward cool blue-violet, highlights toward warm yellow, so the
-  whole pack shares one light. Never darken with black.
-- Painting toolkit: `tools/textures/paint.py`. Smooth surfaces are soft quantised gradients (`surface`,
-  `tone_mix`), not random noise; raised parts get a highlight/shadow rim (`rim`, `recess`) and cast a 1px cool
-  occlusion shadow down-right (`shade`, `bolt`); wear is a few deliberate scratches; glows bloom onto neighbours
-  (`glow`); glass gets reflection streaks (`glass`).
-- Natural blocks use Voronoi slabs (`stone`): one flat tone per slab, a thin dark crack on its bottom/right, a light
-  lip on top. Leaves are small lit leaf clusters over a dark canopy (`leaves`). Terrain stays quiet so the ending's
-  world reads as natural.
-- Items: drawn shapes, then `polish`: a height field from the silhouette gives every sprite volume toward the
-  top-left light, and a selective outline (lighter on the lit side, darkest bottom/right, never black).
-- Machines: a shared frame (light-steel bevel, recessed panel, brass corner bolts) and a window whose shape tells
-  the family: porthole (Flux/void machines), glass tank (growing things), louvred grille (air), furnace hatch
-  (heat). Running fronts light the motif, bloom, and turn on the status lamp in the top frame.
+Marco's bar: the art must feel made by a person, not generated. So:
+
+- **Every block, machine casing/window and formed-model texture is a hand-authored 16x16 character map**
+  (`tools/textures/hm_blocks.py`, `hm_formed.py`, window templates and casing in `machines.py`; legend and
+  renderer in `handmade.py`). Edit the map, not the PNG. Items are hand-drawn maps too (`items.py`).
+- **Strict palette**: only the 5 tones of each material ramp (`pixel.py` `P`, hue-shifted once: cool violet shadows,
+  warm highlights), plus a white glint on glow cores. No blended colours, no gradients, no noise fills. Helpers that
+  shade (`paint.shade`, `pixel.polish`) step a pixel one tone along its own ramp.
+- **One light**: top-left. Raised edges: light tone on top/left, dark on bottom/right. Recesses the opposite.
+- **Natural blocks** follow vanilla: two or three base tones in irregular hand-placed patches; a dark patch gets a
+  lit pixel on its upper-left edge and the darkest tone only on its lower-right edge. Terrain stays quiet so the
+  ending's world reads as natural.
+- **Items**: drawn maps, then `polish` (edge pixels step one tone toward the light / away from it, and a selective
+  outline from the touching material's own dark tones, never black).
+- **Machines**: shared casing (light-steel frame, brass corner bolts, recessed panel) and a window whose shape tells
+  the family: porthole (Flux/void), glass tank (growing things), louvred grille (air), furnace hatch (heat). The
+  8x8 motif inside is hand-drawn (`machines.ICON`); idle drops its accent two tones, running lights it and the lamp.
 - Families share a shape and swap the palette: lodes, Culture Slides, Charges, Rift Keys, Tuners,
   Specimen Templates. One look per family, so players learn the family at a glance.
 - Machines: shared casing (side, top with a Create-style shaft collar, bottom) and a front "screen" with
