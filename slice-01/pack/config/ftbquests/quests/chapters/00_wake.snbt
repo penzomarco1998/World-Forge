@@ -23,7 +23,34 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "5F5A867E85824C99"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "52AE04DB5FCE90B9"
+					type: "command"
+					command: "/title @p subtitle {\"text\":\"Station 12. Restart sequence begins.\",\"color\":\"gray\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "5E90EF447442C7E6"
+					type: "command"
+					command: "/title @p title {\"text\":\"WORLD FORGE\",\"color\":\"light_purple\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "1077A8DCD011438C"
+					type: "command"
+					command: "/playsound minecraft:ui.toast.challenge_complete master @p"
+					permission_level: 2
+					silent: true
+				}
+			]
 		}
 		{
 			id: "2CAA8503192B8693"
@@ -39,7 +66,22 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "173D85F65B1D70EC"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "1141A6DEA4D653A8"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:clipboard"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "46EDB03639345F54"
@@ -55,7 +97,13 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "36F18E9A965F7B0E"
+					type: "xp"
+					xp: 10
+				}
+			]
 		}
 		{
 			id: "3F0EB877DE4C222A"
@@ -69,11 +117,26 @@
 					id: "18BDB7B3A714D2BB"
 					type: "observation"
 					observe_type: 0
-					to_observe: "custommachinery:custom_machine_block"
+					to_observe: "worldforge:formed_void_collector"
 					timer: 0L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "30858E40C2AD91A2"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "4BCF2B81144220E4"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "427D094B4104B343"
@@ -96,10 +159,15 @@
 			rewards: [
 				{
 					id: "38E761CF27258CC1"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "1342FD278C21139C"
 					type: "item"
 					item: {
 						count: 1
-						id: "minecraft:bread"
+						id: "create:shaft"
 					}
 					count: 8
 				}
@@ -123,7 +191,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "236C9F7DCA988633"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "56A389A949DB4CC6"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:cogwheel"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "360484FCAEC0CE1D"
@@ -143,7 +226,22 @@
 					count: 8L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "2B8FF24DD33DD915"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "791382079EEC3E05"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:andesite_casing"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "3A4BE2EECE59E705"
@@ -172,7 +270,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "5DA119E0F5FA5109"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "2A5BDDBBEB86B43E"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:gearbox"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "4F4E1509E9004494"
@@ -192,7 +305,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "28328957C308234B"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "39B96F8115C9DA24"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:void_mote"
+					}
+					count: 8
+				}
+			]
 		}
 		{
 			id: "1D2F0D88DA57F423"
@@ -220,12 +348,26 @@
 			rewards: [
 				{
 					id: "5B595F3C3FCF8F48"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "15B581AA375F33ED"
 					type: "item"
 					item: {
 						count: 1
 						id: "create:fluid_pipe"
 					}
 					count: 8
+				}
+				{
+					id: "5BFF9B7DB6FDA92C"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:mechanical_pump"
+					}
+					count: 1
 				}
 			]
 		}
@@ -245,7 +387,43 @@
 					stage: "wf_turbine_online"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "75B54F4D949D43CA"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "391ABE1CB9F2A41C"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					count: 6
+				}
+				{
+					id: "4FB689BD68C5B732"
+					type: "command"
+					command: "/title @p subtitle {\"text\":\"Station log, entry 2: the lights hold.\",\"color\":\"gray\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "678EF37B7340C043"
+					type: "command"
+					command: "/title @p title {\"text\":\"POWER RESTORED\",\"color\":\"gold\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "4EC9CD26C9BD90CC"
+					type: "command"
+					command: "/playsound minecraft:ui.toast.challenge_complete master @p"
+					permission_level: 2
+					silent: true
+				}
+			]
 		}
 		{
 			id: "19AD8E3A8FB45E46"
@@ -257,15 +435,35 @@
 			tasks: [
 				{
 					id: "0BAB392572D1F327"
+					type: "gamestage"
+					stage: "wf_q_hands_free"
+				}
+			]
+			rewards: [
+				{
+					id: "7764E10836A6E43C"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "2151BAC76B26ED66"
 					type: "item"
 					item: {
 						count: 1
-						id: "worldforge:void_mote"
+						id: "minecraft:chest"
 					}
-					count: 64L
+					count: 2
+				}
+				{
+					id: "73F16FE72B37A050"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:depot"
+					}
+					count: 1
 				}
 			]
-			rewards: [ ]
 		}
 		{
 			id: "55B4A14C834ECB5A"
@@ -285,7 +483,22 @@
 					count: 12L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "16DFB13E9C41B802"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "49DD09204051BA7F"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:machine_frame"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "2C3977A14C53A27F"
@@ -305,7 +518,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "72A266C0BF89CF16"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "6FD4BCBCE2E2D7D6"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "4EB120E3B7F1D2C0"
@@ -330,7 +558,22 @@
 					match_components: "fuzzy"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "30F8150C620BB109"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "2CD34FF5E6A1CFED"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:station_plating"
+					}
+					count: 8
+				}
+			]
 		}
 		{
 			id: "703990106FB57351"
@@ -358,7 +601,43 @@
 					match_components: "fuzzy"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "6EE1D5BDD2FB0E1A"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "097976D56B2B19C1"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:extendo_grip"
+					}
+					count: 1
+				}
+				{
+					id: "7D577BEE534BBF42"
+					type: "command"
+					command: "/title @p subtitle {\"text\":\"Station log, entry 3: we can make ground.\",\"color\":\"gray\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "41DFEE124249569E"
+					type: "command"
+					command: "/title @p title {\"text\":\"STAGE 0 COMPLETE\",\"color\":\"gold\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "4C363268C5BF69C4"
+					type: "command"
+					command: "/playsound minecraft:ui.toast.challenge_complete master @p"
+					permission_level: 2
+					silent: true
+				}
+			]
 		}
 	]
 	quest_links: [ ]

@@ -25,7 +25,13 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "79642079D5E2606D"
+					type: "xp"
+					xp: 60
+				}
+			]
 		}
 		{
 			id: "460802F5C837442F"
@@ -34,14 +40,33 @@
 			dependencies: [
 				"39193BC667853EC2"
 			]
-			shape: "square"
 			tasks: [
 				{
 					id: "538C1221BEAC9BB7"
-					type: "checkmark"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:display_link"
+					}
+					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "2437D911A236C584"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "02327A4C13197222"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:display_board"
+					}
+					count: 16
+				}
+			]
 		}
 		{
 			id: "31A10394626BFBF0"
@@ -61,7 +86,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "39F159DB6395B2ED"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "2A3D69B0002353C4"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:mechanical_arm"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "2FB9075DC14501A8"
@@ -77,7 +117,22 @@
 					stage: "wf_q_forge_5"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "5595D40D60DA4EC5"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "0672B1F056D6CD0C"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:stressometer"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "7FADFA3319BB642F"
@@ -96,7 +151,34 @@
 					stage: "wf_stage_5"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "53D5C5221E22365A"
+					type: "xp"
+					xp: 600
+				}
+				{
+					id: "188B6D535BB42404"
+					type: "command"
+					command: "/title @p subtitle {\"text\":\"Station log, final entry: it holds.\",\"color\":\"gray\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "4AAF63B8E8CB8F58"
+					type: "command"
+					command: "/title @p title {\"text\":\"GENESIS\",\"color\":\"gold\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "4D8B9BC607710106"
+					type: "command"
+					command: "/playsound minecraft:ui.toast.challenge_complete master @p"
+					permission_level: 2
+					silent: true
+				}
+			]
 		}
 		{
 			id: "4BEFC9838AC1D134"
@@ -114,7 +196,13 @@
 					stage: "wf_genesis"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "4D725115B401AA5F"
+					type: "xp"
+					xp: 100
+				}
+			]
 		}
 		{
 			id: "524526407725E14E"
@@ -123,13 +211,21 @@
 			dependencies: [
 				"4BEFC9838AC1D134"
 			]
+			shape: "heart"
 			tasks: [
 				{
 					id: "00D20A640B586252"
-					type: "checkmark"
+					type: "gamestage"
+					stage: "wf_q_grown"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "59C3330634C9D7B2"
+					type: "xp"
+					xp: 100
+				}
+			]
 		}
 	]
 	quest_links: [ ]

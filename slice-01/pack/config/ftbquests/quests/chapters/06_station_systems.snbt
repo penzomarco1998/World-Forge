@@ -25,7 +25,13 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "3330217CDD121671"
+					type: "xp"
+					xp: 20
+				}
+			]
 		}
 		{
 			id: "7238312F04754552"
@@ -46,7 +52,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "0338D33A8F09EEBC"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "0D66DF2A05F4D271"
+					type: "item"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:upgrade_base"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "37F7175DC05C4458"
@@ -76,7 +97,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "7E6CDCA11EEEA42D"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "15FB91E73F2BBE17"
+					type: "item"
+					item: {
+						count: 1
+						id: "functionalstorage:oak_1"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "79F5511AB92D6465"
@@ -106,7 +142,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "62D59AAB31921572"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "0CD236763F326CF5"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:item_frame"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "7FD27F451DE43121"
@@ -136,7 +187,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "3A1BE916979AF244"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "6E8B3504486F9233"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:oak_planks"
+					}
+					count: 16
+				}
+			]
 		}
 		{
 			id: "26B5E192A02E026A"
@@ -166,7 +232,22 @@
 					count: 8L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "76128EE9789A4A39"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "40DF430294AADD93"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:stonecutter"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "26026136626BCA7C"
@@ -175,13 +256,29 @@
 			dependencies: [
 				"26B5E192A02E026A"
 			]
+			optional: true
 			tasks: [
 				{
 					id: "4E57031A876A7A64"
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "286234645655EE02"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "02FFF10E75F93EEB"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:copycat_panel"
+					}
+					count: 8
+				}
+			]
 		}
 		{
 			id: "386883A6FCD7FA95"
@@ -211,7 +308,22 @@
 					count: 2L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "4D2DC943A004C2F3"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "730953327215762F"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:andesite_ladder"
+					}
+					count: 8
+				}
+			]
 		}
 		{
 			id: "5637580D6BD20B99"
@@ -241,7 +353,31 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "4CF27A009489C5B3"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "3456149C8F6C24EF"
+					type: "item"
+					item: {
+						count: 1
+						id: "computercraft:wired_modem"
+					}
+					count: 4
+				}
+				{
+					id: "5BEFBC6AFFEFC384"
+					type: "item"
+					item: {
+						count: 1
+						id: "computercraft:cable"
+					}
+					count: 16
+				}
+			]
 		}
 		{
 			id: "79523E361A7940DF"
@@ -262,7 +398,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "419C88347866ABA3"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "2557C9C64159031D"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:spyglass"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "00DC301A3BD2E79C"
@@ -283,7 +434,22 @@
 					count: 2L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "2F8C9F430829BA38"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "7C7D3E593D970E9D"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:candle"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "22A0A7A42C1CF810"
@@ -304,7 +470,22 @@
 					count: 2L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "64D5F67429549B45"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "694B08340A067E66"
+					type: "item"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:magnet_upgrade"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "1E8F863D12EFC5A3"
@@ -325,7 +506,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "71C2E9A96FE0BBE8"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "004E02B1C1ED3432"
+					type: "item"
+					item: {
+						count: 1
+						id: "createaddition:copper_wire"
+					}
+					count: 16
+				}
+			]
 		}
 		{
 			id: "66A7F7D5E042D595"
@@ -346,7 +542,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "7DE9B6ACEF39B11A"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "6A256356780DB80E"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:copper_diving_boots"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "47DB9E1F0F1F4BB9"
@@ -384,7 +595,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "6D0B472B0FDFC0F3"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "3DFBAD7E9682715E"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:super_glue"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "379E3DCFDABFA45B"
@@ -406,7 +632,22 @@
 					count: 8L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "4212AD7CF3384DB1"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "05EB218C1E0DB085"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:fluix_crystal"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "143220D147F034BB"
@@ -454,7 +695,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "48076981002C2092"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "4F7803705909EF3F"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:fluix_glass_cable"
+					}
+					count: 16
+				}
+			]
 		}
 		{
 			id: "28C69283A8826B4C"
@@ -493,7 +749,22 @@
 					count: 2L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "548F6D8C4AF32021"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "084E66BC23BEBC8D"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:fluix_glass_cable"
+					}
+					count: 32
+				}
+			]
 		}
 		{
 			id: "01582274CB581A3A"
@@ -522,7 +793,22 @@
 					count: 2L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "267DACBA45B65986"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "1AF76F6F717B911F"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					count: 16
+				}
+			]
 		}
 		{
 			id: "3E51D6F881984BB0"
@@ -543,7 +829,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "66822131095B4FD3"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "06FF238061AC7E3D"
+					type: "item"
+					item: {
+						count: 1
+						id: "computercraft:monitor_advanced"
+					}
+					count: 8
+				}
+			]
 		}
 		{
 			id: "0CA4E522D4645C53"
@@ -564,7 +865,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "1D3B3DC9DE12A037"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "4115CEE2A3A39039"
+					type: "item"
+					item: {
+						count: 1
+						id: "ae2:item_storage_cell_4k"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "1E38846622754DDE"
@@ -594,7 +910,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "255E30A18A4857EC"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "4BC0E28ED9F7E385"
+					type: "item"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:barrel"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "153DD1C59F4750CE"
@@ -615,7 +946,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "1290009AC32C113E"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "1B84AB4126D7FEE7"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:filter"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "0E9996B9E749310C"
@@ -645,7 +991,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "7EFD756E68D69C71"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "57523516F6E59778"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:bucket"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "61BCD972EFA4861D"
@@ -684,7 +1045,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "229037E075A19B20"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "4A0227FEA82CDE0A"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:brass_funnel"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "617E1E0502C656A6"
@@ -713,7 +1089,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "1C0027A7205E74D8"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "1E410714840D202B"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:display_board"
+					}
+					count: 8
+				}
+			]
 		}
 		{
 			id: "303BB1D88E73CDB9"
@@ -751,7 +1142,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "27B10B23060E4740"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "17FB82837CA02DE3"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:cardboard"
+					}
+					count: 32
+				}
+			]
 		}
 		{
 			id: "23FE565A18EAA8F5"
@@ -771,7 +1177,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "63F44B3FF5BABBB1"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "2AC094D368E92164"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:package_filter"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "40EF05D2C57128C1"
@@ -792,7 +1213,22 @@
 					count: 2L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "4FD2746D1DE25220"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "0998235164E2065A"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:chain_conveyor"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "27911B3472E30786"
@@ -822,7 +1258,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "62FCAFFAF5085409"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "52CDD5F304065BEC"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:empty_schematic"
+					}
+					count: 8
+				}
+			]
 		}
 	]
 	quest_links: [ ]

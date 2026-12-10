@@ -25,7 +25,13 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "51AF0B816FC61028"
+					type: "xp"
+					xp: 30
+				}
+			]
 		}
 		{
 			id: "073657CDC360BED3"
@@ -58,7 +64,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "31FBBD28AC3F30AE"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "3B59B215F94A11C9"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "1D6D14801A06C26B"
@@ -91,7 +112,31 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "0218999A49A24C52"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "000D1E8E9BF42963"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					count: 16
+				}
+				{
+					id: "19E2C2CD5FE1B180"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:fluid_valve"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "4D9090E210AFA11D"
@@ -141,10 +186,24 @@
 			rewards: [
 				{
 					id: "6A5304ED1EA85A38"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "632FF3A730B38F9F"
 					type: "item"
 					item: {
 						count: 1
 						id: "create:fluid_tank"
+					}
+					count: 4
+				}
+				{
+					id: "6A0FE4EDAED2AD3E"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:smart_fluid_pipe"
 					}
 					count: 2
 				}
@@ -181,7 +240,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "111040B55E8DB041"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "4D6AB4E3BD9BAD1D"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:spout"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "1FC224F25B9EEB8C"
@@ -201,7 +275,22 @@
 					count: 8L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "7B8FA01CE91AC098"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "26A69102AE7320DE"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:mechanical_mixer"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "494CACFEA72FE847"
@@ -234,7 +323,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "1D43E80BC64905BD"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "2B8883483B4E8F92"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:item_drain"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "1F55F6B6EF037782"
@@ -277,7 +381,22 @@
 					count: 4L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "53DD25B0E9127BB8"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "6C23B98BA66D68E6"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:redstone_link"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "2312D30580DF8B00"
@@ -297,7 +416,22 @@
 					count: 8L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "227170B63B91C0D3"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "55ADD2F6C35D9675"
+					type: "item"
+					item: {
+						count: 1
+						id: "functionalstorage:copper_upgrade"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "6D4C6454183863A4"
@@ -326,7 +460,22 @@
 					count: 8L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "131692C0B46BEAF3"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "20ED12BF6F10F748"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:andesite_funnel"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "0F67B74DB169E47E"
@@ -346,7 +495,22 @@
 					count: 16L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "5649FB9D90C2E65B"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "728665F62AE37EC4"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:framed_glass"
+					}
+					count: 16
+				}
+			]
 		}
 		{
 			id: "05F7B564B27BE660"
@@ -376,7 +540,31 @@
 					count: 16L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "2732782C880B9951"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "524EAFE360EF720F"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:brass_hand"
+					}
+					count: 1
+				}
+				{
+					id: "7ED7BDBD28BCDB6A"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:electron_tube"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "14596C6E718E03C0"
@@ -396,7 +584,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "2C4ECEAE850E6B97"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "4CFBDACEEEBE773A"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:name_tag"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "245282C49C115041"
@@ -435,7 +638,22 @@
 					stage: "wf_q_specimen"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "2C7A95AC8A065C81"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "6C5C3E15AB39B1F0"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:iron_sword"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "5532493B12BBD5E0"
@@ -473,7 +691,22 @@
 					stage: "wf_frag_shelf"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "3365B7C1E28A7BA6"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "41976E198021E14E"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:spyglass"
+					}
+					count: 1
+				}
+			]
 		}
 		{
 			id: "44E5D71D61241AE2"
@@ -489,7 +722,22 @@
 					dimension: "worldforge:drowned_shelf"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "4FB0C0C38826AAB5"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "0B09F156CC932085"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					count: 8
+				}
+			]
 		}
 		{
 			id: "360EE43B407816BF"
@@ -522,7 +770,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "4C4B586B75A9ED8D"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "10EA512D2419D063"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					count: 4
+				}
+			]
 		}
 		{
 			id: "4B013F7ABC057788"
@@ -567,12 +830,26 @@
 			rewards: [
 				{
 					id: "5C4748DAE3978EDC"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "0A6EBA0630861202"
 					type: "item"
 					item: {
 						count: 1
 						id: "worldforge:rift_key"
 					}
 					count: 2
+				}
+				{
+					id: "1C376D1E1166888C"
+					type: "item"
+					item: {
+						count: 1
+						id: "minecraft:anvil"
+					}
+					count: 1
 				}
 			]
 		}
@@ -595,7 +872,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "3F123374804439E7"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "5777C634BF7819D1"
+					type: "item"
+					item: {
+						count: 1
+						id: "worldforge:void_grating"
+					}
+					count: 16
+				}
+			]
 		}
 		{
 			id: "0631E09B11A1942F"
@@ -628,7 +920,22 @@
 					count: 1L
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "54D743EA93C5AAAA"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "79918C38522F5D37"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:depot"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "2390704AA400C5CB"
@@ -645,7 +952,22 @@
 					stage: "wf_q_forge_2"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "283068610B3C6F4F"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "64AEA51690CD50A0"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:mechanical_pump"
+					}
+					count: 2
+				}
+			]
 		}
 		{
 			id: "77B06EE276995988"
@@ -667,7 +989,43 @@
 					stage: "wf_stage_2"
 				}
 			]
-			rewards: [ ]
+			rewards: [
+				{
+					id: "1FBD99CB691D111B"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "73CC8C5A31892223"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:portable_storage_interface"
+					}
+					count: 2
+				}
+				{
+					id: "16FFC5FAA0202793"
+					type: "command"
+					command: "/title @p subtitle {\"text\":\"Station log, entry 5: there are seas below.\",\"color\":\"gray\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "3EC4018D58986F3F"
+					type: "command"
+					command: "/title @p title {\"text\":\"FORGE STAGE II HOLDS\",\"color\":\"aqua\"}"
+					permission_level: 2
+					silent: true
+				}
+				{
+					id: "260A5BA54282213B"
+					type: "command"
+					command: "/playsound minecraft:ui.toast.challenge_complete master @p"
+					permission_level: 2
+					silent: true
+				}
+			]
 		}
 	]
 	quest_links: [ ]
