@@ -58,6 +58,24 @@ quest('gravel', 8, -1, 'Gravel and Flint', 'Packed, not crushed',
        'No hammer, no sieve: gravel is made, not broken out of stone.'],
       [item('minecraft:gravel', 8), item('minecraft:flint', 2)], deps=['strata', 'sand'], rewards=[r_item('create:andesite_ladder', 8)])
 
+quest('catwalks', 8, 1, 'Catwalks', 'Create Deco',
+      [GOAL + 'build &e8 industrial iron catwalks&r.',
+       '',
+       WHY + 'the station grows out over open void. Catwalks, railings and cage lamps make that safe and readable:',
+       'you see where the paths are, and so does anyone watching your factory at the end.',
+       '',
+       'Create Deco adds catwalks, hulls, sheet metal, lamps, windows, doors and shipping containers in andesite, iron,',
+       'copper, zinc and brass. Andesite pieces need andesite sheets (pressed alloy).'],
+      [item('createdeco:industrial_iron_catwalk', 8)], deps=['strata'],
+      rewards=[r_item('createdeco:yellow_industrial_iron_lamp', 4), r_item('createdeco:industrial_iron_catwalk_stairs', 4)])
+quest('walkway', 6, 2, 'Moving Walkways', 'Create: Escalated',
+      [GOAL + 'make &e4 metal walkway steps&r.',
+       '',
+       WHY + 'the deck gets long. A walkway or escalator on a shaft carries you between bays while the Turbine does the walking.',
+       '',
+       'Steps are chain and iron plates; they run on rotation like any Create part.'],
+      [item('escalated:metal_walkway_steps', 4)], deps=['catwalks', 'stator'], rewards=[r_item('create:shaft', 16)])
+
 # ---------------------------------------------------------------- Stage II
 quest('computer', 10, 1, 'A Computer for the Forge', 'Count, don\'t guess',
       [GOAL + 'build a &6Computer&r and a 2x2 &6Monitor&r.',
@@ -143,6 +161,13 @@ quest('wireless', 22, 1, 'Wireless Terminal', 'The station in your pocket',
       [item('ae2wtlib:wireless_universal_terminal')], deps=['me', 'pearl'], rewards=[r_item('ae2:item_storage_cell_4k')])
 
 # ---------------------------------------------------------------- Logistics (Create 6), a row under the rest
+quest('hypertube', 14, 9, 'Hypertubes', 'Create: Hypertubes',
+      [GOAL + 'make &e16 hypertube&r segments.',
+       '',
+       WHY + 'outlying Collector pads and the outpost platforms are a long walk over nothing. A hypertube shoots you there.',
+       '',
+       'Tubes are brass plates and glass panes. Entrances and accelerators need a smart chute and a precision mechanism.'],
+      [item('create_hypertube:hypertube', 16)], deps=['brass_log', 'sand'], rewards=[r_item('create:precision_mechanism')])
 quest('barrels', 2, 7, 'Barrels That Grow', 'Sophisticated Storage',
       [GOAL + 'make an iron Sophisticated Barrel and a Stack Upgrade.',
        '',

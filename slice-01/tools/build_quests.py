@@ -218,6 +218,9 @@ PENDING = {W('machine_frame'), W('flux_conduit'), W('grow_lamp'), W('forge_pylon
 PENDING |= {'aeronautics:levitite'}
 # Expandable platform (PR 13), newer than the registry dumps.
 PENDING |= {W('deck_layer'), W('station_plating'), W('void_grating')}
+# Station add-ons (station thread, branch claude/project-thread-rhoyn4).
+PENDING |= {'createdeco:industrial_iron_catwalk', 'createdeco:industrial_iron_catwalk_stairs',
+            'createdeco:yellow_industrial_iron_lamp', 'escalated:metal_walkway_steps', 'create_hypertube:hypertube'}
 def load(path): return {l.strip() for l in open(path, encoding='utf-8', errors='replace') if l.strip()}
 if ITEMS_FILE:
     reg = load(ITEMS_FILE)

@@ -418,7 +418,9 @@ quest('forge5', 6, 0, 'Forge Stage V: Genesis', 'Hold it',
       [stage('wf_stage_5')], deps=['forge5_cycle', 'watch'], shape='gear', size=3.0, xp=600,
       rewards=r_title('GENESIS', 'Station log, final entry: it holds.', 'gold'))
 quest('look', 8, 0, 'Look Around', '',
-      ['Look around.'],
+      ['Climb to the Observation Deck on the roof of the Operator Quarters.',
+       '',
+       'Look around.'],
       [stage('wf_genesis')], deps=['forge5'], shape='heart', size=2.0, xp=100)
 quest('upkeep', 10, 0, 'It Keeps Growing', 'After the end',
       [GOAL + 'keep the Core fed until the world grows one more ring.',
