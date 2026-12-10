@@ -32,6 +32,10 @@
 					xp: 20
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:forged_stone"
+			}
 		}
 		{
 			id: "429FFE95D93F1F11"
@@ -877,6 +881,10 @@
 					count: 2
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:crust_charge"
+			}
 		}
 		{
 			id: "4374F365FE1F6E4E"
@@ -934,6 +942,10 @@
 					silent: true
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:forged_stone"
+			}
 		}
 	]
 	quest_links: [ ]

@@ -146,6 +146,24 @@ def write_chapter(key, filename, title, icon, subtitle=None):
 for part in ('quests_early.py', 'quests_late.py', 'quests_mods.py'):
     exec(open(os.path.join(HERE, part)).read())
 
+# ---------------------------------------------------------------- icons
+# Quests without an item task would show FTB's default icons (a game controller for stage tasks, a picture for
+# observation). Give them a pack item instead.
+ICONS = {
+    'wake': 'minecraft:redstone_lamp', 'manual': 'minecraft:book', 'locker': 'minecraft:chest',
+    'collector': W('flux_conduit'), 'power': 'minecraft:lantern', 'let_it_run': 'create:hand_crank',
+    'crust': W('forged_stone'), 'forge_ready': W('crust_charge'), 'forge1': W('forged_stone'),
+    'flow': 'minecraft:water_bucket', 'forge2_cycle': W('flow_charge'), 'forge2': 'minecraft:water_bucket',
+    'air': 'minecraft:feather', 'coolant': W('cold_vapor_bucket'), 'forge3_cycle': W('air_charge'), 'forge3': 'minecraft:feather',
+    'life': 'minecraft:moss_block', 'forge4_cycle': W('life_charge'), 'forge4': 'minecraft:moss_block',
+    'genesis': 'minecraft:nether_star', 'forge5_cycle': W('genesis_charge'), 'forge5': 'minecraft:nether_star',
+    'look': 'minecraft:spyglass', 'upkeep': 'minecraft:grass_block', 'sys': 'functionalstorage:oak_1',
+    'decor': 'create:copycat_panel', 'shelf_go': W('rift_key_shelf'),
+}
+for k, q in all_quests.items():
+    if k in ICONS: q['icon'] = {'count': 1, 'id': ICONS[k]}
+    elif not any(t['type'] == 'item' for t in q['tasks']): print('WARN %s has no item task and no icon' % k)
+
 # ---------------------------------------------------------------- checks
 errors = []
 def err(m): errors.append(m)
@@ -211,7 +229,7 @@ for q in all_quests.values():
         if t['type'] == 'item': task_items.add(t['item']['id'])
     for r in q['rewards']:
         if r['type'] == 'item': task_items.add(r['item']['id'])
-icon_items = {m['icon']['id'] for m, _ in chapters}
+icon_items = {m['icon']['id'] for m, _ in chapters} | set(ICONS.values())
 # Parts added by the station rebuild (multiblock machines); not in older registry dumps.
 PENDING = {W('machine_frame'), W('flux_conduit'), W('grow_lamp'), W('forge_pylon')}
 # Craftable once PR 10 (levitite compacting recipe) merges.

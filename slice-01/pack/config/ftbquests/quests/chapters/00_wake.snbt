@@ -51,6 +51,10 @@
 					silent: true
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:redstone_lamp"
+			}
 		}
 		{
 			id: "2CAA8503192B8693"
@@ -82,6 +86,10 @@
 					count: 1
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:book"
+			}
 		}
 		{
 			id: "46EDB03639345F54"
@@ -104,6 +112,10 @@
 					xp: 10
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:chest"
+			}
 		}
 		{
 			id: "3F0EB877DE4C222A"
@@ -137,6 +149,10 @@
 					count: 4
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:flux_conduit"
+			}
 		}
 		{
 			id: "427D094B4104B343"
@@ -424,6 +440,10 @@
 					silent: true
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:lantern"
+			}
 		}
 		{
 			id: "19AD8E3A8FB45E46"
@@ -464,6 +484,10 @@
 					count: 1
 				}
 			]
+			icon: {
+				count: 1
+				id: "create:hand_crank"
+			}
 		}
 		{
 			id: "55B4A14C834ECB5A"

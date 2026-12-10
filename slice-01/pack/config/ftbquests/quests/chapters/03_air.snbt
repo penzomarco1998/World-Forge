@@ -32,6 +32,10 @@
 					xp: 40
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:feather"
+			}
 		}
 		{
 			id: "2D0084AB19B79818"
@@ -146,6 +150,10 @@
 					count: 4
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:cold_vapor_bucket"
+			}
 		}
 		{
 			id: "6C7282C443D03ECE"
@@ -464,6 +472,10 @@
 					count: 4
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:air_charge"
+			}
 		}
 		{
 			id: "2CA38EE296561418"
@@ -523,6 +535,10 @@
 					silent: true
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:feather"
+			}
 		}
 	]
 	quest_links: [ ]

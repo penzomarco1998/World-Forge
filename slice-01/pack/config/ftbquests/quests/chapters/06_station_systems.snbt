@@ -32,6 +32,10 @@
 					xp: 20
 				}
 			]
+			icon: {
+				count: 1
+				id: "functionalstorage:oak_1"
+			}
 		}
 		{
 			id: "7238312F04754552"
@@ -279,6 +283,10 @@
 					count: 8
 				}
 			]
+			icon: {
+				count: 1
+				id: "create:copycat_panel"
+			}
 		}
 		{
 			id: "386883A6FCD7FA95"
@@ -322,6 +330,86 @@
 						id: "create:andesite_ladder"
 					}
 					count: 8
+				}
+			]
+		}
+		{
+			id: "6505B59B693E7116"
+			x: 8.0d
+			y: 1.0d
+			dependencies: [
+				"26B5E192A02E026A"
+			]
+			tasks: [
+				{
+					id: "50CAEC7A08824610"
+					type: "item"
+					item: {
+						count: 1
+						id: "createdeco:industrial_iron_catwalk"
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "1EDFAEED8C617337"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "300A20B31974E9C7"
+					type: "item"
+					item: {
+						count: 1
+						id: "createdeco:yellow_industrial_iron_lamp"
+					}
+					count: 4
+				}
+				{
+					id: "4616FE180E73B0A2"
+					type: "item"
+					item: {
+						count: 1
+						id: "createdeco:industrial_iron_catwalk_stairs"
+					}
+					count: 4
+				}
+			]
+		}
+		{
+			id: "6F711A15EFC12789"
+			x: 6.0d
+			y: 2.0d
+			dependencies: [
+				"6505B59B693E7116"
+				"25783D35BC987956"
+			]
+			tasks: [
+				{
+					id: "2A6B18701C2F6E15"
+					type: "item"
+					item: {
+						count: 1
+						id: "escalated:metal_walkway_steps"
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "662E9207CA220269"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "2550EE62258B8C49"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:shaft"
+					}
+					count: 16
 				}
 			]
 		}
@@ -877,6 +965,42 @@
 					item: {
 						count: 1
 						id: "ae2:item_storage_cell_4k"
+					}
+					count: 1
+				}
+			]
+		}
+		{
+			id: "7B6885E8A84F5D74"
+			x: 14.0d
+			y: 9.0d
+			dependencies: [
+				"61BCD972EFA4861D"
+				"0F67B74DB169E47E"
+			]
+			tasks: [
+				{
+					id: "5D4E5D0ADA062D08"
+					type: "item"
+					item: {
+						count: 1
+						id: "create_hypertube:hypertube"
+					}
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "07D2CBE2884F8A25"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "7E527BF55A303B24"
+					type: "item"
+					item: {
+						count: 1
+						id: "create:precision_mechanism"
 					}
 					count: 1
 				}

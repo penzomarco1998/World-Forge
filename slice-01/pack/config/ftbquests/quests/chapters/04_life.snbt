@@ -32,6 +32,10 @@
 					xp: 50
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:moss_block"
+			}
 		}
 		{
 			id: "1F6BD20A2AA741F3"
@@ -401,6 +405,10 @@
 					count: 8
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:life_charge"
+			}
 		}
 		{
 			id: "546CB4DB608A0931"
@@ -458,6 +466,10 @@
 					silent: true
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:moss_block"
+			}
 		}
 	]
 	quest_links: [ ]

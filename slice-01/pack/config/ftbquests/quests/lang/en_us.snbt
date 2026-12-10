@@ -422,7 +422,8 @@
 		"Eleven Forges went out before this one. None of them finished."
 		""
 		"The &6Forge Core&r in the centre is dark. Its four bays, &7CRUST&r, &3FLOW&r, &bAIR&r and &aLIFE&r, are offline."
-		"The beds, the planter and the water tap keep you alive. Everything else, you make."
+		"The beds, the planter and the water tap keep you alive: they fill the bins and the Water Reserve on their own."
+		"Everything else, you make."
 		""
 		"This book follows the restart. Each quest says what to do, why it matters and how. Its rewards are parts"
 		"that save you crafting time on the next step. Check this off to begin."
@@ -660,7 +661,7 @@
 		""
 		"The &5Flux Condenser&r against the Collector turns 100 mB of Flux into one Mote. It needs rotation, and for now"
 		"the only rotation on the station is you: hold right-click on its hand crank (&e1024 SU&r, no hunger)."
-		"Motes drop into a Basin or chest placed against it, or wait in its slot."
+		"The Condenser fills the &6Mote Bin&r barrel beside it by itself: collect your Motes there."
 	]
 	quest.427D094B4104B343.quest_subtitle: "Hands before machines"
 	quest.427D094B4104B343.title: "Turn the Crank"
@@ -706,7 +707,7 @@
 	quest.460802F5C837442F.quest_subtitle: "A wall of numbers"
 	quest.460802F5C837442F.title: "See the Stall Coming"
 	quest.46EDB03639345F54.quest_desc: [
-		"&eGoal:&r open the &6Operator Locker&r next to the lectern and take the kit."
+		"&eGoal:&r open the &6Operator Locker&r in the Operator Quarters and take the kit."
 		""
 		"Wrench, goggles, food, a few shafts and cogwheels, some alloy and pipes, a little copper and dried kelp."
 		"&bWhy:&r everything in it can be made from what the station produces. It saves you the first half hour, no more."
@@ -766,6 +767,8 @@
 	quest.4B013F7ABC057788.quest_subtitle: "An outpost that ships home"
 	quest.4B013F7ABC057788.title: "Rift Links"
 	quest.4BEFC9838AC1D134.quest_desc: [
+		"Climb to the Observation Deck on the roof of the Operator Quarters."
+		""
 		"Look around."
 	]
 	quest.4BEFC9838AC1D134.title: "Look Around"
@@ -977,6 +980,17 @@
 	]
 	quest.61BCD972EFA4861D.quest_subtitle: "Smarter routing"
 	quest.61BCD972EFA4861D.title: "Brass Logistics"
+	quest.6505B59B693E7116.quest_desc: [
+		"&eGoal:&r build &e8 industrial iron catwalks&r."
+		""
+		"&bWhy:&r the station grows out over open void. Catwalks, railings and cage lamps make that safe and readable:"
+		"you see where the paths are, and so does anyone watching your factory at the end."
+		""
+		"Create Deco adds catwalks, hulls, sheet metal, lamps, windows, doors and shipping containers in andesite, iron,"
+		"copper, zinc and brass. Andesite pieces need andesite sheets (pressed alloy)."
+	]
+	quest.6505B59B693E7116.quest_subtitle: "Create Deco"
+	quest.6505B59B693E7116.title: "Catwalks"
 	quest.66A7F7D5E042D595.quest_desc: [
 		"&eGoal:&r build a &6Jetpack&r."
 		""
@@ -1063,6 +1077,15 @@
 	]
 	quest.6E78B48076CD1406.quest_subtitle: "Station log: seas below"
 	quest.6E78B48076CD1406.title: "Air"
+	quest.6F711A15EFC12789.quest_desc: [
+		"&eGoal:&r make &e4 metal walkway steps&r."
+		""
+		"&bWhy:&r the deck gets long. A walkway or escalator on a shaft carries you between bays while the Turbine does the walking."
+		""
+		"Steps are chain and iron plates; they run on rotation like any Create part."
+	]
+	quest.6F711A15EFC12789.quest_subtitle: "Create: Escalated"
+	quest.6F711A15EFC12789.title: "Moving Walkways"
 	quest.6FFF011F5FBEB3D9.quest_desc: [
 		"&eGoal:&r craft the &3Aquatic&r, &fFibrous&r and &aGelatinous&r Culture Slides."
 		""
@@ -1140,6 +1163,15 @@
 	]
 	quest.79F5511AB92D6465.quest_subtitle: "Biomass carries colour"
 	quest.79F5511AB92D6465.title: "Pigments"
+	quest.7B6885E8A84F5D74.quest_desc: [
+		"&eGoal:&r make &e16 hypertube&r segments."
+		""
+		"&bWhy:&r outlying Collector pads and the outpost platforms are a long walk over nothing. A hypertube shoots you there."
+		""
+		"Tubes are brass plates and glass panes. Entrances and accelerators need a smart chute and a precision mechanism."
+	]
+	quest.7B6885E8A84F5D74.quest_subtitle: "Create: Hypertubes"
+	quest.7B6885E8A84F5D74.title: "Hypertubes"
 	quest.7B696E483779AA79.quest_desc: [
 		"&eGoal:&r press &e4 Ferrous Lodes&r."
 		""

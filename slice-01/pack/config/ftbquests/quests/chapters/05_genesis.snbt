@@ -32,6 +32,10 @@
 					xp: 60
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:nether_star"
+			}
 		}
 		{
 			id: "460802F5C837442F"
@@ -133,6 +137,10 @@
 					count: 2
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:genesis_charge"
+			}
 		}
 		{
 			id: "7FADFA3319BB642F"
@@ -179,6 +187,10 @@
 					silent: true
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:nether_star"
+			}
 		}
 		{
 			id: "4BEFC9838AC1D134"
@@ -203,6 +215,10 @@
 					xp: 100
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:spyglass"
+			}
 		}
 		{
 			id: "524526407725E14E"
@@ -226,6 +242,10 @@
 					xp: 100
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:grass_block"
+			}
 		}
 	]
 	quest_links: [ ]

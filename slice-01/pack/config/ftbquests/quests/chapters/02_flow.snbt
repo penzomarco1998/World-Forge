@@ -32,6 +32,10 @@
 					xp: 30
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:water_bucket"
+			}
 		}
 		{
 			id: "073657CDC360BED3"
@@ -738,6 +742,10 @@
 					count: 8
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:rift_key_shelf"
+			}
 		}
 		{
 			id: "360EE43B407816BF"
@@ -968,6 +976,10 @@
 					count: 2
 				}
 			]
+			icon: {
+				count: 1
+				id: "worldforge:flow_charge"
+			}
 		}
 		{
 			id: "77B06EE276995988"
@@ -1026,6 +1038,10 @@
 					silent: true
 				}
 			]
+			icon: {
+				count: 1
+				id: "minecraft:water_bucket"
+			}
 		}
 	]
 	quest_links: [ ]
