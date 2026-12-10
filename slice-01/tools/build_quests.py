@@ -159,6 +159,8 @@ ICONS = {
     'genesis': 'minecraft:nether_star', 'forge5_cycle': W('genesis_charge'), 'forge5': 'minecraft:nether_star',
     'look': 'minecraft:spyglass', 'upkeep': 'minecraft:grass_block', 'sys': 'functionalstorage:oak_1',
     'decor': 'create:copycat_panel', 'shelf_go': W('rift_key_shelf'),
+    'shelf_logs': W('operator_terminal'), 'field_logs': W('operator_terminal'), 'grove_logs': W('operator_terminal'),
+    'routes3': W('forged_stone'), 'routes4': W('pale_lode'),
 }
 for k, q in all_quests.items():
     if k in ICONS: q['icon'] = {'count': 1, 'id': ICONS[k]}
@@ -236,6 +238,7 @@ PENDING = {W('machine_frame'), W('flux_conduit'), W('grow_lamp'), W('forge_pylon
 PENDING |= {'aeronautics:levitite'}
 # Expandable platform (PR 13), newer than the registry dumps.
 PENDING |= {W('deck_layer'), W('station_plating'), W('void_grating')}
+PENDING |= {W('operator_terminal')}   # 2026-12-10 fragment ruins (newer than the registry dump)
 # Station add-ons (station thread, branch claude/project-thread-rhoyn4).
 PENDING |= {'createdeco:industrial_iron_catwalk', 'createdeco:industrial_iron_catwalk_stairs',
             'createdeco:yellow_industrial_iron_lamp', 'escalated:metal_walkway_steps', 'create_hypertube:hypertube'}

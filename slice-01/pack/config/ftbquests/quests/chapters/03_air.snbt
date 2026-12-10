@@ -540,6 +540,60 @@
 				id: "minecraft:feather"
 			}
 		}
+		{
+			id: "6C7DA9289028176D"
+			x: 6.0d
+			y: 4.0d
+			dependencies: [
+				"19A36B2A1997427E"
+			]
+			optional: true
+			tasks: [
+				{
+					id: "6B8988D68748C86E"
+					type: "gamestage"
+					stage: "wf_q_logs_field"
+				}
+			]
+			rewards: [
+				{
+					id: "2EFFCFB0E26980CC"
+					type: "xp"
+					xp: 40
+				}
+			]
+			icon: {
+				count: 1
+				id: "worldforge:operator_terminal"
+			}
+		}
+		{
+			id: "5D160FA5594794CB"
+			x: 12.0d
+			y: 2.0d
+			dependencies: [
+				"2852FB7112018676"
+				"3EC29A733DC77400"
+			]
+			optional: true
+			tasks: [
+				{
+					id: "4CB06DFA1B9FC8E4"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6D565600582CF728"
+					type: "xp"
+					xp: 40
+				}
+			]
+			icon: {
+				count: 1
+				id: "worldforge:forged_stone"
+			}
+		}
 	]
 	quest_links: [ ]
 }

@@ -471,6 +471,59 @@
 				id: "minecraft:moss_block"
 			}
 		}
+		{
+			id: "00EF2AC2FF319C40"
+			x: 4.0d
+			y: -3.0d
+			dependencies: [
+				"71292619CFB6AAAD"
+			]
+			optional: true
+			tasks: [
+				{
+					id: "635AFD14DE821FC9"
+					type: "gamestage"
+					stage: "wf_q_logs_grove"
+				}
+			]
+			rewards: [
+				{
+					id: "78E639F8FDECB803"
+					type: "xp"
+					xp: 50
+				}
+			]
+			icon: {
+				count: 1
+				id: "worldforge:operator_terminal"
+			}
+		}
+		{
+			id: "3EFB5EEA0C6C4F11"
+			x: 8.0d
+			y: -3.0d
+			dependencies: [
+				"3A49D235176068E5"
+			]
+			optional: true
+			tasks: [
+				{
+					id: "38A02D25BB6ADC19"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "5C009822BFBA630E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			icon: {
+				count: 1
+				id: "worldforge:pale_lode"
+			}
+		}
 	]
 	quest_links: [ ]
 }

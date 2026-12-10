@@ -185,6 +185,13 @@ quest('forge2', 24, 1, 'Forge Stage II: Flow', 'Sustain it',
        'and contraptions that carry your outposts\' output.'],
       [stage('wf_stage_2')], deps=['tuner2', 'forge2_cycle', 'dirt', 'specimen', 'sand'], shape='gear', size=2.5, xp=200,
       rewards=[r_item('create:portable_storage_interface', 2)] + r_title('FORGE STAGE II HOLDS', 'Station log, entry 5: there are seas below.', 'aqua'))
+quest('shelf_logs', 18, -2, 'Station 7', 'What the flood left',
+      [GOAL + 'read the three &5Operator Terminals&r in the ruin of Station 7.',
+       '',
+       WHY + 'the operator who ran this piece of a Forge left a log of how it failed. Every log is a rule of the web.',
+       '',
+       'Use a terminal to read it. The ruin is set dressing and drops nothing.'],
+      [stage('wf_q_logs_shelf')], deps=['shelf_go'], optional=True)
 write_chapter('flow', '02_flow', 'Stage II: Flow', 'minecraft:water_bucket',
               ['Water, heat, zinc, gold and the first World Fragment. About 10 hours.'])
 
@@ -286,6 +293,22 @@ quest('forge3', 12, 0, 'Forge Stage III: Air', 'Sustain it',
        'When it holds, the sky opens. Reward: a Copper Backtank, for the jetpack the Air line makes possible.'],
       [stage('wf_stage_3')], deps=['forge3_cycle', 'tuner3', 'coolant', 'stators', 'cake', 'fins'], shape='gear', size=2.5, xp=300,
       rewards=[r_item('create:copper_backtank')] + r_title('FORGE STAGE III HOLDS', 'Station log, entry 6: there is a sky.', 'aqua'))
+quest('field_logs', 6, 4, 'Station 9', 'Forty collectors, nothing alive',
+      [GOAL + 'read the three &5Operator Terminals&r in the ruin of Station 9.',
+       '',
+       WHY + 'Station 9 had more power than any Forge before it. Its logs say why that was not enough.'],
+      [stage('wf_q_logs_field')], deps=['field'], optional=True)
+quest('routes3', 12, 2, 'Second Routes', 'Every material, two ways',
+      [GOAL + 'nothing to hand in. This page lists the second routes that open with the Air line.',
+       '',
+       WHY + 'from now on every Forge material can be made two ways. The main route costs Flux; the second one costs',
+       'another line\'s byproduct or an outpost\'s harvest. Which one you build is your puzzle.',
+       '',
+       '&7Forged Stone&r: Mechanical Press over a Basin, 250 mB Magma + 100 mB Cold Vapor -> 2 (no Inert Matter, no Dross).',
+       '&7Ferrous Lode&r: Strata Press, 2 Forged Stone + 1 Cinder + 100 mB Residual Heat.',
+       '&7Cupric Lode&r: Strata Press, 2 Forged Stone + 100 mB Deep Brine.',
+       '&7Magma&r: superheated Basin, 2 Forged Stone + 1 Dross -> 250 mB.'],
+      [check()], deps=['field_out', 'coolant'], optional=True)
 write_chapter('air', '03_air', 'Stage III: Air', 'minecraft:feather',
               ['Breath, lightning and the Ashen Field. About 10 hours.'])
 
@@ -376,6 +399,18 @@ quest('forge4', 14, 0, 'Forge Stage IV: Life', 'Sustain it',
        'Genesis parts.'],
       [stage('wf_stage_4')], deps=['forge4_cycle', 'tuner4', 'diamond', 'specimen2'], shape='gear', size=2.5, xp=400,
       rewards=[r_item('create:mechanical_crafter', 4)] + r_title('FORGE STAGE IV HOLDS', 'Station log, entry 7: something is growing.', 'green'))
+quest('grove_logs', 4, -3, 'Station 11', 'A forest on thin rock',
+      [GOAL + 'read the three &5Operator Terminals&r in the ruin of Station 11.',
+       '',
+       WHY + 'the last log before yours. It is addressed to Station 12.'],
+      [stage('wf_q_logs_grove')], deps=['grove'], optional=True)
+quest('routes4', 8, -3, 'More Second Routes', 'Life opens three more',
+      [GOAL + 'nothing to hand in. The second routes that open with the Life line.',
+       '',
+       '&7Pale Lode&r: Strata Press, 2 Forged Stone + 1 Dross + 100 mB Spore Acid.',
+       '&7Living Soil&r without a Grove Spore: 1 dirt + 4 Biomass + 200 mB Breath + 200 mB Spore Acid -> 1.',
+       '&7Resonant Crystal&r: 1 quartz + 2 lapis instead of redstone (lapis comes from Deep Brine leaching).'],
+      [check()], deps=['soil'], optional=True)
 write_chapter('life', '04_life', 'Stage IV: Life', 'minecraft:moss_block',
               ['Resonant Crystals, Living Soil and the Hollow Grove. About 13 hours.'])
 

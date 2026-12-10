@@ -57,6 +57,7 @@ Some quests wait for something to happen, not for an item. Scripts grant a stati
 | `wf_frag_shelf/field/grove` | a fragment is opened |
 | `wf_q_grown` | the world grows a ring after Genesis (upkeep) |
 | `wf_q_deck` | the Deck Layer lays deck |
+| `wf_q_logs_shelf/field/grove` | a player has read all three Operator Terminals in that fragment's ruin |
 
 Fragment entry quests use FTB's `dimension` task. "What Still Runs" observes `worldforge:formed_void_collector`
 (any formed piece of a Collector).

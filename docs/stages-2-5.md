@@ -83,6 +83,16 @@ Companion to `slice-01/DESIGN.md` (Stage 0–I). Same rules: pillars and off-lim
 - Fragments are void dimensions with a hand-built outpost site (built by script on first open), lag-light, no mobs.
 - **Rift Links** (send/receive, items and fluids) pair by Rift Key. Sender pays 50 mB Flux per transfer. Each link chunk-loads its own chunk.
 
+## 5b. Fragment ruins and second routes (2026-12-10)
+- **Ruins:** each fragment is built around the wreck of its failed station (Station 7 flooded deck and toppled tower,
+  Station 9 scorched collector field and dead Core, Station 11 sunken deck with stone trees grown through it). Derelict
+  blocks drop nothing. Three **Operator Terminals** per ruin (unbreakable) hold the operator's log; reading all three
+  grants `wf_q_logs_<fragment>` (optional quests). Code: `wfRuin()` in `worldforge_world_late.js`.
+- **Second routes** (design s10, see `docs/gap-analysis.md`): quenched Forged Stone (Magma + Cold Vapor, compacting),
+  Ferrous from Cinder + Residual Heat, Cupric from Deep Brine, Pale from Dross + Spore Acid, Magma from a superheated
+  Basin, Living Soil without a Spore, Resonant Crystal from lapis.
+- **Machine effects:** every working recipe ends with a themed particle/sound effect (`worldforge_fx.js`).
+
 ## 6. Byproduct consumer table
 | Byproduct | Made by | Consumed by |
 |---|---|---|

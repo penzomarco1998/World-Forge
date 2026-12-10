@@ -1043,6 +1043,33 @@
 				id: "minecraft:water_bucket"
 			}
 		}
+		{
+			id: "60A948ADB4040C77"
+			x: 18.0d
+			y: -2.0d
+			dependencies: [
+				"44E5D71D61241AE2"
+			]
+			optional: true
+			tasks: [
+				{
+					id: "24F4F393BCA03135"
+					type: "gamestage"
+					stage: "wf_q_logs_shelf"
+				}
+			]
+			rewards: [
+				{
+					id: "45D7FAB27D9F4F12"
+					type: "xp"
+					xp: 30
+				}
+			]
+			icon: {
+				count: 1
+				id: "worldforge:operator_terminal"
+			}
+		}
 	]
 	quest_links: [ ]
 }

@@ -35,6 +35,13 @@
 	]
 	quest.00DC301A3BD2E79C.quest_subtitle: "Sugar, heat, biomass"
 	quest.00DC301A3BD2E79C.title: "Wax Without Bees"
+	quest.00EF2AC2FF319C40.quest_desc: [
+		"&eGoal:&r read the three &5Operator Terminals&r in the ruin of Station 11."
+		""
+		"&bWhy:&r the last log before yours. It is addressed to Station 12."
+	]
+	quest.00EF2AC2FF319C40.quest_subtitle: "A forest on thin rock"
+	quest.00EF2AC2FF319C40.title: "Station 11"
 	quest.01582274CB581A3A.quest_desc: [
 		"&eGoal:&r build 2 Pattern Providers and 2 Molecular Assemblers."
 		""
@@ -634,6 +641,15 @@
 	]
 	quest.3EC29A733DC77400.quest_subtitle: "Air feeds Flow"
 	quest.3EC29A733DC77400.title: "Cold Tower"
+	quest.3EFB5EEA0C6C4F11.quest_desc: [
+		"&eGoal:&r nothing to hand in. The second routes that open with the Life line."
+		""
+		"&7Pale Lode&r: Strata Press, 2 Forged Stone + 1 Dross + 100 mB Spore Acid."
+		"&7Living Soil&r without a Grove Spore: 1 dirt + 4 Biomass + 200 mB Breath + 200 mB Spore Acid -> 1."
+		"&7Resonant Crystal&r: 1 quartz + 2 lapis instead of redstone (lapis comes from Deep Brine leaching)."
+	]
+	quest.3EFB5EEA0C6C4F11.quest_subtitle: "Life opens three more"
+	quest.3EFB5EEA0C6C4F11.title: "More Second Routes"
 	quest.3F0EB877DE4C222A.quest_desc: [
 		"&eGoal:&r look at the &5Void Collector&r on the east pad (its frame and conduit, not the controller)."
 		""
@@ -942,6 +958,19 @@
 	]
 	quest.5C8F6D596F7CA714.quest_subtitle: "Grow it in place"
 	quest.5C8F6D596F7CA714.title: "Condenser Fins"
+	quest.5D160FA5594794CB.quest_desc: [
+		"&eGoal:&r nothing to hand in. This page lists the second routes that open with the Air line."
+		""
+		"&bWhy:&r from now on every Forge material can be made two ways. The main route costs Flux; the second one costs"
+		"another line's byproduct or an outpost's harvest. Which one you build is your puzzle."
+		""
+		"&7Forged Stone&r: Mechanical Press over a Basin, 250 mB Magma + 100 mB Cold Vapor -> 2 (no Inert Matter, no Dross)."
+		"&7Ferrous Lode&r: Strata Press, 2 Forged Stone + 1 Cinder + 100 mB Residual Heat."
+		"&7Cupric Lode&r: Strata Press, 2 Forged Stone + 100 mB Deep Brine."
+		"&7Magma&r: superheated Basin, 2 Forged Stone + 1 Dross -> 250 mB."
+	]
+	quest.5D160FA5594794CB.quest_subtitle: "Every material, two ways"
+	quest.5D160FA5594794CB.title: "Second Routes"
 	quest.5D42E3AD19ADCF25.quest_desc: [
 		"&dOperator. Power holds. Now the Forge needs something to build with."
 		""
@@ -964,6 +993,15 @@
 	]
 	quest.5FAF8FB972C112C9.quest_subtitle: "Four Motes, one grain of matter"
 	quest.5FAF8FB972C112C9.title: "Matter From Nothing"
+	quest.60A948ADB4040C77.quest_desc: [
+		"&eGoal:&r read the three &5Operator Terminals&r in the ruin of Station 7."
+		""
+		"&bWhy:&r the operator who ran this piece of a Forge left a log of how it failed. Every log is a rule of the web."
+		""
+		"Use a terminal to read it. The ruin is set dressing and drops nothing."
+	]
+	quest.60A948ADB4040C77.quest_subtitle: "What the flood left"
+	quest.60A948ADB4040C77.title: "Station 7"
 	quest.617E1E0502C656A6.quest_desc: [
 		"&eGoal:&r build a &6Display Link&r and 4 Display Boards."
 		""
@@ -1037,6 +1075,13 @@
 	]
 	quest.6C7282C443D03ECE.quest_subtitle: "Catch the storm"
 	quest.6C7282C443D03ECE.title: "Charge Collector"
+	quest.6C7DA9289028176D.quest_desc: [
+		"&eGoal:&r read the three &5Operator Terminals&r in the ruin of Station 9."
+		""
+		"&bWhy:&r Station 9 had more power than any Forge before it. Its logs say why that was not enough."
+	]
+	quest.6C7DA9289028176D.quest_subtitle: "Forty collectors, nothing alive"
+	quest.6C7DA9289028176D.title: "Station 9"
 	quest.6C86D5D33C66B45B.quest_desc: [
 		"&eGoal:&r compact &e4 Biofuel&r."
 		""
