@@ -395,6 +395,30 @@
    "role": "encased shafts/pipes in station materials"
   },
   {
+   "slug": "create-deco",
+   "side": "both",
+   "stage": "0",
+   "role": "station hull, catwalks, cage lamps, sheet metal: the starting station is built from it (Stage 0 recipes from Inert Matter)"
+  },
+  {
+   "slug": "create-prismatic-shine",
+   "side": "both",
+   "stage": "II",
+   "role": "glass casings so running machines stay visible (the ending is watching the factory)"
+  },
+  {
+   "slug": "escalated",
+   "side": "both",
+   "stage": "I",
+   "role": "kinetic escalators and moving walkways across the growing deck"
+  },
+  {
+   "slug": "hypertube",
+   "side": "both",
+   "stage": "II",
+   "role": "kinetic player tubes between station decks and outlying platforms"
+  },
+  {
    "slug": "almostunified",
    "side": "both",
    "stage": "-",
