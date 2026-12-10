@@ -135,6 +135,14 @@ CustomMachineryEvents.recipeFunction('wf_collector_start', ctx => {
 })
 
 // END: deliver the Flux worked out at the start of this 1 s cycle.
+// Flux Condenser END: quest "Let It Run" (slice-01/tools/quests_early.py) waits for a cycle that finished with
+// no player within 12 blocks, i.e. the Condenser runs on Turbine power while the player is elsewhere.
+CustomMachineryEvents.recipeFunction('wf_condenser_end', ctx => {
+  let b = ctx.block, near = false
+  b.level.players.forEach(p => { if (p.distanceToSqr(b.x + 0.5, b.y + 0.5, b.z + 0.5) < 144) near = true })
+  if (!near) wfQuestFlag(b.level.server, 'wf_q_hands_free')
+})
+
 CustomMachineryEvents.recipeFunction('wf_collector_end', ctx => {
   let mb = ctx.machine.data.getInt('cycle_mb')
   if (mb > 0) ctx.machine.addFluidToTank('flux', Fluid.of('worldforge:void_flux', mb), false)

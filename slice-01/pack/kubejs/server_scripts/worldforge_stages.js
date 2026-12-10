@@ -313,7 +313,7 @@ CustomMachineryEvents.recipeFunction('wf_upkeep_end', ctx => {
   let last = store.getLong('wf_upkeep_t'), streak = store.getInt('wf_upkeep_streak')
   streak = (last > 0 && now - last > WF2.CYCLE + WF2.GAP_GRACE) ? 1 : streak + 1
   store.putLong('wf_upkeep_t', now); store.putInt('wf_upkeep_streak', streak)
-  if (streak % WF_UPKEEP.GROW_EVERY == 0) wfGrowRing(server)
+  if (streak % WF_UPKEEP.GROW_EVERY == 0) { wfGrowRing(server); wfQuestFlag(server, 'wf_q_grown') } // quest 'upkeep'
 })
 function wf2UpkeepDiagnose(ctx) {
   let m = ctx.machine, missing = []
