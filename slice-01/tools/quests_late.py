@@ -2,251 +2,431 @@
 # Spec: docs/stages-2-5.md. Numbers must match server_scripts/worldforge_stages.js and worldforge_recipes_late.js.
 # Fluids are shown as filled buckets (FTB fluid tasks only fill through a Task Screen block). Bottling a fluid
 # also teaches the Spout / tank-bucket step that several recipes need (Specimen Vat, Tuners, Rift Keys).
+# Same writing and reward rules as quests_early.py.
 
 # ================================================================= STAGE II — FLOW
+XP[0] = 30
 quest('flow', 0, 0, 'Flow', 'Station log: the rock holds',
       ['&dOperator. The rock ring holds. Now it needs water, and the water needs heat.',
        '',
-       'Stage II brings the &3Flow&r line: a &3Fractional Tower&r splits Void Flux into Water, Brine, Vapor and Magma.',
+       'Stage II is the &3Flow&r line: a &3Fractional Tower&r splits Void Flux into Water, Brine, Vapor and Magma.',
        'Every fraction has a job somewhere else. A tank nobody drains stops the whole tower.',
        '',
        'The goal: &eForge Stage II&r, every 30 s for 12 minutes: 10 Forged Stone, 2 Ferrous, 1 Cupric, 1 Pale Lode,',
-       '1 B Water, 200 mB Magma and a fresh Flow Charge. You may now run &e4 Collectors&r.'],
-      [check()], deps=['forge1'], shape='gear', size=2.0)
+       '1 B Water, 200 mB Magma and a fresh Flow Charge. You may now run &e4 Collectors&r.',
+       '',
+       '&7Old log, Station 7: "Brine everywhere. We split the Flux and never asked where the Brine would go."'],
+      [check()], deps=['forge1'], shape='gear', size=2.0, xp=30)
 quest('smelter', 2, -1, 'Lode Smelter', 'Heat is a byproduct',
-      ['The &6Lode Smelter&r smelts 2 crushed ore with 1 Biofuel into 2 ingots at 64 RPM, and keeps the waste heat as',
-       '&cResidual Heat&r (250 mB a cycle). With nothing to smelt, 1 Dross + 1 Biofuel give 400 mB heat on their own.',
+      [GOAL + 'build a &6Lode Smelter&r and bottle a bucket of &cResidual Heat&r.',
        '',
-       'Crust makes the heat. Flow runs on it. Bottle some to prove it flows: pipe the heat into a Create Fluid Tank and',
-       'right-click the tank with an empty bucket (a Spout over a Depot fills buckets automatically).'],
-      [machine('lode_smelter'), bucket('residual_heat')], deps=['flow'])
+       WHY + 'the Fractional Tower runs on heat, and the only heat out here is what smelting leaves behind.',
+       'Crust makes the heat; Flow runs on it.',
+       '',
+       'It smelts 2 crushed ore + 1 Biofuel into 2 ingots at 64 RPM and keeps 250 mB heat a cycle. With nothing to smelt,',
+       '1 Dross + 1 Biofuel give 400 mB. Pipe the heat into a Fluid Tank and right-click it with an empty bucket',
+       '(a Spout over a Depot does this automatically).'],
+      [machine('lode_smelter'), bucket('residual_heat')], deps=['flow'], rewards=[r_item('create:fluid_tank', 2)])
 quest('tower', 4, 0, 'Fractional Tower', 'Taller, not more',
-      ['Build a &3Fractional Tower&r and stack &3Tower Sections&r straight on top of it (1 to 6).',
-       'Every 5 s each section burns 100 mB Flux + 25 mB Residual Heat and splits off one more fraction:',
-       '&71&r Water, &72&r Brine, &73&r Vapor, &74-5&r Magma, &76&r more Brine.',
+      [GOAL + 'build a &3Fractional Tower&r and craft &e4 Tower Sections&r.',
        '',
-       'You may run &e1 tower&r in this stage. Grow it upward.'],
-      [machine('fractional_tower'), item(W('tower_section'), 4)], deps=['smelter'])
+       WHY + 'every fluid in Stage II comes out of this tower. You may run only one in this stage, so it grows upward.',
+       '',
+       'Stack 1 to 6 Sections straight on top. Every 5 s each section burns 100 mB Flux + 25 mB heat and splits off',
+       'one more fraction: &71&r Water, &72&r Brine, &73&r Vapor, &74-5&r Magma, &76&r more Brine.'],
+      [machine('fractional_tower'), item(W('tower_section'), 4)], deps=['smelter'],
+      rewards=[r_item('create:fluid_pipe', 16), r_item('create:fluid_valve', 2)])
 quest('fractions', 6, 0, 'Four Fractions', 'Water, Brine, Vapor, Magma',
-      ['Run the tower until every fraction flows, and bottle one bucket of each.',
-       'Magma is lava. Water is real water. Neither comes back for free: there are no infinite sources here,',
+      [GOAL + 'run the tower until every fraction flows and bottle one bucket of each.',
+       '',
+       WHY + 'each fraction feeds a different line. If one backs up, the tower stops, so each needs somewhere to go.',
+       '',
+       'Magma is lava and Water is real water. Neither comes back for free: there are no infinite sources here,',
        'and lava meeting water makes only &8Barren Rock&r.'],
       [item('minecraft:water_bucket'), bucket('brine'), bucket('vapor'), item('minecraft:lava_bucket')],
-      deps=['tower'], rewards=[r_item('create:fluid_tank', 2)])
+      deps=['tower'], rewards=[r_item('create:fluid_tank', 4), r_item('create:smart_fluid_pipe', 2)])
 quest('vapor', 8, -2, 'Vapor Condenser', 'The seed of Air',
-      ['The tower\'s Vapor has to go somewhere. A &bVapor Condenser&r turns 100 mB Vapor into 50 mB &bBreath&r and 50 mB Water.',
+      [GOAL + 'build a &bVapor Condenser&r and bottle a bucket of &bBreath&r.',
        '',
-       'Breath is the first product of the Air line. You will need far more of it later.'],
-      [machine('vapor_condenser'), bucket('breath')], deps=['fractions'])
+       WHY + 'Vapor that goes nowhere stops the tower. Condensed, it gives Breath, the first product of the Air line.',
+       '',
+       '100 mB Vapor become 50 mB Breath and 50 mB Water.'],
+      [machine('vapor_condenser'), bucket('breath')], deps=['fractions'], rewards=[r_item('create:spout')])
 quest('dirt', 10, -2, 'Fertile Strata', 'Ground that can hold life',
-      ['Mix 1 Dross + 250 mB Water + 100 mB Breath in a Mechanical Mixer: one block of &6dirt&r.',
-       'Crust, Flow and Air in one block. Remember it: Life will need a lot of it.'],
-      [item('minecraft:dirt', 8)], deps=['vapor'])
+      [GOAL + 'mix &e8 dirt&r.',
+       '',
+       WHY + 'dirt is Crust, Flow and Air in one block. Life will need a lot of it, and the Shelf\'s gates want it too.',
+       '',
+       '1 Dross + 250 mB Water + 100 mB Breath in a Mechanical Mixer.'],
+      [item('minecraft:dirt', 8)], deps=['vapor'], rewards=[r_item('create:mechanical_mixer')])
 quest('culturer', 8, 2, 'Spore Culturer', 'Life feeds Crust',
-      ['A &aSpore Culturer&r turns 2 Biomass + 250 mB Water into 100 mB &aSpore Acid&r.',
-       'Acid frees gold from a Lode. Later it feeds soil and specimens. The Specimen Vat recipe takes a bucket of it.'],
-      [machine('spore_culturer'), bucket('spore_acid')], deps=['fractions'])
+      [GOAL + 'build a &aSpore Culturer&r and bottle a bucket of &aSpore Acid&r.',
+       '',
+       WHY + 'acid frees gold from a Lode, and later feeds soil and specimens.',
+       '',
+       '2 Biomass + 250 mB Water make 100 mB Spore Acid.'],
+      [machine('spore_culturer'), bucket('spore_acid')], deps=['fractions'], rewards=[r_item('create:item_drain')])
 quest('leach', 10, 0, 'Leaching Vat', 'Brine finds what crushing can\'t',
-      ['A &6Leaching Vat&r soaks a Lode in 250 mB Brine:',
-       'Ferrous: 2 crushed iron + 2 redstone. Cupric: 2 crushed copper + 1 quartz. Pale: 2 crushed zinc.',
-       'Add 100 mB Spore Acid to a Ferrous Lode and gold comes out with the iron.',
-       'Brine also erodes 2 Forged Stone into 2 sand.'],
-      [machine('leaching_vat'), item('minecraft:redstone', 8), item('minecraft:quartz', 4)], deps=['fractions', 'culturer'])
+      [GOAL + 'build a &6Leaching Vat&r, leach &e8 redstone&r and &e4 quartz&r.',
+       '',
+       WHY + 'redstone, quartz, zinc and gold are not in any Lode you can crush. Brine draws them out.',
+       '',
+       'A Lode soaked in 250 mB Brine: Ferrous gives 2 crushed iron + 2 redstone, Cupric 2 crushed copper + 1 quartz,',
+       'Pale 2 crushed zinc. Add 100 mB Spore Acid to a Ferrous Lode and gold comes out with the iron.'],
+      [machine('leaching_vat'), item('minecraft:redstone', 8), item('minecraft:quartz', 4)], deps=['fractions', 'culturer'],
+      rewards=[r_item('create:redstone_link', 2)])
 quest('gold', 12, 1, 'Gold', 'Three lines, one ingot',
-      ['Gold needs Crust (the Lode), Flow (Brine) and Life (Spore Acid). Smelt the crushed gold.'],
-      [item('minecraft:gold_ingot', 8)], deps=['leach'])
+      [GOAL + 'smelt &e8 gold ingots&r.',
+       '',
+       WHY + 'gold is the first metal that needs three lines at once: Crust for the Lode, Flow for Brine, Life for acid.',
+       'Brass, computers and logic all wait on it.'],
+      [item('minecraft:gold_ingot', 8)], deps=['leach'], rewards=[r_item('functionalstorage:copper_upgrade', 2)])
 quest('pale', 12, -1, 'Pale Lode', 'Zinc',
-      ['The Strata Press makes a &7Pale Lode&r from 2 Forged Stone + 1 Inert Matter + 100 mB Brine.',
-       'Leach it, smelt it: zinc.'],
-      [item(W('pale_lode'), 4), item('create:zinc_ingot', 8)], deps=['leach'])
+      [GOAL + 'press &e4 Pale Lodes&r and smelt &e8 zinc ingots&r.',
+       '',
+       WHY + 'zinc makes brass, and every Forge cycle from now on eats a Pale Lode.',
+       '',
+       'Strata Press: 2 Forged Stone + 1 Inert Matter + 100 mB Brine. Leach it, smelt it.'],
+      [item(W('pale_lode'), 4), item('create:zinc_ingot', 8)], deps=['leach'], rewards=[r_item('create:andesite_funnel', 4)])
 quest('sand', 12, -3, 'Sand and Glass', 'Brine erosion',
-      ['2 Forged Stone + 100 mB Brine in the Leaching Vat give 2 sand. Smelt it. Sand + Dross + water in a mixer make clay.'],
-      [item('minecraft:glass', 16)], deps=['leach'])
+      [GOAL + 'make &e16 glass&r.',
+       '',
+       WHY + 'glass means windows, tanks you can see into, and later the Ashen Field\'s gate.',
+       '',
+       '2 Forged Stone + 100 mB Brine in the Leaching Vat give 2 sand. Smelt it. Sand + Dross + water in a mixer make clay.'],
+      [item('minecraft:glass', 16)], deps=['leach'], rewards=[r_item('create:framed_glass', 16)])
 quest('ember', 14, 0, 'Flux Ember', 'A burner with no blaze',
-      ['There are no blazes in the void. A &dFlux Ember&r (lava bucket + 4 Biofuel + Flux Coil) lights an empty Blaze Burner',
-       '(iron sheets around Forged Stone). It burns Biofuel.',
-       'Heated mixing is open: copper and zinc make &6brass&r.'],
-      [item('create:blaze_burner'), item('create:brass_ingot', 16)], deps=['pale', 'gold'])
+      [GOAL + 'light a &6Blaze Burner&r and mix &e16 brass&r.',
+       '',
+       WHY + 'brass is the gate to precise Create: arms, smart chutes, brass funnels, the logistics network.',
+       '',
+       'There are no blazes in the void. A &dFlux Ember&r (lava bucket + 4 Biofuel + Flux Coil) lights an empty',
+       'Blaze Burner (iron sheets around Forged Stone). It burns Biofuel. Heated mixing turns copper and zinc into brass.'],
+      [item('create:blaze_burner'), item('create:brass_ingot', 16)], deps=['pale', 'gold'],
+      rewards=[r_item('create:brass_hand'), r_item('create:electron_tube', 4)])
 quest('slides2', 6, 3, 'More Slides', 'Wood, sugar, hide',
-      ['New Culture Slides for the Planter: &6Ligneous&r (2 logs), &aSaccharine&r (2 sugar cane), &6Hide&r (1 leather).'],
-      [item(W('culture_slide_hide'))], deps=['flow'])
+      [GOAL + 'craft a &6Hide&r Culture Slide.',
+       '',
+       WHY + 'leather, sugar and more wood, without a single animal or tree farm.',
+       '',
+       'New Slides for the Planter: &6Ligneous&r (2 logs), &aSaccharine&r (2 sugar cane), &6Hide&r (1 leather).'],
+      [item(W('culture_slide_hide'))], deps=['flow'], rewards=[r_item('minecraft:name_tag', 2)])
 quest('specimen', 10, 3, 'Specimen Vat', 'Life you make',
-      ['Nothing spawns out here. A &aSpecimen Vat&r grows one creature from a &aSpecimen Template&r,',
-       '4 Biomass, 100 mB Spore Acid and 200 mB Flux, every 30 s, on top of the Vat. One alive at a time.',
+      [GOAL + 'build a &aSpecimen Vat&r, make a Bovine Template and grow a creature.',
        '',
-       'Templates now: Arachnid (spider), Bovine (cow), Gelatinous (slime). Build the kill floor yourself.',
-       'Specimens can\'t breed and fade after 10 minutes. Grow one.'],
-      [machine('specimen_vat'), item(W('specimen_bovine')), stage('wf_q_specimen')], deps=['culturer', 'slides2'])
+       WHY + 'nothing spawns out here. Every drop a mob gives, you grow on purpose.',
+       '',
+       'The Vat grows one creature from a &aSpecimen Template&r, 4 Biomass, 100 mB Spore Acid and 200 mB Flux every 30 s,',
+       'on top of the Vat, one at a time. Templates now: Arachnid (spider), Bovine (cow), Gelatinous (slime).',
+       'Specimens cannot breed and fade after 10 minutes. Build the kill floor yourself.'],
+      [machine('specimen_vat'), item(W('specimen_bovine')), stage('wf_q_specimen')], deps=['culturer', 'slides2'],
+      rewards=[r_item('minecraft:iron_sword')])
 quest('anchor', 16, 0, 'Rift Anchor', 'Somewhere else, once',
-      ['The &5Rift Anchor&r opens a &5World Fragment&r: a piece of an earlier Forge that failed.',
-       'Put an &5Attuned Rift Key&r inside and feed it the opening cost once:',
-       '&3Drowned Shelf&r: 8 Pale Lode, 16 Forged Stone, 4 B Water, 1 B Magma.'],
-      [machine('rift_anchor'), item(W('rift_key_shelf')), stage('wf_frag_shelf')], deps=['ember'])
-quest('shelf_go', 18, 0, 'Step Through', 'The Drowned Shelf',
-      ['Sneak and use the Anchor (key inside, fragment open) to step through. The &5Return Anchor&r on the other side brings',
-       'you home. Read the old operator\'s notes: they say which line failed here, and why.'],
-      [dim('worldforge:drowned_shelf')], deps=['anchor'])
-quest('shelf', 20, -1, 'Brine Vent Outpost', 'Its Flow line overflowed',
-      ['Brine Vents are the only thing still running down there. A &3Deep Brine Well&r on a vent pumps 20 mB/s &3Deep Brine&r',
-       'with no power. Collectors do not work in fragments: there is no void to draw from.'],
-      [machine('deep_brine_well'), bucket('deep_brine')], deps=['shelf_go'])
-quest('links', 20, 1, 'Rift Links', 'An outpost that ships home',
-      ['A &5Rift Link&r (send) and a Rift Link (receive) holding Rift Keys with the &esame name&r move items and fluids between',
-       'any two places. The sender pays &e50 mB Flux per transfer&r, so the outpost needs Flux shipped in.',
-       'Name keys on an anvil to run several channels. Ship something home.'],
-      [machine('rift_link_send'), machine('rift_link_receive'), stage('wf_q_rift')], deps=['shelf_go'],
-      rewards=[r_item(W('rift_key'), 2)])
-quest('tuner2', 22, 0, 'Collector Tuner Mk II', 'Six Vanes',
-      ['Deep Brine makes the &dCollector Tuner Mk II&r: a Collector with it in its tuner slot counts up to &e6 Vanes&r.',
-       'Deep Brine also gives a richer leach: more gold, quartz and lapis per Lode.'],
-      [item(W('collector_tuner'))], deps=['shelf', 'links'])
-quest('former', 16, 3, 'Charge Former', 'A Charge for every stage',
-      ['From now on each Forge stage takes its own fresh Charge. The &6Charge Former&r makes them with a Charge Mold:',
-       '&3Flow Charge&r = 1 Forged Stone + 250 mB Water + 100 mB Magma, 64 RPM. Fresh for 60 s.'],
-      [machine('charge_former'), item(W('flow_charge'))], deps=['fractions'])
-quest('forge2_cycle', 22, 2.5, 'First Flow Cycle', 'Fluids into the Core',
-      ['The Core now has &3Water&r and &3Magma&r tanks. Pipe both in, add the items and a fresh Flow Charge, give it 64 RPM,',
-       'and run one cycle.'],
-      [stage('wf_q_forge_2')], deps=['former', 'pale'])
-quest('forge2', 24, 1, 'Forge Stage II: Flow', 'Sustain it',
-      ['Every 30 s the Core takes &710 Forged Stone, 2 Ferrous, 1 Cupric, 1 Pale Lode&r, &31 B Water, 200 mB Magma&r and',
-       '&31 fresh Flow Charge&r, at 64 RPM. It needs &e24 cycles&r (12 minutes).',
-       'A missed cycle costs 2 cycles of progress instead of a full reset.',
+      [GOAL + 'build a &5Rift Anchor&r, attune a key and open the &3Drowned Shelf&r.',
        '',
-       'When it holds, water fills the low places in the rock.'],
-      [stage('wf_stage_2')], deps=['tuner2', 'forge2_cycle', 'dirt', 'specimen', 'sand'], shape='gear', size=2.5)
+       WHY + 'some things only exist in the pieces of earlier Forges. Deep Brine, which the Tuner Mk II needs, is one.',
+       '',
+       'A &5World Fragment&r is a piece of a Forge that failed. Put an &5Attuned Rift Key&r inside the Anchor and feed it',
+       'the opening cost once: &e8 Pale Lode, 16 Forged Stone, 4 B Water, 1 B Magma&r.'],
+      [machine('rift_anchor'), item(W('rift_key_shelf')), stage('wf_frag_shelf')], deps=['ember'],
+      rewards=[r_item('minecraft:spyglass')])
+quest('shelf_go', 18, 0, 'Step Through', 'The Drowned Shelf',
+      [GOAL + 'step through into the Drowned Shelf.',
+       '',
+       WHY + 'the old operator\'s notes there say which line failed, and why. Learn from Station 7.',
+       '',
+       'Sneak and use the Anchor (key inside, fragment open). The &5Return Anchor&r on the other side brings you home.'],
+      [dim('worldforge:drowned_shelf')], deps=['anchor'], rewards=[r_item('minecraft:lantern', 8)])
+quest('shelf', 20, -1, 'Brine Vent Outpost', 'Its Flow line overflowed',
+      [GOAL + 'build a &3Deep Brine Well&r on a vent and bottle a bucket of &3Deep Brine&r.',
+       '',
+       WHY + 'Deep Brine makes the Tuner Mk II and a richer leach (more gold, quartz and lapis per Lode).',
+       '',
+       'A Well on a Brine Vent pumps 20 mB/s with no power. Collectors do not work in fragments: there is no void here.'],
+      [machine('deep_brine_well'), bucket('deep_brine')], deps=['shelf_go'], rewards=[r_item('create:fluid_tank', 4)])
+quest('links', 20, 1, 'Rift Links', 'An outpost that ships home',
+      [GOAL + 'build a Rift Link sender and receiver and ship something through.',
+       '',
+       WHY + 'an outpost is only useful if its output reaches the station without you carrying it.',
+       '',
+       'A sender and a receiver holding Rift Keys with the &esame name&r move items and fluids between any two places.',
+       'The sender pays &e50 mB Flux per transfer&r, so the outpost needs Flux shipped in.',
+       'Name keys on an anvil to run several channels.'],
+      [machine('rift_link_send'), machine('rift_link_receive'), stage('wf_q_rift')], deps=['shelf_go'],
+      rewards=[r_item(W('rift_key'), 2), r_item('minecraft:anvil')])
+quest('tuner2', 22, 0, 'Collector Tuner Mk II', 'Six Vanes',
+      [GOAL + 'craft a &dCollector Tuner Mk II&r.',
+       '',
+       WHY + 'Flux income is the cap on everything. A Collector with the Tuner in its slot counts up to &e6 Vanes&r.'],
+      [item(W('collector_tuner'))], deps=['shelf', 'links'], rewards=[r_item(W('void_grating'), 16)])
+quest('former', 16, 3, 'Charge Former', 'A Charge for every stage',
+      [GOAL + 'build a &6Charge Former&r and make a &3Flow Charge&r.',
+       '',
+       WHY + 'from now on each Forge stage takes its own fresh Charge, and the Strata Press is busy with Lodes.',
+       '',
+       'With a Charge Mold: &3Flow Charge&r = 1 Forged Stone + 250 mB Water + 100 mB Magma, 64 RPM. Fresh for 60 s.'],
+      [machine('charge_former'), item(W('flow_charge'))], deps=['fractions'], rewards=[r_item('create:depot', 2)])
+quest('forge2_cycle', 22, 2.5, 'First Flow Cycle', 'Fluids into the Core',
+      [GOAL + 'run one Stage II Forge cycle.',
+       '',
+       WHY + 'the Core now takes fluids too. One cycle by hand shows which tanks and pipes the line still lacks.',
+       '',
+       'Pipe Water and Magma into the Core\'s tanks, add the items and a fresh Flow Charge, 64 RPM.'],
+      [stage('wf_q_forge_2')], deps=['former', 'pale'], rewards=[r_item('create:mechanical_pump', 2)])
+quest('forge2', 24, 1, 'Forge Stage II: Flow', 'Sustain it',
+      [GOAL + 'sustain Forge Stage II for &e24 cycles&r (12 minutes).',
+       '',
+       WHY + 'two lines must now run side by side, at rate, without you.',
+       '',
+       'Every 30 s: &710 Forged Stone, 2 Ferrous, 1 Cupric, 1 Pale Lode&r, &31 B Water, 200 mB Magma&r and',
+       '&31 fresh Flow Charge&r, at 64 RPM. A missed cycle costs 2 cycles of progress instead of a full reset.',
+       '',
+       'When it holds, water fills the low places in the rock. Reward: a Portable Storage Interface pair, for trains',
+       'and contraptions that carry your outposts\' output.'],
+      [stage('wf_stage_2')], deps=['tuner2', 'forge2_cycle', 'dirt', 'specimen', 'sand'], shape='gear', size=2.5, xp=200,
+      rewards=[r_item('create:portable_storage_interface', 2)] + r_title('FORGE STAGE II HOLDS', 'Station log, entry 5: there are seas below.', 'aqua'))
 write_chapter('flow', '02_flow', 'Stage II: Flow', 'minecraft:water_bucket',
               ['Water, heat, zinc, gold and the first World Fragment. About 10 hours.'])
 
 # ================================================================= STAGE III — AIR
+XP[0] = 40
 quest('air', 0, 0, 'Air', 'Station log: seas below',
       ['&dOperator. There is water below the deck now. Above it there is still nothing: no sky, no weather.',
        '',
        'Stage III is the &bAir&r line: machines that must &esee the sky&r. Build up, not in.',
        'The goal: &eForge Stage III&r adds Breath and Storm Charges to everything before, for 15 minutes.',
-       'You may now run &e6 Collectors&r and &e2 Fractional Towers&r.'],
-      [check()], deps=['forge2'], shape='gear', size=2.0)
+       'You may now run &e6 Collectors&r and &e2 Fractional Towers&r.',
+       '',
+       '&7Old log, Station 9: "The storm gave us all the power we wanted. Nothing would grow in it."'],
+      [check()], deps=['forge2'], shape='gear', size=2.0, xp=40)
 quest('atmo', 2, 0, 'Atmospheric Condenser', 'Breath at scale',
-      ['An &bAtmospheric Condenser&r with open sky above it turns 200 mB Vapor + 100 mB Flux into 150 mB Breath',
-       '+ 50 mB &bCold Vapor&r, at 64 RPM. Grow it in place with up to 2 &bCondenser Fins&r: x1.5, x2.'],
-      [machine('atmospheric_condenser'), bucket('cold_vapor')], deps=['air'])
+      [GOAL + 'build an &bAtmospheric Condenser&r and bottle a bucket of &bCold Vapor&r.',
+       '',
+       WHY + 'Stage III needs ten times the Breath the Vapor Condenser gives, and its Cold Vapor cools the tower.',
+       '',
+       'With open sky above it: 200 mB Vapor + 100 mB Flux become 150 mB Breath + 50 mB Cold Vapor, at 64 RPM.'],
+      [machine('atmospheric_condenser'), bucket('cold_vapor')], deps=['air'], rewards=[r_item('create:fluid_tank', 4)])
 quest('fins', 4, -2, 'Condenser Fins', 'Grow it in place',
-      ['A &bCondenser Fin&r (iron sheets, a bucket of Breath, a Flux Coil) in the Condenser\'s fin slot: two fins double its output.'],
-      [item(W('condenser_fin'), 2)], deps=['atmo'])
+      [GOAL + 'craft &e2 Condenser Fins&r.',
+       '',
+       WHY + 'two Fins double a Condenser\'s output for a fraction of a second Condenser\'s cost.',
+       '',
+       'Iron sheets, a bucket of Breath and a Flux Coil. They go in the Condenser\'s fin slot: x1.5, then x2.'],
+      [item(W('condenser_fin'), 2)], deps=['atmo'], rewards=[r_item('create:spout')])
 quest('coolant', 6, -2, 'Cold Tower', 'Air feeds Flow',
-      ['Pipe Cold Vapor into a Fractional Tower\'s coolant tank: 25 mB per section per cycle, and &eevery fraction x1.5&r.',
-       'This is the interlock of the stage. Skip it and the numbers don\'t work.'],
-      [stage('wf_q_cooled')], deps=['atmo'])
+      [GOAL + 'run a Fractional Tower with Cold Vapor in its coolant tank.',
+       '',
+       WHY + 'cooled, &eevery fraction comes out x1.5&r. Skip this interlock and the Stage III numbers do not work.',
+       '',
+       'The tower uses 25 mB Cold Vapor per section per cycle.'],
+      [stage('wf_q_cooled')], deps=['atmo'], rewards=[r_item('create:smart_fluid_pipe', 4)])
 quest('storm', 4, 2, 'Charge Collector', 'Catch the storm',
-      ['A &eCharge Collector&r under open sky catches a &eStorm Charge&r every 90 s here. That is far too slow,',
-       'but it is enough to open the &eAshen Field&r. Up to 2 here.'],
-      [machine('charge_collector'), item(W('storm_charge'), 4)], deps=['air'])
+      [GOAL + 'build a &eCharge Collector&r and catch &e4 Storm Charges&r.',
+       '',
+       WHY + 'Storm Charges power everything electric, and four of them open the Ashen Field, where the storm never stops.',
+       '',
+       'Under open sky it catches one every 90 s here. Far too slow for a line, but enough to open the gate. Up to 2 here.'],
+      [machine('charge_collector'), item(W('storm_charge'), 4)], deps=['air'], rewards=[r_item('minecraft:lightning_rod', 2)])
 quest('field', 6, 2, 'The Ashen Field', 'It had energy but no Life',
-      ['Attune a key and open the &eAshen Field&r: 16 glass, 4 Storm Charge, 4 B Breath, 2 B Vapor. Then step through.',
-       'Its storm never stops. Charge Collectors there catch a Storm Charge &eevery 6 s&r, and Cinder with it. Up to 4 there.'],
-      [item(W('rift_key_field')), stage('wf_frag_field'), dim('worldforge:ashen_field')], deps=['storm'])
+      [GOAL + 'attune a key, open the &eAshen Field&r and step through.',
+       '',
+       WHY + 'there, Charge Collectors catch a Storm Charge &eevery 6 s&r, with Cinder on the side. Up to 4 there.',
+       '',
+       'Opening cost: 16 glass, 4 Storm Charge, 4 B Breath, 2 B Vapor.'],
+      [item(W('rift_key_field')), stage('wf_frag_field'), dim('worldforge:ashen_field')], deps=['storm'],
+      rewards=[r_item(W('rift_key'), 2)])
 quest('field_out', 8, 2, 'Storm Outpost', 'Ship the lightning home',
-      ['Run Charge Collectors in the Field and ship the Charges home over a Rift Link.',
+      [GOAL + 'collect &e32 Storm Charges&r and make &e8 gunpowder&r.',
+       '',
+       WHY + 'Stage III eats a Storm Charge every cycle. Only an outpost in the Field shipping home over a Rift Link keeps up.',
+       '',
        'Cinder + Dross = 2 gunpowder.'],
-      [item(W('storm_charge'), 32), item('minecraft:gunpowder', 8)], deps=['field'])
+      [item(W('storm_charge'), 32), item('minecraft:gunpowder', 8)], deps=['field'], rewards=[r_item('create:item_vault', 4)])
 quest('cake', 10, 3, 'Blaze Cake', 'Superheat',
-      ['Storm Charge + 2 Biofuel + sugar = a blaze cake. Feed it to a Blaze Burner: superheated mixing is open.'],
-      [item('create:blaze_cake')], deps=['field_out'])
+      [GOAL + 'bake a &6blaze cake&r.',
+       '',
+       WHY + 'superheated mixing opens the late recipes: void pearls, levitite and more.',
+       '',
+       'Storm Charge + 2 Biofuel + sugar. Feed it to a Blaze Burner.'],
+      [item('create:blaze_cake')], deps=['field_out'], rewards=[r_item('create:blaze_burner')])
 quest('tuner3', 10, 1, 'Collector Tuner Mk III', 'Ten Vanes',
-      ['Storm Charges and Breath upgrade a Mk II Tuner into &dMk III&r: &e10 Vanes&r per Collector.'],
-      [item(W('collector_tuner_storm'))], deps=['field_out'])
+      [GOAL + 'upgrade a Tuner to &dMk III&r.',
+       '',
+       WHY + '&e10 Vanes&r per Collector. Stage III burns Flux in three lines at once.',
+       '',
+       'Storm Charges and Breath upgrade a Mk II Tuner.'],
+      [item(W('collector_tuner_storm'))], deps=['field_out'], rewards=[r_item(W('void_grating'), 32)])
 quest('stators', 8, -2, 'Full Stators', 'More power, same turbine',
-      ['A Flux Turbine grows in place: 0-3 Turbine Stators give 2048 / 3072 / 4096 / 6144 SU for 25 / 30 / 35 / 45 mB/s Flux.'],
-      [item(W('turbine_stator'), 3)], deps=['atmo'])
+      [GOAL + 'have &e3 Turbine Stators&r.',
+       '',
+       WHY + '128 RPM machines are coming (Resonance Chamber, Genesis). Three Stators give a Turbine 6144 SU.',
+       '',
+       '0-3 Stators: 2048 / 3072 / 4096 / 6144 SU for 25 / 30 / 35 / 45 mB/s Flux.'],
+      [item(W('turbine_stator'), 3)], deps=['atmo'], rewards=[r_item('create:rotation_speed_controller')])
 quest('air_charge', 8, 0, 'Air Charge', 'Glass, Breath, lightning',
-      ['&bAir Charge&r = 1 glass + 1 Storm Charge + 200 mB Breath in the Charge Former. Fresh for 60 s.'],
-      [item(W('air_charge'))], deps=['atmo', 'field_out'])
+      [GOAL + 'make an &bAir Charge&r.',
+       '',
+       WHY + 'Stage III\'s Charge. It joins Crust, Flow and Air in one item, fresh for 60 s.',
+       '',
+       '1 glass + 1 Storm Charge + 200 mB Breath in the Charge Former.'],
+      [item(W('air_charge'))], deps=['atmo', 'field_out'], rewards=[r_item('create:mechanical_arm')])
 quest('forge3_cycle', 10, -1, 'First Air Cycle', 'Breath into the Core',
-      ['The Core\'s third tank takes &bBreath&r. Run one Stage III cycle.'],
-      [stage('wf_q_forge_3')], deps=['air_charge'])
+      [GOAL + 'run one Stage III Forge cycle.',
+       '',
+       WHY + 'the Core\'s third tank takes Breath. One cycle tells you if the Air line can keep up.'],
+      [stage('wf_q_forge_3')], deps=['air_charge'], rewards=[r_item('create:display_link'), r_item('create:display_board', 4)])
 quest('forge3', 12, 0, 'Forge Stage III: Air', 'Sustain it',
-      ['Every 30 s: &720 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge&r, &32 B Water, 400 mB Magma, 600 mB Breath&r',
-       'and &b1 fresh Air Charge&r, 64 RPM. &e30 cycles&r (15 minutes). When it holds, the sky opens.'],
-      [stage('wf_stage_3')], deps=['forge3_cycle', 'tuner3', 'coolant', 'stators', 'cake', 'fins'], shape='gear', size=2.5)
+      [GOAL + 'sustain Forge Stage III for &e30 cycles&r (15 minutes).',
+       '',
+       WHY + 'three lines and an outpost, all at rate.',
+       '',
+       'Every 30 s: &720 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge&r, &32 B Water, 400 mB Magma,',
+       '600 mB Breath&r and &b1 fresh Air Charge&r, 64 RPM.',
+       '',
+       'When it holds, the sky opens. Reward: a Copper Backtank, for the jetpack the Air line makes possible.'],
+      [stage('wf_stage_3')], deps=['forge3_cycle', 'tuner3', 'coolant', 'stators', 'cake', 'fins'], shape='gear', size=2.5, xp=300,
+      rewards=[r_item('create:copper_backtank')] + r_title('FORGE STAGE III HOLDS', 'Station log, entry 6: there is a sky.', 'aqua'))
 write_chapter('air', '03_air', 'Stage III: Air', 'minecraft:feather',
               ['Breath, lightning and the Ashen Field. About 10 hours.'])
 
 # ================================================================= STAGE IV — LIFE
+XP[0] = 50
 quest('life', 0, 0, 'Life', 'Station log: morning',
       ['&dOperator. The sky is open. You have rock, water and air. Nothing grows on them yet.',
        '',
        'Stage IV is the &aLife&r line. It needs every other line at once.',
-       'The goal: &eForge Stage IV&r adds Living Soil, Biomass and a Resonant Crystal to Stage III, for 15 minutes.'],
-      [check()], deps=['forge3'], shape='gear', size=2.0)
+       'The goal: &eForge Stage IV&r adds Living Soil, Biomass and a Resonant Crystal to Stage III, for 15 minutes.',
+       '',
+       '&7Old log, Station 11: "The grove grew. The rock under it crumbled. We built life on ground that could not hold it."'],
+      [check()], deps=['forge3'], shape='gear', size=2.0, xp=50)
 quest('resonance', 2, -1, 'Resonance Chamber', 'Crust and Air, crystallised',
-      ['1 quartz + 2 redstone + 1 Storm Charge + 100 mB Cold Vapor at &e128 RPM&r: one &3Resonant Crystal&r.',
-       'One crystal, many uses. There is no crystal tier per machine here.'],
-      [machine('resonance_chamber'), item(W('resonant_crystal'), 4)], deps=['life'])
+      [GOAL + 'build a &3Resonance Chamber&r and grow &e4 Resonant Crystals&r.',
+       '',
+       WHY + 'one crystal, many uses: the Hollow Grove\'s gate, diamonds, the ME Controller and every Stage IV cycle.',
+       'There is no crystal tier per machine here.',
+       '',
+       '1 quartz + 2 redstone + 1 Storm Charge + 100 mB Cold Vapor at &e128 RPM&r.'],
+      [machine('resonance_chamber'), item(W('resonant_crystal'), 4)], deps=['life'], rewards=[r_item('create:rotation_speed_controller')])
 quest('grove', 4, -1, 'The Hollow Grove', 'It built life on weak Crust',
-      ['Open the &aHollow Grove&r: 4 Resonant Crystals, 16 dirt, 4 B Spore Acid, 2 B Breath. Then step through.'],
-      [item(W('rift_key_grove')), stage('wf_frag_grove'), dim('worldforge:hollow_grove')], deps=['resonance'])
+      [GOAL + 'attune a key, open the &aHollow Grove&r and step through.',
+       '',
+       WHY + 'Grove Spores, the seed of Living Soil, still grow in its vaults. Nowhere else.',
+       '',
+       'Opening cost: 4 Resonant Crystals, 16 dirt, 4 B Spore Acid, 2 B Breath.'],
+      [item(W('rift_key_grove')), stage('wf_frag_grove'), dim('worldforge:hollow_grove')], deps=['resonance'],
+      rewards=[r_item(W('rift_key'), 2)])
 quest('harvester', 6, -2, 'Seed Vault Outpost', 'Spores that still wake',
-      ['The Grove\'s Seed Vaults still work. A &aSpore Harvester&r on a vault gives a &aGrove Spore&r every 15 s and,',
-       'now and then, a &aDormant Seed&r. Ship them home.'],
-      [machine('spore_harvester'), item(W('grove_spore'), 16)], deps=['grove'])
+      [GOAL + 'build a &aSpore Harvester&r on a vault and gather &e16 Grove Spores&r.',
+       '',
+       WHY + 'every Living Soil takes a Spore. Ship them home over a Rift Link.',
+       '',
+       'One Spore every 15 s and, now and then, a &aDormant Seed&r.'],
+      [machine('spore_harvester'), item(W('grove_spore'), 16)], deps=['grove'], rewards=[r_item('create:item_vault', 4)])
 quest('soil', 8, 0, 'Living Soil', 'All four lines in one block',
-      ['A &aCultivation Vat&r makes 2 &aLiving Soil&r from 1 dirt, 2 Biomass, 1 Grove Spore, 100 mB Breath and 100 mB Spore Acid.',
-       'Then it grows on its own soil: 250 mB Water + 50 mB Breath give 6 Biomass + 2 logs, wearing the soil down slowly.'],
-      [machine('cultivation_vat'), item(W('living_soil'), 8)], deps=['harvester'])
+      [GOAL + 'build a &aCultivation Vat&r and make &e8 Living Soil&r.',
+       '',
+       WHY + 'the Forge eats 4 Living Soil every Stage IV cycle. It is the one block that needs all four lines.',
+       '',
+       '1 dirt, 2 Biomass, 1 Grove Spore, 100 mB Breath and 100 mB Spore Acid make 2. Then it grows on its own soil:',
+       '250 mB Water + 50 mB Breath give 6 Biomass + 2 logs, wearing the soil down slowly.'],
+      [machine('cultivation_vat'), item(W('living_soil'), 8)], deps=['harvester'], rewards=[r_item('functionalstorage:oak_1', 4)])
 quest('specimen2', 8, 2, 'New Templates', 'Bone, powder, flesh',
-      ['A Dormant Seed is the core of the Stage IV templates: &7Osseous&r (skeleton), &7Volatile&r (creeper), &7Rotting&r (zombie).',
-       'Mob griefing is off, so a creeper only hurts you.'],
-      [item(W('dormant_seed')), item(W('specimen_osseous'))], deps=['harvester'])
+      [GOAL + 'find a &aDormant Seed&r and make an &7Osseous&r Template.',
+       '',
+       WHY + 'bones, gunpowder and flesh in bulk, grown on purpose.',
+       '',
+       'A Dormant Seed is the core of the Stage IV templates: &7Osseous&r (skeleton), &7Volatile&r (creeper),',
+       '&7Rotting&r (zombie). Mob griefing is off, so a creeper only hurts you.'],
+      [item(W('dormant_seed')), item(W('specimen_osseous'))], deps=['harvester'], rewards=[r_item('minecraft:shield')])
 quest('diamond', 10, -2, 'Rich Leaching', 'Deep Brine, acid and a crystal',
-      ['Ferrous Lode + 250 mB Deep Brine + 100 mB Spore Acid + 1 Resonant Crystal in the Leaching Vat: one &bdiamond&r.'],
-      [item('minecraft:diamond', 2)], deps=['soil'])
+      [GOAL + 'leach &e2 diamonds&r.',
+       '',
+       WHY + 'diamonds finish the best tools, the top storage tiers and the backtank upgrades.',
+       '',
+       'Ferrous Lode + 250 mB Deep Brine + 100 mB Spore Acid + 1 Resonant Crystal in the Leaching Vat.'],
+      [item('minecraft:diamond', 2)], deps=['soil'], rewards=[r_item('functionalstorage:gold_upgrade', 2)])
 quest('tuner4', 10, -1, 'Collector Tuner Mk IV', 'Fourteen Vanes',
-      ['Resonant Crystals and Living Soil turn a Mk III Tuner into &dMk IV&r: &e14 Vanes&r per Collector.'],
-      [item(W('collector_tuner_resonant'))], deps=['soil'])
+      [GOAL + 'upgrade a Tuner to &dMk IV&r.',
+       '',
+       WHY + '&e14 Vanes&r per Collector: the Flux Genesis will need.',
+       '',
+       'Resonant Crystals and Living Soil upgrade a Mk III Tuner.'],
+      [item(W('collector_tuner_resonant'))], deps=['soil'], rewards=[r_item(W('void_grating'), 32)])
 quest('life_charge', 10, 1, 'Life Charge', 'Soil, acid, biomass',
-      ['&aLife Charge&r = 1 Living Soil + 2 Biomass + 200 mB Spore Acid in the Charge Former. Fresh for 60 s.'],
-      [item(W('life_charge'))], deps=['soil'])
+      [GOAL + 'make a &aLife Charge&r.',
+       '',
+       WHY + 'Stage IV\'s Charge, fresh for 60 s.',
+       '',
+       '1 Living Soil + 2 Biomass + 200 mB Spore Acid in the Charge Former.'],
+      [item(W('life_charge'))], deps=['soil'], rewards=[r_item('create:mechanical_arm')])
 quest('forge4_cycle', 12, 1.5, 'First Life Cycle', 'Everything at once, once',
-      ['Run one Stage IV cycle. If the Core waits, Jade names the missing input.'],
-      [stage('wf_q_forge_4')], deps=['life_charge'])
+      [GOAL + 'run one Stage IV Forge cycle.',
+       '',
+       WHY + 'eight items, three fluids and a Charge. If the Core waits, Jade names the missing input.'],
+      [stage('wf_q_forge_4')], deps=['life_charge'], rewards=[r_item('create:display_board', 8)])
 quest('forge4', 14, 0, 'Forge Stage IV: Life', 'Sustain it',
-      ['Every 30 s: &722 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge, 4 Living Soil, 8 Biomass, 1 Resonant Crystal&r,',
-       '&32 B Water, 400 mB Magma, 600 mB Breath&r and &a1 fresh Life Charge&r, 64 RPM. &e30 cycles&r (15 minutes).',
-       'When it holds, green spreads over the rock.'],
-      [stage('wf_stage_4')], deps=['forge4_cycle', 'tuner4', 'diamond', 'specimen2'], shape='gear', size=2.5)
+      [GOAL + 'sustain Forge Stage IV for &e30 cycles&r (15 minutes).',
+       '',
+       WHY + 'every line and two outposts, all at rate.',
+       '',
+       'Every 30 s: &722 Forged Stone, 4 Ferrous, 3 Cupric, 2 Pale, 1 Storm Charge, 4 Living Soil, 8 Biomass,',
+       '1 Resonant Crystal&r, &32 B Water, 400 mB Magma, 600 mB Breath&r and &a1 fresh Life Charge&r, 64 RPM.',
+       '',
+       'When it holds, green spreads over the rock. Reward: 4 Mechanical Crafters, to start automating the',
+       'Genesis parts.'],
+      [stage('wf_stage_4')], deps=['forge4_cycle', 'tuner4', 'diamond', 'specimen2'], shape='gear', size=2.5, xp=400,
+      rewards=[r_item('create:mechanical_crafter', 4)] + r_title('FORGE STAGE IV HOLDS', 'Station log, entry 7: something is growing.', 'green'))
 write_chapter('life', '04_life', 'Stage IV: Life', 'minecraft:moss_block',
               ['Resonant Crystals, Living Soil and the Hollow Grove. About 13 hours.'])
 
 # ================================================================= STAGE V — GENESIS
+XP[0] = 60
 quest('genesis', 0, 0, 'Genesis', 'Station log: the last entry',
       ['&dOperator. Every earlier Forge failed the same way: one line stalled, and the rest followed it down.',
        '',
        'Genesis asks for everything at once, at full rate, for twenty minutes. Nothing you stored will help.',
        'You may now run &e8 Collectors&r.'],
-      [check()], deps=['forge4'], shape='gear', size=2.0)
+      [check()], deps=['forge4'], shape='gear', size=2.0, xp=60)
 quest('watch', 2, -1.5, 'See the Stall Coming', 'A wall of numbers',
-      ['Genesis fails on the input you were not watching. Put every Core input where you can see it: Create stockpile',
-       'displays, a CC: Tweaked monitor wall (Station Systems), or just tanks with windows. Then scale the slowest line first.',
+      [GOAL + 'build &e4 Display Links&r and put every Core input where you can see it.',
        '',
-       'Check this when every line runs at its Genesis rate for a few minutes without you.'],
-      [check()], deps=['genesis'], shape='square')
+       WHY + 'Genesis fails on the input you were not watching. A rate you can see is a stall you can prevent.',
+       '',
+       'Display Links on tanks and vaults, a CC: Tweaked monitor wall (Station Systems), or tanks with windows.',
+       'Then scale the slowest line first.'],
+      [item('create:display_link', 4)], deps=['genesis'], rewards=[r_item('create:display_board', 16)])
 quest('genesis_charge', 2, 0, 'Genesis Charge', 'The last mold',
-      ['&6Genesis Charge&r = 1 Resonant Crystal + 1 Living Soil + 100 mB Magma + 100 mB Breath. Fresh for 60 s.'],
-      [item(W('genesis_charge'))], deps=['genesis'])
+      [GOAL + 'make a &6Genesis Charge&r.',
+       '',
+       WHY + 'the last Charge, fresh for 60 s.',
+       '',
+       '1 Resonant Crystal + 1 Living Soil + 100 mB Magma + 100 mB Breath.'],
+      [item(W('genesis_charge'))], deps=['genesis'], rewards=[r_item('create:mechanical_arm', 2)])
 quest('forge5_cycle', 4, -1, 'First Genesis Cycle', '128 RPM',
-      ['Genesis needs &e128 RPM&r at the Core. Run one cycle.'],
-      [stage('wf_q_forge_5')], deps=['genesis_charge'])
+      [GOAL + 'run one Genesis cycle.',
+       '',
+       WHY + 'Genesis needs &e128 RPM&r at the Core. One cycle proves your power holds under the full load.'],
+      [stage('wf_q_forge_5')], deps=['genesis_charge'], rewards=[r_item('create:stressometer', 2)])
 quest('forge5', 6, 0, 'Forge Stage V: Genesis', 'Hold it',
-      ['Every 30 s: &724 Forged Stone, 5 Ferrous, 4 Cupric, 3 Pale, 2 Storm Charge, 4 Living Soil, 12 Biomass, 2 Resonant Crystal&r,',
-       '&33 B Water, 600 mB Magma, 1 B Breath&r and &61 fresh Genesis Charge&r, at &e128 RPM&r.',
-       '&e40 cycles&r (20 minutes). Every missed cycle costs 2.'],
-      [stage('wf_stage_5')], deps=['forge5_cycle', 'watch'], shape='gear', size=3.0)
+      [GOAL + 'hold Genesis for &e40 cycles&r (20 minutes).',
+       '',
+       WHY + 'this is what eleven Forges failed to do.',
+       '',
+       'Every 30 s: &724 Forged Stone, 5 Ferrous, 4 Cupric, 3 Pale, 2 Storm Charge, 4 Living Soil, 12 Biomass,',
+       '2 Resonant Crystal&r, &33 B Water, 600 mB Magma, 1 B Breath&r and &61 fresh Genesis Charge&r, at &e128 RPM&r.',
+       'Every missed cycle costs 2.'],
+      [stage('wf_stage_5')], deps=['forge5_cycle', 'watch'], shape='gear', size=3.0, xp=600,
+      rewards=r_title('GENESIS', 'Station log, final entry: it holds.', 'gold'))
 quest('look', 8, 0, 'Look Around', '',
       ['Look around.'],
-      [stage('wf_genesis')], deps=['forge5'], shape='heart', size=2.0)
+      [stage('wf_genesis')], deps=['forge5'], shape='heart', size=2.0, xp=100)
 quest('upkeep', 10, 0, 'It Keeps Growing', 'After the end',
-      ['The Core keeps drawing a quarter of a Genesis cycle every 30 s. Every 10 cycles in a row the world grows another ring.',
-       'If supply stops, nothing is lost: the Core dims and waits. There is nothing left to win. Build what you like.'],
-      [check()], deps=['look'])
+      [GOAL + 'keep the Core fed until the world grows one more ring.',
+       '',
+       'The Core keeps drawing a quarter of a Genesis cycle every 30 s. Every 10 cycles in a row the world grows another',
+       'ring. If supply stops, nothing is lost: the Core dims and waits.',
+       '',
+       'There is nothing left to win. Sit back and watch it grow, or build what you like.'],
+      [stage('wf_q_grown')], deps=['look'], shape='heart', xp=100)
 write_chapter('genesis', '05_genesis', 'Stage V: Genesis', 'minecraft:nether_star',
               ['Everything at once, for twenty minutes. About 15 hours.'])
