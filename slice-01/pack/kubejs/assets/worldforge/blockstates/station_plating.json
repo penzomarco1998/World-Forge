@@ -1,0 +1,51 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "worldforge:block/station_plating"
+   },
+   {
+    "model": "worldforge:block/station_plating",
+    "y": 90
+   },
+   {
+    "model": "worldforge:block/station_plating",
+    "y": 180
+   },
+   {
+    "model": "worldforge:block/station_plating",
+    "y": 270
+   },
+   {
+    "model": "worldforge:block/station_plating_1"
+   },
+   {
+    "model": "worldforge:block/station_plating_1",
+    "y": 90
+   },
+   {
+    "model": "worldforge:block/station_plating_1",
+    "y": 180
+   },
+   {
+    "model": "worldforge:block/station_plating_1",
+    "y": 270
+   },
+   {
+    "model": "worldforge:block/station_plating_2"
+   },
+   {
+    "model": "worldforge:block/station_plating_2",
+    "y": 90
+   },
+   {
+    "model": "worldforge:block/station_plating_2",
+    "y": 180
+   },
+   {
+    "model": "worldforge:block/station_plating_2",
+    "y": 270
+   }
+  ]
+ }
+}

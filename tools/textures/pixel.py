@@ -54,7 +54,38 @@ P = {
     'leaf':    ramp('#12300f', '#1e4c18', '#2f6e24', '#47963a', '#78c25c'),
     'petri':   ramp('#3a3530', '#5a524a', '#7f766a', '#a49a8a', '#c8bfae'),
     'shelf':   ramp('#0c2226', '#163a40', '#22565c', '#33747a', '#58a0a0'),
+    'deck':    ramp('#2e2c2c', '#4a4644', '#68625c', '#88827a', '#aea89e'),   # warm deck grey (sits by Create andesite)
 }
+
+# ---------------------------------------------------------------- v2: hue-shifted ramps
+# Hand-made pixel art never darkens by adding black: shadows drift toward cool blue-violet, highlights toward warm
+# yellow. Every ramp above is shifted that way once, here, so all art (items, blocks, machines, GUIs) shares one light.
+import colorsys
+_COOL, _WARM = 0.69, 0.12           # hue targets (HLS hue, 0..1)
+
+def _hue_lerp(h, target, t):
+    d = ((target - h + 0.5) % 1.0) - 0.5
+    return (h + d * t) % 1.0
+
+def hue_shift(r, amount=0.22, keep=()):
+    out = []
+    for i, c in enumerate(r):
+        k = (i - (len(r) - 1) / 2) / ((len(r) - 1) / 2)      # -1 darkest .. +1 lightest
+        h, l, s = colorsys.rgb_to_hls(*(v / 255 for v in c[:3]))
+        if k < 0:
+            h = _hue_lerp(h, _COOL, amount * -k) if s > 0.04 else _COOL
+            s = min(1.0, s + 0.07 * -k)
+        elif k > 0:
+            h = _hue_lerp(h, _WARM, amount * k * 0.8) if s > 0.04 else _WARM
+            s = min(1.0, s + (0.05 if s < 0.15 else -0.04) * k)
+        rr, gg, bb = colorsys.hls_to_rgb(h, l, s)
+        out.append((int(round(rr * 255)), int(round(gg * 255)), int(round(bb * 255)), 255))
+    return out
+
+for _k in list(P):
+    if _k in ('void', 'storm'):     # the glow colours keep their own hue (only one glow colour in the pack)
+        continue
+    P[_k] = hue_shift(P[_k], 0.12 if _k in ('steel', 'steel_l', 'glass', 'air', 'deck', 'wood', 'petri', 'soil', 'clay') else 0.22)
 
 def mix(c1, c2, t):
     return tuple(int(round(c1[i] * (1 - t) + c2[i] * t)) for i in range(3)) + (255,)
@@ -116,8 +147,7 @@ class Sprite:
                     # glow: brighter towards region centre
                     same = sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if self.at(x + dx, y + dy) == ch)
                     t = tone + (1 if same == 9 else 0)
-                if 'r' in flags:
-                    t += rnd.choice((-1, 0, 0, 0, 1))
+                # 'r' (random speckle) is retired in Forgeworks v3: no noise fills, details are hand-placed
                 t = max(0, min(4, t))
                 px[x, y] = r[t]
         if self.outline:
@@ -155,6 +185,76 @@ def outline_pass(img, strength=0.55):
             if ns:
                 c = min(ns, key=lambda c: c[0] + c[1] + c[2])
                 o[x, y] = darker(c, strength)
+    return out
+
+def _cool_dark(c, f):
+    """Darken toward a cool violet-blue instead of black (hand-pixelled outlines/shadows)."""
+    cool = (34, 26, 58)
+    k = 1 - f
+    return tuple(int(c[i] * f + cool[i] * k * 0.55) for i in range(3)) + (255,)
+
+def _warm_light(c, f):
+    warm = (255, 236, 190)
+    return tuple(min(255, int(c[i] + (warm[i] - c[i]) * f)) for i in range(3)) + (c[3],)
+
+_LOOKUP = None
+
+def _ramp_of(c):
+    """Colour -> (ramp, tone) if it is a palette colour."""
+    global _LOOKUP
+    if _LOOKUP is None:
+        _LOOKUP = {}
+        for name, r in P.items():
+            for t, col in enumerate(r):
+                _LOOKUP.setdefault(col[:3], (r, t))
+    return _LOOKUP.get(tuple(c[:3]))
+
+def polish(img, outline=True):
+    """Forgeworks v3 item finish, strict palette (every pixel stays a tone of its own material ramp).
+    1. Edge light: a pixel on the sprite's upper-left silhouette edge steps one tone up its ramp, a pixel on the
+       lower-right edge one tone down. One light direction for every item.
+    2. Selective outline: 1px outline using a dark tone of the touching material's own ramp (tone 0 on the shadow
+       side, tone 1 on the lit side), never black."""
+    w, h = img.size
+    src = img.load()
+    solid = lambda x, y: 0 <= x < w and 0 <= y < h and src[x, y][3] > 0
+    out = img.copy()
+    o = out.load()
+    for y in range(h):
+        for x in range(w):
+            if not solid(x, y):
+                continue
+            rt = _ramp_of(src[x, y])
+            if not rt:
+                continue
+            r, t = rt
+            lit = not solid(x - 1, y) or not solid(x, y - 1)
+            dark = not solid(x + 1, y) or not solid(x, y + 1)
+            if lit and not dark:
+                o[x, y] = r[min(4, t + 1)]
+            elif dark and not lit:
+                o[x, y] = r[max(0, t - 1)]
+    if outline:
+        res = out.copy()
+        rr = res.load()
+        for y in range(h):
+            for x in range(w):
+                if solid(x, y):
+                    continue
+                ns = []
+                for dx, dy, side in ((0, -1, 'b'), (-1, 0, 'r'), (1, 0, 'l'), (0, 1, 't')):
+                    if solid(x + dx, y + dy):
+                        ns.append((o[x + dx, y + dy], side))
+                if not ns:
+                    continue
+                c = min((n[0] for n in ns), key=lambda c: c[0] + c[1] + c[2])
+                shadow = any(sd in ('b', 'r') for _, sd in ns)
+                rt = _ramp_of(c)
+                if rt:
+                    rr[x, y] = rt[0][0] if shadow else rt[0][min(1, rt[1])]
+                else:
+                    rr[x, y] = darker(c, 0.45 if shadow else 0.6)
+        out = res
     return out
 
 def upscale(img, k):

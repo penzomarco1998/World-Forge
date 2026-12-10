@@ -75,117 +75,148 @@ class Canvas:
         return self
 
 S, SL, B, V = P['steel'], P['steel_l'], P['brass'], P['void']
+C = P['copper']
+
+from paint import (surface, rim, recess, shade, drop_shadow, bolt, screw, scratches, chips, glow, glass,
+                   disc, ring, stone, tone_at, tone_mix, cells, leaves)
+
+def _c(img=None):
+    c = Canvas()
+    if img is not None:
+        c.img.paste(img); c.px = c.img.load()
+    return c
 
 # ---------------------------------------------------------------- station shell
 def plating(seed=1, rname='steel', rivets=True):
-    R = P[rname]
-    c = Canvas().noise(rname, 2, 0.45, seed, blob=4)
-    c.bevel(0, 0, 16, 16, R[3], R[0])
-    c.bevel(1, 1, 15, 15, R[2], R[1])
+    """Deck plate. Tiles as a grid of plates: 1px seam on the right/bottom edge, light lip on the top/left.
+    Smooth dithered face (light from the top-left), a few scratches, corner bolts sunk into the plate."""
+    Rm = P[rname]
+    c = Canvas()
+    surface(c, rname, 0, 0, 16, 16, 2.3, 1.8, seed=seed)
+    for i in range(16):
+        c.set(i, 15, Rm[0]); c.set(15, i, Rm[0])
+        c.set(i, 0, Rm[3]); c.set(0, i, Rm[3])
+        c.set(i, 14, mix(c.px[i, 14], Rm[1], 0.5)); c.set(14, i, mix(c.px[14, i], Rm[1], 0.5))
+    c.set(15, 0, Rm[1]); c.set(0, 15, Rm[1]); c.set(0, 0, Rm[4])
+    scratches(c, rname, 3, seed, box=(3, 3, 13, 13), tone=3)
     if rivets:
         for (x, y) in ((2, 2), (12, 2), (2, 12), (12, 12)):
-            c.rivet(x, y, 'steel_l' if rname == 'steel' else rname)
+            bolt(c, x, y, 'steel_l')
     return c.img
 
 def station_plating():
     return plating(1)
 
 def station_trim():
-    c = Canvas()
-    c.img.paste(plating(2, rivets=False))
-    c.px = c.img.load()
-    # brass band with dark chevrons
+    """Plate with a brass hazard band: diagonal brass/dark stripes between two raised brass rails."""
+    c = _c(plating(2, rivets=False))
     for x in range(16):
-        c.set(x, 6, B[4]); c.set(x, 10, B[1])
+        c.set(x, 5, B[4]); c.set(x, 6, B[2])
+        c.set(x, 10, B[3]); c.set(x, 11, B[0])
         for y in (7, 8, 9):
-            c.set(x, y, B[1] if (x + y) % 4 == 0 else B[3] if y == 7 else B[2])
+            stripe = ((x - y) // 3) % 2 == 0
+            c.set(x, y, (B[3] if y == 7 else B[2]) if stripe else (S[1] if y == 7 else S[0]))
+    for x in range(16):
+        shade(c, x, 12, 0.7)
+    for x in (2, 13):
+        screw(c, x, 5, 'brass')
     return c.img
 
 def dais_plating():
-    c = Canvas().noise('steel', 1, 0.4, 3, blob=4)
-    c.bevel(0, 0, 16, 16, S[2], S[0])
-    # violet inlay: ring of circuit lines meeting at the centre
+    """Forge dais: dark plate with a violet circuit inlay that glows (Flux runs through it)."""
+    c = Canvas()
+    surface(c, 'steel', 0, 0, 16, 16, 1.6, 0.9, seed=3)
+    rim(c, 'steel', 0, 0, 16, 16, hi=2, lo=0)
+    path = set()
     for i in range(3, 13):
-        c.set(i, 3, V[2]); c.set(i, 12, V[2]); c.set(3, i, V[2]); c.set(12, i, V[2])
+        path |= {(i, 3), (i, 12), (3, i), (12, i)}
     for i in range(0, 3):
-        c.set(7, i, V[1]); c.set(8, 15 - i, V[1]); c.set(i, 8, V[1]); c.set(15 - i, 7, V[1])
-    c.set(7, 7, V[4]); c.set(8, 8, V[4]); c.set(7, 8, V[3]); c.set(8, 7, V[3])
+        path |= {(7, i), (8, 15 - i), (i, 8), (15 - i, 7)}
+    for (x, y) in path:
+        recess_px = (x, y)
+        c.set(x, y, V[2])
+    for (x, y) in path:  # inlay groove: dark lip above/left
+        for (dx, dy) in ((0, -1), (-1, 0)):
+            if (x + dx, y + dy) not in path: shade(c, x + dx, y + dy, 0.75)
     for (x, y) in ((3, 3), (12, 3), (3, 12), (12, 12)):
-        c.set(x, y, V[3])
+        c.set(x, y, V[4])
+    c.fill(V[3], 6, 6, 10, 10)
+    c.fill(V[4], 7, 7, 9, 9)
+    c.set(7, 7, (255, 245, 255, 255))
+    rim(c, 'brass', 5, 5, 11, 11, hi=4, lo=1)
+    glow(c, 8, 8, 6.5, 'void', 0.35, core=3)
     return c.img
 
 def bay_frame():
-    c = Canvas().noise('steel', 2, 0.4, 4, blob=4)
-    c.bevel(0, 0, 16, 16, S[3], S[0])
-    c.fill(S[0], 3, 3, 13, 13)
-    c.bevel(3, 3, 13, 13, S[0], S[3])
+    """Empty machine bay: recessed dark slot with a louvred back plate and an amber 'offline' strip."""
+    c = _c(plating(4, rivets=False))
+    surface(c, 'steel', 3, 3, 13, 13, 0.7, 0.2)
+    recess(c, 'steel_l', 2, 2, 14, 14, lo=0, hi=3)
     for y in range(4, 12, 2):
-        c.hline(y, 4, 12, S[1])
-    # amber "offline" indicator
+        for x in range(4, 12):
+            c.set(x, y, S[2] if x < 11 else S[1]); c.set(x, y + 1, S[0])
+    for x in range(4, 12):
+        shade(c, x, 3, 0.6)
     for x in range(5, 11):
-        c.set(x, 1, P['crust'][1] if x % 2 else P['crust'][2])
+        c.set(x, 1, P['crust'][3] if x % 2 else P['crust'][1])
+    c.set(4, 1, S[0]); c.set(11, 1, S[0])
     return c.img
 
 def station_railing():
-    c = Canvas().noise('steel_l', 2, 0.35, 5, blob=8)
-    for y in range(16):
-        if y % 4 == 0:
-            c.hline(y, 0, 16, SL[3])
-        if y % 4 == 3:
-            c.hline(y, 0, 16, SL[1])
+    """Horizontal guard rails: two round brass-capped steel tubes on a dark backing."""
+    c = Canvas()
+    surface(c, 'steel', 0, 0, 16, 16, 1.4, 0.8, seed=5)
+    for y0 in (2, 9):
+        tube = [3.8, 3.2, 2.4, 1.5, 0.8]
+        for i, t in enumerate(tube):
+            for x in range(16):
+                c.set(x, y0 + i, tone_at('steel_l', t, x, y0 + i))
+        for x in range(16):
+            shade(c, x, y0 + 5, 0.65)
+    for x in (4, 12):  # brass clamps
+        for y in list(range(2, 7)) + list(range(9, 14)):
+            c.set(x, y, B[3] if y in (2, 9) else B[2] if y in (3, 4, 10, 11) else B[1])
+            c.set(x + 1, y, B[1] if y not in (2, 9) else B[2])
     return c.img
 
 def station_light(on):
-    c = Canvas()
-    c.img.paste(plating(6, rivets=False)); c.px = c.img.load()
-    c.fill(S[0], 3, 3, 13, 13)
-    for y in range(4, 12):
-        for x in range(4, 12):
-            d = math.hypot(x - 7.5, y - 7.5)
-            if on:
-                c.set(x, y, mix(P['void'][4], (255, 255, 255, 255), max(0, 0.6 - d / 8)) if d < 3 else mix(V[3], V[4], 1 - d / 6))
-            else:
-                c.set(x, y, mix(S[1], V[0], 0.5) if d > 2 else S[2])
-    c.bevel(3, 3, 13, 13, S[0], S[3])
+    """Deck lamp: brass bezel around a domed lens. Off = smoky violet glass, on = bright Flux light with bloom."""
+    c = _c(plating(6, rivets=False))
+    ring(c, 8, 8, 6.0, 4.6, 'brass', 4, 1)
+    if on:
+        disc(c, 8, 8, 4.6, 'void', t_hi=4.4, t_lo=3.0)
+        c.set(6, 5, (255, 255, 255, 255)); c.set(5, 6, (250, 240, 255, 255))
+        glow(c, 8, 8, 8.5, 'void', 0.32, core=4)
+    else:
+        disc(c, 8, 8, 4.6, 'void', t_hi=1.6, t_lo=0.1)
+        c.set(6, 5, V[3]); c.set(5, 6, V[2])
+    for (x, y) in ((1, 1), (13, 1), (1, 13), (13, 13)):
+        screw(c, x + 1, y + 1)
     return c.img
 
 # ---------------------------------------------------------------- terrain / materials
-def rock(rname, seed, cracks=3, base=2, amp=0.9, blob=2):
-    c = Canvas().noise(rname, base, amp, seed, blob=blob)
-    rnd = random.Random(seed * 7)
-    R = P[rname]
-    for _ in range(cracks):
-        x, y = rnd.randrange(16), rnd.randrange(16)
-        for _ in range(rnd.randrange(3, 7)):
-            c.set(x, y, R[0]); c.set(x + 1, y, R[max(0, base - 1)])
-            x += rnd.choice((-1, 0, 1)); y += 1
+def barren_rock():
+    c = Canvas()
+    stone(c, 'rock', 9, 21, base=2.0, spread=0.55, crevice=0.2)
     return c.img
 
-def barren_rock():
-    return rock('rock', 21, cracks=4)
-
 def forged_stone():
-    # dense, compressed stone: tight strata with forge seams (reads as "the pack's stone")
-    c = Canvas().noise('inert', 2, 0.5, 22, blob=2)
-    I = P['inert']
-    for y in (4, 11):
-        c.hline(y, 0, 16, I[1]); c.hline(y + 1, 0, 16, I[3])
-    for (x, y) in ((5, 0), (12, 6), (2, 12)):
-        c.vline(x, y, y + 4, I[1])
+    """The pack's own stone: dense, flat-cut strata (wide pebbles), cleaner and lighter than barren rock."""
+    c = Canvas()
+    stone(c, 'inert', 10, 22, base=2.4, spread=0.45, sx=0.55, sy=1.6)
     return c.img
 
 def collector_vane():
+    """Collector vane: brass cross-frame holding four violet glass panes (catch Void Motes)."""
     c = Canvas()
-    for y in range(16):
-        for x in range(16):
-            c.set(x, y, mix(V[1], V[2], ((x + y) % 8) / 10))
+    for (x0, y0) in ((1, 1), (8, 1), (1, 8), (8, 8)):
+        glass(c, x0, y0, x0 + 7, y0 + 7, 'void', base=1.6)
     for i in range(16):
-        for f in (0, 15):
-            c.set(i, f, B[2]); c.set(f, i, B[2])
-        c.set(i, 7, B[3]); c.set(i, 8, B[1]); c.set(7, i, B[3]); c.set(8, i, B[1])
-    c.bevel(0, 0, 16, 16, B[4], B[0])
-    for (x, y) in ((2, 2), (10, 2), (2, 10), (10, 10)):
-        c.set(x, y, V[4]); c.set(x + 1, y, V[3])
+        for k, t in ((0, 4), (15, 0), (7, 3), (8, 1)):
+            c.set(i, k, B[t]); c.set(k, i, B[t])
+    rim(c, 'brass', 0, 0, 16, 16, hi=4, lo=0)
+    for (x, y) in ((7, 7),):
+        bolt(c, x, y, 'brass', shadow=False)
     return c.img
 
 def void_grating():
@@ -194,14 +225,20 @@ def void_grating():
     for y in range(16):
         for x in range(16):
             c.set(x, y, (0, 0, 0, 0))
+    bars = {}
     for k in (0, 5, 10, 15):
         for i in range(16):
-            c.set(i, k, S[3] if k in (0, 5) else S[2]); c.set(k, i, S[3] if k in (0, 5) else S[2])
-    for k in (1, 6, 11):
+            bars[i, k] = 'h'; bars[k, i] = 'v'
+    for (x, y), d in bars.items():
+        on_h = y in (0, 5, 10, 15); on_v = x in (0, 5, 10, 15)
+        t = 3 if (on_h and not on_v and y != 15) else 2 if on_v and x != 15 else 1
+        if on_h and on_v: t = 3
+        if x == 15 or y == 15: t = 1
+        c.set(x, y, SL[t] if t >= 2 else S[2])
+    for k in (1, 6, 11):  # bar thickness / shadow side
         for i in range(16):
             if c.get(i, k)[3] == 0: c.set(i, k, S[1])
             if c.get(k, i)[3] == 0: c.set(k, i, S[1])
-    c.bevel(0, 0, 16, 16, SL[3], S[0])
     for (x, y) in ((0, 0), (15, 0), (0, 15), (15, 15)):
         c.set(x, y, B[3])
     for (x, y) in ((5, 5), (10, 10), (5, 10), (10, 5)):
@@ -209,133 +246,249 @@ def void_grating():
     return c.img
 
 def tower_section():
-    C = P['copper']
-    c = Canvas().noise('copper', 1, 0.4, 23, blob=4)
-    c.bevel(0, 0, 16, 16, C[3], C[0])
-    for x in (3, 7, 11):
-        for y in range(1, 15):
-            c.set(x, y, C[4] if y % 5 else C[2]); c.set(x + 1, y, C[2]); c.set(x + 2, y, C[0])
-    c.hline(1, 1, 15, C[3]); c.hline(14, 1, 15, C[0])
+    """Fractional tower shell: riveted copper with three raised standing seams and a darker band."""
+    c = Canvas()
+    surface(c, 'copper', 0, 0, 16, 16, 2.8, 1.6, seed=23)
+    for x in (2, 7, 12):
+        for y in range(16):
+            c.set(x, y, C[4] if y % 6 else C[3]); c.set(x + 1, y, C[2]); c.set(x + 2, y, C[1])
+    for x in range(16):
+        c.set(x, 0, C[3]); c.set(x, 15, C[0]); c.set(x, 14, C[1])
+    for x in range(16):
+        for y in (6, 7):
+            c.set(x, y, mix(c.px[x, y], P['copper'][0], 0.35))
+    for x in (0, 5, 10, 15):
+        bolt(c, x, 6, 'brass', shadow=False)
+    # verdigris spots (old copper)
+    for (x, y) in ((5, 3), (9, 11), (15, 9), (0, 12)):
+        c.set(x, y, P['reso'][1])
     return c.img
 
 def brine_vent():
-    img = rock('shelf', 24, cracks=1, base=2)
-    c = Canvas(); c.img = img; c.px = img.load()
+    """Deep-shelf rock with three bubbling brine vents."""
+    c = Canvas()
+    stone(c, 'shelf', 8, 24, base=1.9, spread=0.5, crevice=0.2)
     F = P['flow']
-    for (cx, cy) in ((4, 4), (11, 6), (6, 11)):
-        for dy in (-1, 0, 1):
-            for dx in (-1, 0, 1):
-                c.set(cx + dx, cy + dy, F[3] if (dx, dy) == (0, 0) else F[2] if abs(dx) + abs(dy) == 1 else P['shelf'][0])
+    for (cx, cy) in ((4, 4), (11, 7), (6, 12)):
+        ring(c, cx + 0.5, cy + 0.5, 2.3, 1.2, 'shelf', 4, 0)
+        c.set(cx, cy, F[4]); c.set(cx - 1, cy, F[2]); c.set(cx + 1, cy, F[2]); c.set(cx, cy - 1, F[3]); c.set(cx, cy + 1, F[1])
+        glow(c, cx + 0.5, cy + 0.5, 3.2, 'flow', 0.25, core=3)
     return c.img
 
 def seed_vault():
+    """Seed vault: dark wood crate with brass bands and golden seed glints through the slats."""
     W = P['wood']
-    c = Canvas().noise('wood', 2, 0.5, 25, blob=2)
+    c = Canvas()
     for y in range(16):
-        if y % 4 == 3: c.hline(y, 0, 16, W[1])
-    c.bevel(0, 0, 16, 16, B[3], B[0])
-    c.hline(7, 0, 16, B[3]); c.hline(8, 0, 16, B[1])
-    for (x, y) in ((3, 3), (8, 4), (12, 3), (4, 11), (10, 12)):
-        c.set(x, y, P['genesis'][3]); c.set(x + 1, y, P['genesis'][1])
+        plank = y // 4
+        for x in range(16):
+            t = 2.4 - (y % 4) * 0.35 + (0.3 if plank % 2 else 0) - x * 0.03
+            c.set(x, y, tone_at('wood', t, x + plank * 3, y))
+        if y % 4 == 3:
+            for x in range(16): c.set(x, y, W[0])
+    for (x, y) in ((4, 1), (11, 5), (5, 9), (13, 13), (2, 13)):  # wood grain
+        c.set(x, y, W[1]); c.set(x + 1, y, W[1])
+    rim(c, 'brass', 0, 0, 16, 16, hi=4, lo=0)
+    for x in range(16):
+        c.set(x, 7, B[3]); c.set(x, 8, B[1])
+    for (x, y) in ((2, 7), (13, 7)):
+        bolt(c, x, y, 'brass')
+    for (x, y) in ((6, 3), (9, 11), (12, 2)):
+        c.set(x, y, P['genesis'][4]); c.set(x + 1, y, P['genesis'][2])
     return c.img
 
 def return_anchor():
-    c = Canvas().noise('void', 0, 0.6, 26, blob=2)
-    for a in range(0, 360, 8):
-        x = int(round(7.5 + 5 * math.cos(math.radians(a))))
-        y = int(round(7.5 + 5 * math.sin(math.radians(a))))
-        c.set(x, y, V[3])
-    c.fill(V[2], 6, 6, 10, 10); c.fill(V[4], 7, 7, 9, 9)
+    """Return anchor: dark void stone with a rune ring and a bright violet heart."""
+    c = Canvas()
+    stone(c, 'void', 7, 26, base=0.8, spread=0.35)
+    ring(c, 8, 8, 6.3, 5.3, 'void', 4, 2)
+    for a in range(0, 360, 45):
+        x = int(round(7.5 + 6.6 * math.cos(math.radians(a + 22))))
+        y = int(round(7.5 + 6.6 * math.sin(math.radians(a + 22))))
+        c.set(x, y, V[4])
+    disc(c, 8, 8, 2.6, 'void', t_hi=4.5, t_lo=3)
+    c.set(7, 7, (255, 255, 255, 255))
+    glow(c, 8, 8, 7, 'void', 0.3)
     return c.img
 
-def shelf_rock(): return rock('shelf', 27, 2)
+def shelf_rock():
+    c = Canvas()
+    stone(c, 'shelf', 9, 27, base=2.0, spread=0.55, sx=0.7, sy=1.3)
+    return c.img
+
 def ash_drift():
-    c = Canvas().noise('ash', 3, 0.7, 28, blob=4)
-    for y in range(0, 16, 5):
-        c.hline(y, 0, 16, P['ash'][2])
+    """Soft ash: wind-laid ripples, fine and low contrast."""
+    c = Canvas()
+    for y in range(16):
+        for x in range(16):
+            v = math.sin((y * 1.0 + math.sin(x * math.pi / 8 + y * 0.4) * 2.2 + math.sin(x * math.pi / 4) * 0.6) * math.pi / 4)
+            t = 2.5 + (0.9 if v > 0.75 else -0.9 if v < -0.85 else 0)
+            c.set(x, y, P['ash'][int(t)] if (x * 7 + y * 3) % 11 else P['ash'][int(t) - 1])
     return c.img
+
 def scorched_rock():
-    img = rock('ash', 29, 4, base=1)
-    c = Canvas(); c.img = img; c.px = img.load()
-    for (x, y) in ((3, 5), (11, 10), (7, 13)):
-        c.set(x, y, P['ember'][1])
+    c = Canvas()
+    stone(c, 'ash', 8, 29, base=1.6, spread=0.5, crevice=0.4)
+    E = P['ember']
+    for (x, y) in ((3, 5), (11, 10), (7, 13), (12, 2)):  # embers glowing in the cracks
+        c.set(x, y, E[3]); shade(c, x + 1, y, 1.0)
+        c.set(x + 1, y, E[1])
     return c.img
 
-def bark(rname, seed):
-    R = P[rname]
-    c = Canvas().noise(rname, 2, 0.5, seed, blob=2)
+def bark(rname, seed, knot=True):
+    """Bark: vertical ridges that wander, with deep dark furrows between them."""
+    Rm = P[rname]
     rnd = random.Random(seed)
-    for x in range(0, 16, 3):
-        xx = x + rnd.choice((0, 1))
-        for y in range(16):
-            if rnd.random() < 0.8: c.set(xx, y, R[1])
+    c = Canvas()
+    off = [rnd.uniform(0, 6.28) for _ in range(4)]
+    for y in range(16):
+        for x in range(16):
+            u = (x + math.sin(y * math.pi / 8 + off[0]) * 0.9) % 4
+            t = [1.0, 3.2, 2.6, 1.9][int(u)]
+            c.set(x, y, tone_at(rname, t + rnd.uniform(-0.25, 0.25), x, y))
+    for _ in range(6):  # furrow breaks
+        x, y = rnd.randrange(16), rnd.randrange(16)
+        c.set(x, y, Rm[0]); c.set(x, (y + 1) % 16, Rm[1])
+    if knot:
+        ring(c, 10.5, 9.5, 2.0, 0.8, rname, 3, 0)
+        c.set(10, 9, Rm[0])
     return c.img
 
-def petrified_wood(): return bark('petri', 30)
-def petrified_leaves():
-    return rock('petri', 31, 0, base=2, amp=1.3, blob=1)
+def foliage(rname, seed, gaps=True):
+    """Leaves: overlapping leaf clusters, each lit top-left, with dark gaps between them."""
+    c = Canvas()
+    leaves(c, rname, seed)
+    return c.img
+
+def petrified_wood(): return bark('petri', 30, knot=False)
+def petrified_leaves(): return foliage('petri', 31)
 
 def forged_sea_frames(n=8):
-    """Animated vertical strip, 16 x 16n (mcmeta frametime 4)."""
+    """Animated vertical strip, 16 x 16n (mcmeta frametime 4): rolling swells with foam crests."""
     frames = Image.new('RGBA', (16, 16 * n))
-    SE = P['sea']
     for f in range(n):
+        ph = f / n * 2 * math.pi
         for y in range(16):
             for x in range(16):
-                v = math.sin((x + f * 2) * math.pi / 8 + math.sin(y * math.pi / 8) * 1.5) + \
-                    math.sin((y - f * 2) * math.pi / 8 + x * 0.3) * 0.6
-                t = 2 + v * 0.8
-                frames.putpixel((x, y + 16 * f), SE[max(0, min(4, int(round(t))))])
+                v = math.sin(x * math.pi / 8 + ph + math.sin(y * math.pi / 8 + ph) * 1.4) * 0.55 + \
+                    math.sin(y * math.pi / 8 - ph + math.cos(x * math.pi / 8) * 1.2) * 0.45
+                t = 2.0 + v * 1.1
+                col = P['sea'][max(0, min(4, int(round(t))))]   # flat bands, strict palette
+                frames.putpixel((x, y + 16 * f), col)
     return frames
 
-def forged_soil(): return rock('soil', 32, 0, amp=1.0, blob=2)
-def forged_moss():
-    c = Canvas().noise('moss', 2, 1.0, 33, blob=2)
-    return c.img
-def forged_stone_deco(): return rock('rock', 34, 2, base=3, amp=0.8)
-def forged_log(): return bark('wood', 35)
-def forged_leaves(): return rock('leaf', 36, 0, base=2, amp=1.4, blob=1)
-def forged_sand(): return Canvas().noise('sand', 2, 0.7, 37, blob=1).img
-
-# ---------------------------------------------------------------- multiblock parts (station thread)
-def machine_frame():
+def forged_soil():
     c = Canvas()
-    c.img.paste(plating(40, rivets=False)); c.px = c.img.load()
-    for i in range(2, 14):  # diagonal brace, Create-casing feel
-        c.set(i, i, B[3]); c.set(i + 1, i, B[1]) if i < 13 else None
-    c.bevel(0, 0, 16, 16, B[3], B[0])
+    stone(c, 'soil', 18, 32, base=2.0, spread=0.6)
+    rnd = random.Random(32)
+    for _ in range(4):  # pebbles
+        x, y = rnd.randrange(16), rnd.randrange(16)
+        c.set(x, y, P['rock'][3]); c.set(x, (y + 1) % 16, P['rock'][1])
+    return c.img
+
+def forged_moss():
+    c = Canvas()
+    stone(c, 'moss', 16, 33, base=2.3, spread=0.7, crevice=0.2)
+    rnd = random.Random(33)
+    for _ in range(7):
+        x, y = rnd.randrange(16), rnd.randrange(16)
+        c.set(x, y, P['moss'][4])
+    return c.img
+
+def forged_stone_deco():
+    """Cut forged stone bricks: two courses, offset joints, bevelled faces."""
+    c = Canvas()
+    surface(c, 'inert', 0, 0, 16, 16, 2.8, 2.1, wobble=0.15, seed=34)
+    I = P['inert']
+    for (x0, y0, x1, y1) in ((0, 0, 8, 8), (8, 0, 16, 8), (-4, 8, 4, 16), (4, 8, 12, 16), (12, 8, 20, 16)):
+        for x in range(x0, x1):
+            c.set(x % 16, y0, I[4] if x % 16 != (x1 - 1) % 16 else I[2])
+            c.set(x % 16, y1 - 1, I[0])
+        for y in range(y0, y1 - 1):
+            c.set(x0 % 16, y, I[3]); c.set((x1 - 1) % 16, y, I[1])
+    scratches(c, 'inert', 2, 34, tone=1)
+    return c.img
+
+def forged_log(): return bark('wood', 35)
+def forged_leaves(): return foliage('leaf', 36)
+def forged_sand():
+    c = Canvas()
+    rnd = random.Random(37)
+    for y in range(16):
+        for x in range(16):
+            v = math.sin((x + y * 0.4) * math.pi / 5) * 0.25
+            c.set(x, y, tone_at('sand', 2.4 + v + rnd.uniform(-0.6, 0.6), x, y))
+    for _ in range(5):
+        x, y = rnd.randrange(16), rnd.randrange(16)
+        c.set(x, y, P['sand'][4]); c.set(x, (y + 1) % 16, P['sand'][1])
+    return c.img
+
+# ---------------------------------------------------------------- multiblock parts
+def machine_frame():
+    """Create-casing-like frame: thick bevelled steel border, brass corner caps, braced dark centre."""
+    c = Canvas()
+    surface(c, 'steel', 0, 0, 16, 16, 2.8, 2.0, seed=40)
+    surface(c, 'steel', 3, 3, 13, 13, 0.9, 0.4)
+    rim(c, 'steel_l', 0, 0, 16, 16, hi=3, lo=0)
+    recess(c, 'steel', 3, 3, 13, 13, lo=0, hi=3)
+    for i in range(4, 12):  # brace
+        c.set(i, i, B[3]); c.set(i + 1, i, B[1]) if i < 11 else None
+        shade(c, i, i + 1, 0.7)
+    for (x, y) in ((0, 0), (13, 0), (0, 13), (13, 13)):
+        c.fill(B[2], x, y, x + 3, y + 3)
+        c.set(x, y, B[4]); c.set(x + 1, y, B[3]); c.set(x, y + 1, B[3])
+        c.set(x + 2, y + 2, B[0]); c.set(x + 1, y + 2, B[1]); c.set(x + 2, y + 1, B[1])
+        c.set(x + 1, y + 1, B[4])
     return c.img
 
 def flux_conduit():
-    c = Canvas().noise('steel', 1, 0.4, 41, blob=4)
-    c.bevel(0, 0, 16, 16, S[3], S[0])
+    """Glass tube with a bright Flux core, held by brass clamps on a steel backing."""
+    c = Canvas()
+    surface(c, 'steel', 0, 0, 16, 16, 2.2, 1.4, seed=41)
     for y in range(16):
-        for x in range(5, 11):
+        for x in range(4, 12):
             d = abs(x - 7.5)
-            c.set(x, y, V[4] if d < 1 else V[3] if d < 2 else V[2])
-    c.vline(4, 0, 16, B[3]); c.vline(11, 0, 16, B[1])
-    for y in (3, 12):
-        c.hline(y, 4, 12, B[2])
+            c.set(x, y, V[4] if d < 1 else V[3] if d < 2 else V[2] if d < 3 else V[1])
+        c.set(5, y, mix(c.px[5, y], (255, 255, 255, 255), 0.35))  # glass highlight
+        c.set(3, y, S[0]); c.set(12, y, S[0])
+    for y0 in (2, 11):
+        for x in range(3, 13):
+            for dy, t in ((0, 4), (1, 2), (2, 1)):
+                c.set(x, y0 + dy, B[t] if x not in (3, 12) else B[max(0, t - 1)])
+        for x in range(3, 13):
+            shade(c, x, y0 + 3, 0.75)
     return c.img
 
 def grow_lamp():
-    c = Canvas()
-    c.img.paste(plating(42, rivets=False)); c.px = c.img.load()
+    """Grow lamp: four bright green lenses behind a steel cross-grille, soft green bloom."""
+    c = _c(plating(42, rivets=False))
     L = P['life']
-    for y in range(3, 13):
-        for x in range(3, 13):
-            c.set(x, y, L[4] if (x + y) % 4 else L[3])
-    c.bevel(3, 3, 13, 13, S[0], S[3])
-    c.hline(7, 3, 13, S[1]); c.vline(7, 3, 13, S[1])
+    for (x0, y0) in ((3, 3), (8, 3), (3, 8), (8, 8)):
+        for y in range(y0, y0 + 5):
+            for x in range(x0, x0 + 5):
+                d = math.hypot(x - x0 - 2, y - y0 - 2)
+                c.set(x, y, L[4] if d < 1.2 else L[3] if d < 2.3 else L[2])
+        c.set(x0, y0, (240, 255, 220, 255))
+    recess(c, 'steel', 2, 2, 14, 14, lo=0, hi=3)
+    for i in range(3, 13):
+        c.set(i, 7, S[2]); c.set(7, i, S[2])
+    glow(c, 8, 8, 8, 'life', 0.18, core=4)
     return c.img
 
 def forge_pylon():
-    c = Canvas().noise('steel', 2, 0.4, 43, blob=4)
-    c.bevel(0, 0, 16, 16, S[3], S[0])
-    for x in (2, 13):
-        c.vline(x, 0, 16, B[3]); c.vline(x + 1 if x == 2 else x - 1, 0, 16, B[1])
+    """Forge pylon: steel column with brass edge rails and a pulsing violet core line."""
+    c = Canvas()
+    surface(c, 'steel', 0, 0, 16, 16, 2.4, 1.4, seed=43)
+    for x, t in ((1, 4), (2, 2), (13, 3), (14, 1)):
+        for y in range(16): c.set(x, y, B[t])
     for y in range(16):
-        c.set(7, y, V[3] if y % 4 else V[4]); c.set(8, y, V[2])
+        c.set(6, y, S[0]); c.set(9, y, S[0])
+        c.set(7, y, V[4] if y % 4 == 0 else V[3]); c.set(8, y, V[2])
+    glow(c, 8, 8, 5, 'void', 0.15, core=3)
+    for y in (0, 8):
+        for x in range(3, 13):
+            if x in (6, 7, 8, 9): continue
+            c.set(x, y, S[3]); c.set(x, y + 1, S[1])
     return c.img
 
 BLOCKS = {
@@ -370,7 +523,16 @@ BLOCKS = {
     'grow_lamp': grow_lamp,
     'forge_pylon': forge_pylon,
 }
-ANIMATED = {'forged_sea': (forged_sea_frames, 4)}
+# Forgeworks v3: every block above is replaced by its hand-authored pixel map (hm_blocks.py). The procedural
+# versions stay only as helpers (plating() etc. are used by other modules' previews).
+import hm_blocks as _hm
+BLOCKS.update({k: getattr(_hm, k) for k in BLOCKS if hasattr(_hm, k)})
+BLOCKS['station_plating'] = lambda: _hm.station_plating(0)
+BLOCKS['station_plating_1'] = lambda: _hm.station_plating(1)   # random variants, see gen_textures VARIANTS
+BLOCKS['station_plating_2'] = lambda: _hm.station_plating(2)
+BLOCKS['station_light_off'] = lambda: _hm.station_light(False)
+BLOCKS['station_light_on'] = lambda: _hm.station_light(True)
+ANIMATED = {'forged_sea': (_hm.forged_sea_frames, 5)}
 
 # ---------------------------------------------------------------- fluids (greyscale: KubeJS tints them per fluid)
 FLUIDS = ['void_flux', 'residual_heat', 'brine', 'deep_brine', 'vapor', 'breath', 'cold_vapor', 'spore_acid']

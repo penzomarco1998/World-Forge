@@ -1,4 +1,3 @@
 pack/local-mods/*.jar
 pack/mods.lock.json.bak
 __pycache__/
-__pycache__/

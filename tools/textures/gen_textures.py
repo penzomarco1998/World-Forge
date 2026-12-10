@@ -11,7 +11,8 @@ sys.path.insert(0, HERE)
 from PIL import Image
 from items import ITEMS
 from blocks import BLOCKS, ANIMATED, FLUIDS, fluid_frames, bucket_fluid
-from machines import MACHINES, front, casing_side, casing_top, casing_bottom
+VARIANTS = {'station_plating': 3}
+from machines import MACHINES, front, casing_side, casing_top, casing_bottom, ICON_SHAPE
 import formed
 import gui
 from sheet import sheet
@@ -38,6 +39,19 @@ def main():
         item_imgs[k] = f(); save(item_imgs[k], f'textures/item/{k}.png')
     for k, f in BLOCKS.items():
         block_imgs[k] = f(); save(block_imgs[k], f'textures/block/{k}.png')
+    # random texture variants (+ random rotation) so big floors never read as tile
+    for blk, n in VARIANTS.items():
+        models = []
+        for i in range(n):
+            name = blk if i == 0 else f'{blk}_{i}'
+            if True:   # write the base model too, not relying on KubeJS' generated one
+                jdump({'parent': 'minecraft:block/cube_all', 'textures': {'all': f'worldforge:block/{name}'}},
+                      f'models/block/{name}.json')
+            for rot in (0, 90, 180, 270):
+                v = {'model': f'worldforge:block/{name}'}
+                if rot: v['y'] = rot
+                models.append(v)
+        jdump({'variants': {'': models}}, f'blockstates/{blk}.json')
     for k, (f, frametime) in ANIMATED.items():
         strip = f(); save(strip, f'textures/block/{k}.png')
         jdump({'animation': {'frametime': frametime, 'interpolate': True}}, f'textures/block/{k}.png.mcmeta')
@@ -53,6 +67,8 @@ def main():
     # machine controllers: shared casing + per-machine front, idle and running models
     for k, img in (('casing_side', casing_side()), ('casing_top', casing_top()), ('casing_bottom', casing_bottom())):
         save(img, f'textures/block/machine/{k}.png'); mach_imgs[k] = img
+    for fam in ('port', 'screen', 'hatch'):
+        img = casing_side(fam); save(img, f'textures/block/machine/casing_side_{fam}.png'); mach_imgs['casing_side_' + fam] = img
     for m, (icon, accent) in MACHINES.items():
         for on in (False, True):
             suf = '_on' if on else ''
@@ -60,7 +76,7 @@ def main():
             save(img, f'textures/block/machine/{m}_front{suf}.png'); mach_imgs[m + suf] = img
             jdump({'parent': 'minecraft:block/orientable_with_bottom', 'textures': {
                 'top': 'worldforge:block/machine/casing_top', 'bottom': 'worldforge:block/machine/casing_bottom',
-                'side': 'worldforge:block/machine/casing_side', 'front': f'worldforge:block/machine/{m}_front{suf}',
+                'side': 'worldforge:block/machine/casing_side' + ('' if ICON_SHAPE.get(icon, 'port') == 'grille' else '_' + ICON_SHAPE.get(icon, 'port')), 'front': f'worldforge:block/machine/{m}_front{suf}',
                 'particle': 'worldforge:block/machine/casing_side'}}, f'models/machine/{m}{suf}.json')
 
     formed_imgs = formed.write_all(save, jdump, block_imgs, mach_imgs)

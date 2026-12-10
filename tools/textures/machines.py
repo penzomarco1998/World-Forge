@@ -3,26 +3,55 @@ from PIL import Image
 from pixel import P, mix
 from blocks import Canvas, plating, S, SL, B, V
 
-def casing_side():
-    c = Canvas(); c.img.paste(plating(50, rivets=False)); c.px = c.img.load()
-    for (x, y) in ((1, 1), (13, 1), (1, 13), (13, 13)):  # brass corner plates
-        c.fill(B[2], x, y, x + 2, y + 2); c.set(x, y, B[4]); c.set(x + 1, y + 1, B[0])
-    for y in range(5, 11, 2):  # vent slots
-        c.hline(y, 4, 12, S[0]); c.hline(y + 1, 4, 12, S[3])
-    return c.img
+from handmade import draw, legend
 
-def casing_top():
-    c = Canvas(); c.img.paste(plating(51, rivets=True)); c.px = c.img.load()
-    # shaft collar (Create-style kinetic input look)
-    for y in range(4, 12):
-        for x in range(4, 12):
-            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
-            if d < 4: c.set(x, y, B[3] if d > 3 else B[1] if d > 2 else S[0])
-    c.fill(P['wood'][2], 7, 6, 9, 10); c.fill(P['wood'][2], 6, 7, 10, 9)  # andesite-shaft-ish cross
-    return c.img
+# ---------------------------------------------------------------- hand-authored casing (Forgeworks v3)
+# Light-steel frame with brass corner bolts around a recessed station-steel panel, like Create's casings frame
+# their centre. Recess: shadow on the top/left inner edge, light on the bottom/right inner edge.
+def _casing(panel):
+    rows = ['t' + 'd' * 14 + 'r',
+            'd' + 'c' * 14 + 'a',
+            'dc' + '0' * 12 + 'ba']
+    for r in panel:
+        rows.append('dc0' + r + '3ba')
+    rows += ['dc' + '0' + '3' * 11 + 'ba',
+             'd' + 'b' * 14 + 'a',
+             'r' + 'a' * 14 + 'p']
+    return rows
 
-def casing_bottom():
-    return plating(52, rivets=True)
+SIDE_PANEL = ['2222222222', '1000000001', '2333333332', '2222222222', '1000000001', '2333333332',
+              '2222222222', '1000000001', '2333333332', '2222222222']
+TOP_PANEL = ['2222222222', '222tssr222', '22tq00rq22', '2tq0FG0rq2', '2s0FHHG0q2', '2s0GHGF0q2',
+             '2rq0GF0qp2', '22rq00qp22', '222rqqp222', '2222222222']
+BOTTOM_PANEL = ['2222222222', '2312222312', '2112222112', '2222222222', '2222222222', '2222222222',
+                '2222222222', '2312222312', '2112222112', '2222222222']
+
+# side panels per window family, so a row of different machines does not read as one grid
+SIDE_PANELS = {
+    'grille': SIDE_PANEL,                                                         # louvred vents
+    'port':   ['2222222222', '2222222222', '222tssr222', '22tq00rq22', '22s0xx0q22',
+               '22s0xx0q22', '22rq00qp22', '222rqqp222', '2222222222', '2222222222'],  # Flux pipe stub
+    'screen': ['2222222222', '2000000002', '20FFGFFG32', '20FGFFGF32', '2033333332',
+               '2222222222', '2000000002', '20FFGFFG32', '20FGFFGF32', '2033333332'],  # two glass slits
+    'hatch':  ['2222222222', '2121212122', '2131313132', '2131313132', '2131313132',
+               '2131313132', '2131313132', '2131313132', '2333333332', '2222222222'],  # heat fins
+}
+def casing_side(family='grille'):
+    return draw(_casing(SIDE_PANELS[family]), m2='glass')
+def casing_top(): return draw(_casing(TOP_PANEL), m2='wood')
+def casing_bottom(): return draw(_casing(BOTTOM_PANEL))
+
+# window templates, 10x10 (cols/rows 3..12 of the front). '#' = window interior, '.' = panel behind.
+WINDOWS = {
+    'port':   ['..tssssr..', '.ts####rq.', 'ts######rq', 's########q', 's########q',
+               's########q', 's########p', 'rq######qp', '.rq####qp.', '..rqqqqp..'],
+    'screen': ['t00000000r', '0########3', '0########3', '0########3', '0########3',
+               '0########3', '0########3', '0########3', '0########3', 'r33333333p'],
+    'grille': ['t00000000r', '0########3', '0########3', '0########3', '0########3',
+               '0########3', '0########3', '0########3', '0########3', 'r33333333p'],
+    'hatch':  ['tssssssssr', 'qppppppppp', '0########3', '0########3', '0########3',
+               '0########3', '0########3', '0########3', '0########3', '0333333333'],
+}
 
 # 8x8 motifs: chars -> (ramp, tone); 'A'..'D' use the machine accent ramp at tones 1..4
 ICON = {
@@ -51,31 +80,67 @@ ICON = {
     'cloud':   ['..CCC...', '.CDDDCC.', 'CDDDDDDC', '.CCCCCC.', '........', '..B..B..', '.B..B..B', '..B..B..'],
 }
 
-def front(icon, accent, running, window='void'):
+def front(icon, accent, running, shape=None):
+    """Hand-authored front: casing frame + window template + the machine's 8x8 motif (ICON, drawn by hand).
+    Strict palette: motif tones come from the accent ramp; idle drops every accent tone by two (same ramp),
+    running lifts the window floor one tone and lights the status lamp in the top frame."""
+    shape = shape or ICON_SHAPE.get(icon, 'port')
     A = P[accent]
-    c = Canvas(); c.img.paste(plating(53, rivets=False)); c.px = c.img.load()
-    # window
-    W = P[window]
-    for y in range(3, 13):
-        for x in range(3, 13):
-            c.set(x, y, mix(W[0], W[1], 0.25 if not running else 0.6) if window == 'void' else W[0])
-    c.bevel(2, 2, 14, 14, S[0], S[3])
-    rows = ICON[icon]
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch == '.':
+    win = WINDOWS[shape]
+    panel = []
+    for y in range(10):
+        row = ''
+        for x in range(10):
+            row += win[y][x] if win[y][x] != '.' else '2'
+        panel.append(row)
+    rows = _casing(panel)
+    # interior + motif
+    void_bg = accent == 'void'
+    img = draw([r.replace('#', 'G') for r in rows], m2=('void' if void_bg else 'steel'))
+    px = img.load()
+    bg = P['void' if void_bg else 'steel']
+    motif = ICON[icon]
+    for y in range(10):
+        for x in range(10):
+            if win[y][x] != '#':
                 continue
-            if ch in 'ABCD':
-                t = 'ABCD'.index(ch) + 1
-                if not running: t = max(0, t - 2)
-                col = A[t]
-            elif ch == 'b': col = B[2] if running else B[1]
-            elif ch == 'c': col = P['copper'][2 if running else 1]
-            elif ch == 's': col = P['soil'][2]
-            c.set(4 + x, 4 + y, col)
-    # status lamp
-    c.set(7, 1, A[4] if running else S[0]); c.set(8, 1, A[3] if running else S[1])
-    return c.img
+            X, Y = 3 + x, 3 + y
+            px[X, Y] = bg[1 if running else 0]
+            mx, my = x - 1, y - 1
+            if 0 <= mx < 8 and 0 <= my < 8:
+                ch = motif[my][mx]
+                if ch == '.':
+                    continue
+                if ch in 'ABCD':
+                    k = 'ABCD'.index(ch) + 1
+                    col = A[k] if running else A[max(0, k - 2)]
+                elif ch == 'b': col = P['brass'][3 if running else 1]
+                elif ch == 'c': col = P['copper'][3 if running else 1]
+                elif ch == 's': col = P['soil'][2]
+                px[X, Y] = col
+    if shape == 'grille':          # louvre slats over the window
+        for X in range(4, 12):
+            for Y, t in ((5, 3), (9, 3)):
+                px[X, Y] = P['steel_l'][t]; px[X, Y + 1] = P['steel'][0]
+    if shape == 'port' or shape == 'screen':   # one hand-placed glass glint, top-left of the window
+        g = P['steel_l'][4] if not running else (255, 255, 255, 255)
+        gx, gy = (5, 5) if shape == 'port' else (4, 4)
+        px[gx, gy] = g; px[gx + 1, gy - 1 if shape == 'port' else gy] = P['steel_l'][3]
+    # status lamp (2px, top frame)
+    if running:
+        px[7, 0] = A[4]; px[8, 0] = A[3]; px[7, 1] = A[3]; px[8, 1] = A[2]
+    else:
+        px[7, 0] = P['steel'][1]; px[8, 0] = P['steel'][0]; px[7, 1] = P['steel'][0]; px[8, 1] = P['steel'][0]
+    return img
+
+# window shape per motif: void/energy machines get portholes, growing things glass tanks, air intakes grilles,
+# heat machines a furnace hatch
+ICON_SHAPE = {
+    'vortex': 'port', 'coil': 'screen', 'fan': 'grille', 'press': 'hatch', 'sprout': 'screen', 'crop': 'screen',
+    'drop': 'port', 'core': 'port', 'swirl': 'grille', 'bolt': 'port', 'capsule': 'hatch', 'bubbles': 'screen',
+    'well': 'port', 'tower': 'grille', 'flame': 'hatch', 'rings': 'port', 'rift': 'port', 'out': 'port',
+    'in': 'port', 'tank': 'screen', 'spores': 'screen', 'blade': 'screen', 'cloud': 'grille',
+}
 
 # machine id -> (icon, accent ramp)
 MACHINES = {
