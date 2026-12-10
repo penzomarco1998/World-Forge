@@ -766,3 +766,44 @@ MACHINE_FRAME2 = [
     'qaaaaaaaaaaaaaap',
 ]
 def machine_frame(): return draw(MACHINE_FRAME2)
+
+# second review round: log needs clear vertical bark ridges; shelf rock less plank-like
+BARK3 = [
+    'DCBDCCBDDCBCDCBC',
+    'DCBDCCBDDCBCDCBC',
+    'DCBDCBBDDCBCDCBC',
+    'DCBDCBCDDCBCDCBC',
+    'DCBCCBCDDCCBDCBC',
+    'DCBCDBCDCCCBDCBD',
+    'DCBCDBCDCBCBDCBD',
+    'CCBCDBCCCBCBDCBD',
+    'CDBCDBCCCBCBDCBD',
+    'CDBCDCBCDBCBCCBD',
+    'CDBCDCBCDBCCBCBD',
+    'CDBCDCBCDBCCBDBC',
+    'DDBCDCBCDBDCBDBC',
+    'DCBCCCBCDBDCBDBC',
+    'DCBCCDBCDCBCBDCC',
+    'DCBDCDBDDCBCBDCB',
+]
+SHELF2 = [
+    'CCCCCCDDCCCCCCCC',
+    'CCCBCCCCCCCCDCCC',
+    'CCBBACCCCCCCCCCC',
+    'CCCAACCCCDCCCCCB',
+    'DCCCCCCCDDCCCCCB',
+    'CCCCCCCCCCCCBBAC',
+    'CCCCDCCCCCCCBAAC',
+    'CCCDDCCCCCCCCCCC',
+    'CCCCCCCBBCCCCCDC',
+    'BCCCCCBBAACCCCCC',
+    'BACCCCCAACCCCCCC',
+    'CCCCCCCCCCCDDCCC',
+    'CCCCDDCCCCCCCCCC',
+    'CCCCCCCCCCCCCBBC',
+    'CCBBCCCCDCCCBBAC',
+    'CCCAACCCCCCCCAAC',
+]
+def forged_log(): return draw(BARK3, 'wood')
+def petrified_wood(): return draw(BARK3, 'petri')
+def shelf_rock(): return draw(SHELF2, 'shelf')

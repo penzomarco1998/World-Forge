@@ -251,22 +251,22 @@ OBELISK_OLD = [
 ]
 
 OBELISK = [
-    'd2222210z0222221',
-    'd2222210y0222221',
-    'd3333310y0333331',
-    'd2222210y0222221',
+    'ecccccb0z0cccccb',
+    'ecccccb0y0cccccb',
+    'eddddcb0y0ddddcb',
+    'ecccccb0y0cccccb',
     'ttttttttWtttttts',
     'qqqqqqqqyqqqqqqp',
-    'd2222210y0222221',
-    'd2222210z0222221',
-    'd2222210y0222221',
-    'd3333310y0333331',
-    'd2222210y0222221',
-    'd2222210z0222221',
+    'ecccccb0y0cccccb',
+    'ecccccb0z0cccccb',
+    'ecccccb0y0cccccb',
+    'eddddcb0y0ddddcb',
+    'ecccccb0y0cccccb',
+    'ecccccb0z0cccccb',
     'ttttttttWtttttts',
     'qqqqqqqqyqqqqqqp',
-    'd2222210y0222221',
-    'd2222210y0222221',
+    'ecccccb0y0cccccb',
+    'ecccccb0y0cccccb',
 ]
 
 CORE_CAGE = [
