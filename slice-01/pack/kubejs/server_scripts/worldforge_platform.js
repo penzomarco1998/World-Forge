@@ -75,7 +75,8 @@ BlockEvents.rightClicked(event => {
   let face = String(event.facing).toLowerCase()
   let dir = face
   if (face == 'up' || face == 'down') { // top face: lay the way the player looks (yaw 0 = south, 90 = west)
-    let q = Math.floor(((player.yaw % 360) + 360 + 45) / 90) % 4
+    let yaw = Number(player.yaw != null ? player.yaw : player.getYRot())
+    let q = Math.floor(((yaw % 360) + 360 + 45) / 90) % 4
     dir = ['south', 'west', 'north', 'east'][q]
   }
   let step = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] }[dir]
