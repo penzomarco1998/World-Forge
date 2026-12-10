@@ -78,7 +78,7 @@ S, SL, B, V = P['steel'], P['steel_l'], P['brass'], P['void']
 C = P['copper']
 
 from paint import (surface, rim, recess, shade, drop_shadow, bolt, screw, scratches, chips, glow, glass,
-                   disc, ring, stone, tone_at, cells, leaves)
+                   disc, ring, stone, tone_at, tone_mix, cells, leaves)
 
 def _c(img=None):
     c = Canvas()
@@ -370,12 +370,12 @@ def forged_sea_frames(n=8):
         ph = f / n * 2 * math.pi
         for y in range(16):
             for x in range(16):
-                v = math.sin(x * math.pi / 8 + ph + math.sin(y * math.pi / 8) * 1.4) * 0.6 + \
-                    math.sin((y * 2 - x) * math.pi / 16 - ph) * 0.5
-                t = 2.0 + v * 1.1
-                col = tone_at('sea', t, x, y)
-                if v > 0.95:
-                    col = mix(col, (230, 245, 255, 255), 0.55)
+                v = math.sin(x * math.pi / 8 + ph + math.sin(y * math.pi / 8 + ph) * 1.4) * 0.55 + \
+                    math.sin(y * math.pi / 8 - ph + math.cos(x * math.pi / 8) * 1.2) * 0.45
+                t = 2.1 + v * 0.75
+                col = tone_mix('sea', t, 2)
+                if v > 0.93 and (x * 3 + y) % 4:
+                    col = mix(col, (220, 240, 255, 255), 0.35)
                 frames.putpixel((x, y + 16 * f), col)
     return frames
 
