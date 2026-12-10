@@ -1,0 +1,31 @@
+# World Forge: Create tuned for the early game (Marco 2026-12-10: Create stronger, more SU early, cranking
+# costs no hunger). NeoForge copies this file into every NEW world's serverconfig/ and fills in every key
+# not listed here with Create's default. Free power stays hand-crank only (no water wheels, windmills or
+# steam engines craftable); the crank is 4x stronger, the Flux Turbine (KubeJS) twice as strong, and the
+# core processing machines draw half the stress.
+
+[kinetics]
+	crankHungerMultiplier = 0.0
+
+	[kinetics.stressValues.v2]
+
+		[kinetics.stressValues.v2.impact]
+			mechanical_press = 4.0
+			crushing_wheel = 4.0
+			mechanical_mixer = 2.0
+			millstone = 2.0
+			encased_fan = 1.0
+			mechanical_pump = 2.0
+			mechanical_drill = 2.0
+			mechanical_saw = 2.0
+			deployer = 2.0
+			mechanical_crafter = 1.0
+			mechanical_arm = 1.0
+			weighted_ejector = 1.0
+			turntable = 2.0
+			hose_pulley = 2.0
+
+		[kinetics.stressValues.v2.capacity]
+			# 8 -> 32 SU per RPM: a held crank gives 1024 SU at 32 RPM.
+			hand_crank = 32.0
+			copper_valve_handle = 32.0

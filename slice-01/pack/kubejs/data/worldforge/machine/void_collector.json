@@ -9,6 +9,7 @@
   "tooltips": [
     "Draws Void Flux from open void.",
     "More open air around and below = more Flux.",
+    "Pushes its Flux into any machine, pipe or tank placed against it.",
     "Collector Vanes over open void within 3 blocks add more.",
     "Will not run within 4 blocks of another Collector."
   ],
@@ -17,7 +18,16 @@
       "type": "custommachinery:fluid",
       "id": "flux",
       "mode": "output",
-      "capacity": 8000
+      "capacity": 8000,
+      "config": {
+        "front": "output",
+        "back": "output",
+        "left": "output",
+        "right": "output",
+        "top": "output",
+        "bottom": "output",
+        "output": true
+      }
     },
     {
       "type": "custommachinery:item",

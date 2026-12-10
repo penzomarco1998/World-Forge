@@ -10,8 +10,15 @@ os.makedirs(OUT, exist_ok=True)
 
 from gui_layout import layout  # auto GUI layout (inputs | progress | outputs), art from tools/textures/gui.py
 
-def slot(id, mode, x=None, y=None, capacity=None, whitelist=None):
+# Auto-output (CM IOSideConfig): the component pushes into every adjacent block that takes it, so a
+# Collector feeds a Condenser, Turbine or tank placed against it with no pipe or pump, and a Condenser
+# drops Motes straight into a Basin or chest next to it (Marco 2026-12-10: early loop without the kit).
+AUTO_OUT = {"front": "output", "back": "output", "left": "output", "right": "output", "top": "output",
+            "bottom": "output", "output": True}
+
+def slot(id, mode, x=None, y=None, capacity=None, whitelist=None, auto=False):
     c = {"type": "custommachinery:item", "id": id, "mode": mode}
+    if auto: c["config"] = dict(AUTO_OUT)
     if capacity: c["capacity"] = capacity
     if whitelist: c["whitelist"] = whitelist  # CM Filter fields sit inline on the component (checked on CM 0.10.79)
     return (c, {"type": "custommachinery:slot", "id": id})
@@ -22,8 +29,9 @@ def bar(id, x=None, y=None, maximum=10, tooltip=None, fill='void', side='in'):
     if tooltip: g["tooltips"] = [tooltip]
     return (None, g)
 
-def tank(id, mode, cap, x=None, y=None, only=None):
+def tank(id, mode, cap, x=None, y=None, only=None, auto=False):
     c = {"type": "custommachinery:fluid", "id": id, "mode": mode, "capacity": cap}
+    if auto: c["config"] = dict(AUTO_OUT)
     if only: c["whitelist"] = only   # CM Filter fields inline, as for item slots
     return (c, {"type": "custommachinery:fluid", "id": id})
 
@@ -57,15 +65,17 @@ def machine(id, name, block, tooltips, parts):
 
 machine('void_collector', 'Void Collector', 'minecraft:respawn_anchor',
         ["Draws Void Flux from open void.", "More open air around and below = more Flux.",
+         "Pushes its Flux into any machine, pipe or tank placed against it.",
          "Collector Vanes over open void within 3 blocks add more.",
          "Will not run within 4 blocks of another Collector."],
-        [tank('flux', 'output', 8000, 120, 20),
+        [tank('flux', 'output', 8000, 120, 20, auto=True),
          slot('tuner', 'input', 30, 35, capacity=1, whitelist=['worldforge:collector_tuner', 'worldforge:collector_tuner_storm', 'worldforge:collector_tuner_resonant']),
          bar('vanes', maximum=10, tooltip='Collector Vanes counted (max 3 / 6 / 10 by Tuner tier)')])
 
 machine('flux_condenser', 'Flux Condenser', 'minecraft:crafter',
-        ["Condenses Void Flux into Void Motes.", "Needs rotation (32 RPM)."],
-        [kinetic(), tank('flux', 'input', 4000, 30, 20), slot('out', 'output', 120, 35)])
+        ["Condenses Void Flux into Void Motes.", "Needs rotation (32 RPM).",
+         "Drops Motes into a Basin or chest placed against it."],
+        [kinetic(), tank('flux', 'input', 4000, 30, 20), slot('out', 'output', 120, 35, auto=True)])
 
 machine('flux_turbine', 'Flux Turbine', 'minecraft:blast_furnace',
         ["Burns Void Flux to make rotation.", "Every mB you burn is a mB you don't build with."],
@@ -115,8 +125,9 @@ machine('station_planter', 'Station Planter', 'minecraft:rooted_dirt',
         [slot('out', 'output', 120, 35)])
 
 machine('condensation_tap', 'Condensation Tap', 'minecraft:cauldron',
-        ["Condenses station humidity. 1 bucket per minute. Cannot be rebuilt."],
-        [tank('water', 'output', 4000, 120, 20)])
+        ["Condenses station humidity. 600 mB per minute. Cannot be rebuilt.",
+         "Pushes its water into any machine, pipe or tank placed against it."],
+        [tank('water', 'output', 4000, 120, 20, auto=True)])
 
 
 # ================================================================== Stages II-V (docs/stages-2-5.md)

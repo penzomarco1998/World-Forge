@@ -9,8 +9,9 @@ edge over open void (x43..45), reached by short gangways.
 
 Zones (the four Forge lines, as in the design doc):
   centre  Forge dais + Forge Core multiblock (pre-built, formed)
-  east    FLOW gallery: seed Collector pad (running), second Collector pad (foundation only),
-          Flux Condenser (running, hand crank), Flux Turbine casing (FLOW bay: no controller yet)
+  east    FLOW gallery: seed Collector pad (running) with the Flux Condenser against it (hand crank,
+          fed by the Collector's auto-output), second Collector pad (foundation only), FLOW bay floor
+          (empty: the player's first Flux Turbine goes here)
   west    LIFE support: 3 Hydroponic Beds, Station Planter, Condensation Tap (running);
           LIFE bay foundation for the Cultivation Planter
   south   CRUST bay foundation for the Strata Press; operator quarters + spawn
@@ -88,12 +89,16 @@ multiblock(44, 1, 13, 'void_collector')         # frame under, conduit on top
 pad(27, ['COLLECTOR PAD B', 'Foundation laid', 'Needs: Collector,', 'Flux Conduit'])
 multiblock(44, 1, 27, 'void_collector', controller=False, only=(-1,))   # foundation frame only
 
-# FLOW gallery: Flux Condenser (running, hand crank on top) and the Turbine casing (FLOW bay)
-multiblock(31, 1, 13, 'flux_condenser')
-put(31, 2, 13, 'create:hand_crank', {'facing': 'up'})
-sign(28, 1, 13, ['FLUX CONDENSER', 'Turn the crank', 'to condense Flux'], 4)
-multiblock(31, 1, 20, 'flux_turbine', controller=False)               # casing only: centre left empty
-sign(28, 1, 20, ['FLOW MODULE BAY', 'Turbine casing', 'ready. Install', 'controller inside'], 4)
+# Flux Condenser (single block since 2026-12-10) against the seed Collector, hand crank on top: the
+# Collector pushes Flux straight into it, so the first Motes need no pipe, pump or starter kit.
+machine(44, 1, 12, 'flux_condenser')
+put(44, 2, 12, 'create:hand_crank', {'facing': 'up'})
+sign(N - 1, 1, 15, ['FLUX CONDENSER', 'on Pad A: turn', 'its crank for', 'Void Motes'], 4)
+# FLOW bay: empty module floor where the first Flux Turbine goes (Stage 0 goal).
+for x in range(29, 34):
+    for z in range(18, 23):
+        put(x, 0, z, BAY)
+sign(28, 1, 20, ['FLOW MODULE BAY', 'Power offline', 'Build: Flux', 'Turbine'], 4)
 
 # ---- west: LIFE support (pre-built, running) and the LIFE bay foundation
 for i, crop in enumerate(['wheat', 'carrot', 'potato']):
@@ -118,15 +123,11 @@ for x in range(15, 19):
 put(19, 1, 38, 'minecraft:lectern', {'facing': 'north'})   # operator terminal (decorative)
 put(20, 1, 38, 'minecraft:crafting_table')
 
-KIT = [('create:shaft', 24), ('create:cogwheel', 8), ('create:large_cogwheel', 4),
-       ('create:gearbox', 2), ('create:mechanical_press', 1), ('create:basin', 1),
-       ('create:fluid_pipe', 16), ('create:mechanical_pump', 1), ('create:fluid_tank', 1),
-       ('create:andesite_casing', 2), ('create:andesite_alloy', 16),
-       ('minecraft:copper_ingot', 16), ('minecraft:iron_ingot', 8), ('minecraft:iron_block', 1),
-       ('minecraft:dried_kelp', 18), ('create:wrench', 1), ('create:goggles', 1), ('minecraft:bread', 16),
-       # Multiblock parts: with the CRUST bay foundation, exactly one Strata Press (21 Frames, 1 Conduit),
-       # plus Conduits for the second Collector and spares.
-       ('worldforge:machine_frame', 12), ('worldforge:flux_conduit', 4)]
+# Starter kit: a help, not the early game (Marco 2026-12-10). Everything in it can be made from the
+# station's own Motes, Inert Matter and logs in Stage 0; it saves roughly the first half hour.
+KIT = [('create:wrench', 1), ('create:goggles', 1), ('minecraft:bread', 16),
+       ('create:shaft', 16), ('create:cogwheel', 4), ('create:andesite_alloy', 8),
+       ('create:fluid_pipe', 8), ('minecraft:copper_ingot', 4), ('minecraft:dried_kelp', 18)]
 put(21, 1, 38, 'minecraft:chest', {'facing': 'north'}, {
     'CustomName': String('{"text":"Operator Locker"}'),
     'Items': List[Compound]([Compound({'Slot': Byte(i), 'id': String(k), 'count': Int(n)})

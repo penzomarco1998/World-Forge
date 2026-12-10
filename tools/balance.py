@@ -70,14 +70,16 @@ CYCLE = {1: 40, 2: 30, 3: 30, 4: 30, 5: 30}
 FORGE = {
   1: {'forged': 6, 'ferrous': 1, 'cupric': 1, 'crust_charge': 1},
   2: {'forged': 10, 'ferrous': 2, 'cupric': 1, 'pale': 1, 'water': 1000, 'magma': 200, 'flow_charge': 1},
-  3: {'forged': 16, 'ferrous': 4, 'cupric': 3, 'pale': 2, 'water': 2000, 'magma': 400, 'breath': 600, 'storm': 1, 'air_charge': 1},
-  4: {'forged': 16, 'ferrous': 4, 'cupric': 3, 'pale': 2, 'water': 2000, 'magma': 400, 'breath': 600, 'storm': 1,
+  3: {'forged': 20, 'ferrous': 4, 'cupric': 3, 'pale': 2, 'water': 2000, 'magma': 400, 'breath': 600, 'storm': 1, 'air_charge': 1},
+  4: {'forged': 22, 'ferrous': 4, 'cupric': 3, 'pale': 2, 'water': 2000, 'magma': 400, 'breath': 600, 'storm': 1,
       'living_soil': 4, 'biomass': 8, 'resonant': 1, 'life_charge': 1},
   5: {'forged': 24, 'ferrous': 5, 'cupric': 4, 'pale': 3, 'water': 3000, 'magma': 600, 'breath': 1000, 'storm': 2,
       'living_soil': 4, 'biomass': 12, 'resonant': 2, 'genesis_charge': 1},
 }
-# Kinetic upkeep guess: SU the stage's machines draw, paid by Turbines at 25 mB/s per 1024 SU (scaled down by stators).
-TURBINE_MB = {1: 25, 2: 75, 3: 125, 4: 150, 5: 200}
+# Kinetic upkeep guess: SU the stage's machines draw, paid by Turbines at 25 mB/s per 2048 SU (scaled down by stators).
+# 2026-12-10 (Marco: Create stronger): Turbine SU doubled and Create machine stress halved, so upkeep is about half
+# the old 25/75/125/150/200; Stage I still runs one Turbine full time.
+TURBINE_MB = {1: 25, 2: 40, 3: 65, 4: 75, 5: 100}
 # Fractional Tower cooled by Cold Vapor from Stage III: x1.5 output for the same Flux -> fluid costs / 1.5
 COOLED_FROM = 3
 

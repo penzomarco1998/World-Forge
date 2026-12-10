@@ -28,11 +28,11 @@ PARTS = {
 
 BASE3 = ['FFF', 'FFF', 'FFF']
 
+# Marco 2026-12-10: only resource producers and the Forge Core are multiblocks. Processors and power
+# (Flux Condenser, Flux Turbine, every Stage II+ machine) are single blocks driven by Create.
 MULTIBLOCKS = {
     # Small and cheap on purpose: Collectors are built several times (cap 2/4/6/8).
     'void_collector': [['F'], ['m'], ['C']],
-    'flux_condenser': [BASE3, ['C C', ' m ', 'C C']],
-    'flux_turbine': [BASE3, ['C C', ' m ', 'C C'], ['CFC', 'FFF', 'CFC']],
     'strata_press': [BASE3, ['F F', ' m ', 'F F'], ['FFF', 'FCF', 'FFF']],
     'cultivation_planter': [BASE3, ['F F', ' m ', 'F F'], ['   ', ' L ', '   ']],
     # Station life support: pre-built only (no controller recipe), still multiblocks.

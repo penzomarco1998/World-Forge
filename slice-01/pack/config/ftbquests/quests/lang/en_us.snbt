@@ -8,7 +8,7 @@
 	]
 	chapter.180277E0ACCA1A8C.title: "Stage V: Genesis"
 	chapter.2D456DBB9BCB8CE6.chapter_subtitle: [
-		"Restore power to the station. About 3 hours."
+		"Restore power to the station from its own production. About 1 to 2 hours."
 	]
 	chapter.2D456DBB9BCB8CE6.title: "Stage 0: Wake"
 	chapter.44609342BFE7C0AF.chapter_subtitle: [
@@ -40,7 +40,7 @@
 	quest.01582274CB581A3A.quest_subtitle: "Patterns, not hands"
 	quest.01582274CB581A3A.title: "Autocrafting"
 	quest.02E6BD7B539175B6.quest_desc: [
-		"A Flux Turbine grows in place: 0-3 Turbine Stators give 1024 / 1536 / 2048 / 3072 SU for 25 / 30 / 35 / 45 mB/s Flux."
+		"A Flux Turbine grows in place: 0-3 Turbine Stators give 2048 / 3072 / 4096 / 6144 SU for 25 / 30 / 35 / 45 mB/s Flux."
 	]
 	quest.02E6BD7B539175B6.quest_subtitle: "More power, same turbine"
 	quest.02E6BD7B539175B6.title: "Full Stators"
@@ -67,7 +67,8 @@
 	quest.073657CDC360BED3.quest_subtitle: "Heat is a byproduct"
 	quest.073657CDC360BED3.title: "Lode Smelter"
 	quest.0A442DDC77C75F24.quest_desc: [
-		"Crush Cupric Lodes the same way. Smelt the crushed copper: Flux Coils, casings and Collectors all want it."
+		"Crush Cupric Lodes the same way. Smelt the crushed copper: a copper core doubles a Flux Coil, and copper"
+		"sheets and casings open the rest of Create."
 	]
 	quest.0A442DDC77C75F24.quest_subtitle: "The scarce metal"
 	quest.0A442DDC77C75F24.title: "Crushed Copper"
@@ -151,7 +152,7 @@
 	quest.19AD8E3A8FB45E46.quest_desc: [
 		"Connect the Turbine to the Condenser and the Press with shafts, cogwheels and gearboxes, and stop cranking."
 		""
-		"Goggles show the stress: 1024 SU runs a Condenser (128 SU at 32 RPM) and a Press with room to spare."
+		"Goggles show the stress: 2048 SU runs a Condenser (128 SU at 32 RPM), a Press (128 SU) and a lot more."
 		"If you are still clicking, something is not connected."
 	]
 	quest.19AD8E3A8FB45E46.quest_subtitle: "Your hands are free"
@@ -172,10 +173,10 @@
 	quest.1ABC0C13C4EE0950.quest_subtitle: "Spores that still wake"
 	quest.1ABC0C13C4EE0950.title: "Seed Vault Outpost"
 	quest.1D2F0D88DA57F423.quest_desc: [
-		"The &3FLOW&r bay holds the shell of a &5Flux Turbine&r: frames and conduits already in place, the controller missing."
-		"Craft the controller and place it in the marked centre block. If anything is missing, the controller says what."
+		"The &5Flux Turbine&r is a single block: 4 Flux Coils, 2 Inert Matter, 2 shafts and an andesite casing."
+		"Put it in the &3FLOW&r bay and pipe Flux to it, or simply place it against a Collector."
 		""
-		"The Turbine burns &e25 mB of Flux per second&r to make &e64 RPM (1024 SU)&r."
+		"It burns &e25 mB of Flux per second&r to make &e64 RPM (2048 SU)&r."
 		"Every mB you burn is a mB you do not build with. That trade-off follows you for the whole pack."
 		"There are no water wheels, windmills or steam engines on this station."
 	]
@@ -263,7 +264,7 @@
 	quest.245282C49C115041.title: "Specimen Vat"
 	quest.25783D35BC987956.quest_desc: [
 		"One Turbine at 64 RPM cannot run a whole Crust line. Do not build five."
-		"A &5Turbine Stator&r in the Turbine's stator slot raises it to 128 RPM (1536 SU) for 30 mB/s of Flux."
+		"A &5Turbine Stator&r in the Turbine's stator slot raises it to 128 RPM (3072 SU) for 30 mB/s of Flux."
 		"Up to three fit, each burning a little more."
 	]
 	quest.25783D35BC987956.quest_subtitle: "Grow in place"
@@ -303,7 +304,7 @@
 	quest.28C69283A8826B4C.title: "The ME Network"
 	quest.2C3977A14C53A27F.quest_desc: [
 		"&5Flux Conduit&r: 4 Inert Matter around 1 Flux Coil, makes 4. Conduits carry Flux through a structure:"
-		"every Collector has one on top, the Turbine has eight."
+		"every Collector has one on top, the Strata Press one in its roof."
 	]
 	quest.2C3977A14C53A27F.quest_subtitle: "Where the Flux runs"
 	quest.2C3977A14C53A27F.title: "Flux Conduit"
@@ -387,6 +388,16 @@
 	]
 	quest.35E1861B7382F0CE.quest_subtitle: "The seed of the Life line"
 	quest.35E1861B7382F0CE.title: "Dross Has a Use"
+	quest.360484FCAEC0CE1D.quest_desc: [
+		"2 Inert Matter and 2 Motes, crossed in a 2x2 grid, make &7Andesite Alloy&r. With it: shafts, cogwheels"
+		"(shaft + plank), casings (alloy + any log) and a hand crank."
+		""
+		"Every core Create machine on this station has a recipe made from Inert Matter where it used to want iron or"
+		"copper. Press &eR&r on a Mechanical Press, a pipe or a fan to see it. Iron and copper recipes stay, and get"
+		"cheaper once Stage I gives you metal."
+	]
+	quest.360484FCAEC0CE1D.quest_subtitle: "Create, from nothing"
+	quest.360484FCAEC0CE1D.title: "Andesite Alloy"
 	quest.360EE43B407816BF.quest_desc: [
 		"Brine Vents are the only thing still running down there. A &3Deep Brine Well&r on a vent pumps 20 mB/s &3Deep Brine&r"
 		"with no power. Collectors do not work in fragments: there is no void to draw from."
@@ -441,6 +452,15 @@
 	]
 	quest.3A49D235176068E5.quest_subtitle: "All four lines in one block"
 	quest.3A49D235176068E5.title: "Living Soil"
+	quest.3A4BE2EECE59E705.quest_desc: [
+		"&6Mechanical Press&r: a shaft, an andesite casing and 3 Inert Matter. &6Basin&r: 5 andesite alloy."
+		""
+		"Place the Basin against the Condenser so the Motes fall in, put the Press above it with one block of air between,"
+		"and drive the Press from the crank with shafts. Two Motes press into one Inert Matter: twice the hand yield."
+		"Hold &eW&r over the Press to see it work."
+	]
+	quest.3A4BE2EECE59E705.quest_subtitle: "Compacting"
+	quest.3A4BE2EECE59E705.title: "Press and Basin"
 	quest.3E51D6F881984BB0.quest_desc: [
 		"An &6ME Bridge&r (Advanced Peripherals) lets a computer read the whole network."
 		"Put every Forge input on one wall of monitors. In Genesis you will want to see a stall before the Core does."
@@ -458,6 +478,7 @@
 		""
 		"A Collector is a small multiblock: a &7Machine Frame&r under the controller and a &5Flux Conduit&r on top."
 		"The more open air around and below it, the more Flux it pulls: &e15, 30 or 50 mB/s&r."
+		"It pushes its Flux into any machine, tank or pipe placed against it, so it needs no pump to start."
 		"Two Collectors closer than 4 blocks interfere and both stop. Growing means building out, not packing in."
 		""
 		"Look at the Collector (Jade shows its exposure and output)."
@@ -471,11 +492,11 @@
 	quest.40EF05D2C57128C1.quest_subtitle: "Packages across the station"
 	quest.40EF05D2C57128C1.title: "Frogports"
 	quest.427D094B4104B343.quest_desc: [
-		"The &5Flux Condenser&r next to the Collector turns 100 mB of Flux into one &5Void Mote&r."
+		"The &5Flux Condenser&r sits against the Collector on Pad A and turns 100 mB of Flux into one &5Void Mote&r."
 		"It needs rotation, and for now the only rotation on the station is you: hold right-click on its hand crank."
+		"Cranking costs no hunger, and a crank gives a solid &e1024 SU&r while you hold it."
 		""
-		"Flux reaches it through a pipe from the Collector. If the flow stops, check the pipe and the pump with goggles:"
-		"Create pumps push in the direction of their arrow."
+		"The Condenser drops its Motes into a Basin or chest placed against it, or keeps them in its own slot."
 	]
 	quest.427D094B4104B343.quest_subtitle: "Hands before machines"
 	quest.427D094B4104B343.title: "Turn the Crank"
@@ -513,15 +534,13 @@
 	quest.460802F5C837442F.quest_subtitle: "A wall of numbers"
 	quest.460802F5C837442F.title: "See the Stall Coming"
 	quest.46EDB03639345F54.quest_desc: [
-		"The &6Operator Locker&r next to the Core holds a starter kit: shafts and cogwheels, a Mechanical Press and Basin,"
-		"pipes and a pump, a fluid tank, andesite alloy, some copper and iron, Machine Frames, Flux Conduits, food,"
-		"a wrench and goggles."
+		"The &6Operator Locker&r next to the lectern holds a small kit: a wrench, goggles, food, some shafts, cogwheels,"
+		"andesite alloy, pipes, a little copper and dried kelp."
 		""
-		"It is enough to finish Stage 0 without waste. Copper is the scarce part: spend it on Flux Coils."
-		""
-		"Wear the goggles."
+		"Everything in it can be made from what the station produces. It only saves you the first half hour."
+		"Wear the goggles: they show speed and stress on every Create part."
 	]
-	quest.46EDB03639345F54.quest_subtitle: "The starter kit"
+	quest.46EDB03639345F54.quest_subtitle: "A head start, not a crutch"
 	quest.46EDB03639345F54.title: "Operator Locker"
 	quest.47DB9E1F0F1F4BB9.quest_desc: [
 		"Mill end stone (Forged Stone + 2 Void Motes + 50 mB Breath in a mixer) into &dend stone powder&r:"
@@ -589,11 +608,11 @@
 	quest.4EB120E3B7F1D2C0.quest_subtitle: "Build outward"
 	quest.4EB120E3B7F1D2C0.title: "Edge of Nothing"
 	quest.4F4E1509E9004494.quest_desc: [
-		"Four Motes around a copper ingot hold a charge. Almost every World Forge machine starts with a few &5Flux Coils&r."
+		"Four Motes around one Inert Matter hold a charge: a &5Flux Coil&r. Almost every World Forge machine starts with a few."
 		""
-		"The Locker has 16 copper. More copper comes from Cupric Lodes in Stage I, so do not waste it."
+		"A copper ingot in the middle makes two instead. Copper comes from Cupric Lodes in Stage I."
 	]
-	quest.4F4E1509E9004494.quest_subtitle: "Copper that remembers"
+	quest.4F4E1509E9004494.quest_subtitle: "Matter that remembers"
 	quest.4F4E1509E9004494.title: "Flux Coil"
 	quest.524526407725E14E.quest_desc: [
 		"The Core keeps drawing a quarter of a Genesis cycle every 30 s. Every 10 cycles in a row the world grows another ring."
@@ -602,7 +621,7 @@
 	quest.524526407725E14E.quest_subtitle: "After the end"
 	quest.524526407725E14E.title: "It Keeps Growing"
 	quest.52A5F6421F646F81.quest_desc: [
-		"A pair of &6Crushing Wheels&r breaks a Lode into 2 crushed ore and sometimes a Dross."
+		"A pair of &6Crushing Wheels&r (andesite alloy, Forged Stone and planks) breaks a Lode into 2 crushed ore and sometimes a Dross."
 		"Lodes are the only thing worth crushing here: no gravel, no sand, no dust chains."
 		"The wheels must spin toward each other. Hold &eW&r over them."
 	]
@@ -623,15 +642,15 @@
 	quest.5532493B12BBD5E0.quest_subtitle: "Somewhere else, once"
 	quest.5532493B12BBD5E0.title: "Rift Anchor"
 	quest.55B4A14C834ECB5A.quest_desc: [
-		"World Forge machines are multiblocks: a controller block inside a frame you build by hand."
+		"The machines that make resources out of nothing, the Collectors, the Strata Press and the Planters, are"
+		"multiblocks: a controller block inside a frame you build by hand. Everything else is a single block."
 		"&7Machine Frame&r: 4 Inert Matter around 1 Andesite Alloy, makes 4."
 		""
-		"Press &eR&r on any machine controller to see its full layout. A structure that is not finished says so,"
-		"and says how many parts it still needs. There is no wrench step: it forms as soon as it is complete."
-		""
-		"The Turbine and the Strata Press need about 35 frames between them."
+		"Press &eR&r on a producer to see its full layout. A structure that is not finished says so, and says how many"
+		"parts it still needs. There is no wrench step: it forms as soon as it is complete."
+		"The Strata Press needs 12 more frames on top of its laid foundation."
 	]
-	quest.55B4A14C834ECB5A.quest_subtitle: "Every machine is a structure"
+	quest.55B4A14C834ECB5A.quest_subtitle: "Producers are structures"
 	quest.55B4A14C834ECB5A.title: "Machine Frames"
 	quest.5637580D6BD20B99.quest_desc: [
 		"A &6Computer&r (CC: Tweaked) reads tanks and inventories over wired modems."
@@ -678,12 +697,12 @@
 	quest.5D42E3AD19ADCF25.quest_subtitle: "Station log: the ground"
 	quest.5D42E3AD19ADCF25.title: "Crust"
 	quest.5FAF8FB972C112C9.quest_desc: [
-		"Two Motes pressed together in a Basin become &7Inert Matter&r: the feedstock of everything on this station."
+		"Four Motes in a 2x2 grid make one &7Inert Matter&r: the feedstock of everything on this station."
+		"By hand it is wasteful. A Mechanical Press over a Basin does it with two Motes, so build one soon."
 		""
-		"Place the &6Basin&r, put the &6Mechanical Press&r above it with one block of air between, and drive the press"
-		"from the crank with shafts. Drop Motes in the Basin. Hold &eW&r over the Press to see it work."
+		"Wood comes from the &2Station Planter&r on the west side: one log every 30 seconds."
 	]
-	quest.5FAF8FB972C112C9.quest_subtitle: "Compacting"
+	quest.5FAF8FB972C112C9.quest_subtitle: "Four Motes, one grain of matter"
 	quest.5FAF8FB972C112C9.title: "Matter From Nothing"
 	quest.617E1E0502C656A6.quest_desc: [
 		"A &6Display Link&r reads a tank, a vault or a stockpile and writes it on a &6Display Board&r."
@@ -719,10 +738,10 @@
 	quest.69DCA50F554B9B05.quest_subtitle: "Water is short"
 	quest.69DCA50F554B9B05.title: "Cupric Lode"
 	quest.6A4DA3F530E860D4.quest_desc: [
-		"Pipe Flux into the Turbine and let it spin. The first time any Turbine runs, the station lights come back on."
+		"Feed the Turbine Flux and let it spin. The first time any Turbine runs, the station lights come back on."
 		""
-		"If it does not start: the Turbine must be a complete structure, its Flux tank must have 25 mB, and Jade says"
-		"which of the two is missing."
+		"If it does not start, Jade says why: usually its Flux tank has less than 25 mB."
+		"Pipes need a &6Mechanical Pump&r (cogwheel + pipe) to move Flux; a Turbine against a Collector needs none."
 	]
 	quest.6A4DA3F530E860D4.quest_subtitle: "Lights"
 	quest.6A4DA3F530E860D4.title: "Station Power Restored"
@@ -743,7 +762,7 @@
 		"The press picks its recipe from what you feed it: Forged Stone and Inert Matter together make andesite,"
 		"Inert Matter alone makes Forged Stone."
 		""
-		"Andesite + iron nuggets make Andesite Alloy, and with it shafts, cogwheels, casings and frames."
+		"Andesite + an iron nugget mixed in a Basin make Andesite Alloy: cheaper than the hand recipe, and automatic."
 	]
 	quest.6D289840C7E8C13F.quest_subtitle: "Create, properly"
 	quest.6D289840C7E8C13F.title: "Andesite From Strata"

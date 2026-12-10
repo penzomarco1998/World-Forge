@@ -7,14 +7,24 @@
     }
   },
   "tooltips": [
-    "Condenses station humidity. 1 bucket per minute. Cannot be rebuilt."
+    "Condenses station humidity. 600 mB per minute. Cannot be rebuilt.",
+    "Pushes its water into any machine, pipe or tank placed against it."
   ],
   "components": [
     {
       "type": "custommachinery:fluid",
       "id": "water",
       "mode": "output",
-      "capacity": 4000
+      "capacity": 4000,
+      "config": {
+        "front": "output",
+        "back": "output",
+        "left": "output",
+        "right": "output",
+        "top": "output",
+        "bottom": "output",
+        "output": true
+      }
     }
   ],
   "gui": [
