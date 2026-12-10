@@ -170,7 +170,7 @@ def tex_dais(n=80):
     c = Canvas(n, n)
     for y in range(n):
         for x in range(n):
-            c.set(x, y, tone_mix('steel', 1.6 - (x + y) / (2 * n) * 0.8, 3))
+            c.set(x, y, S[1] if (x % 16 and y % 16) else S[0])
     ctr = (n - 1) / 2
     for y in range(n):
         for x in range(n):
@@ -182,10 +182,9 @@ def tex_dais(n=80):
                     c.set(x, y, V[1])
             if (abs(x - ctr) < 0.8 or abs(y - ctr) < 0.8 or abs(abs(x - ctr) - abs(y - ctr)) < 0.6) and d > 14:
                 c.set(x, y, V[2])
-    bloom(c, ctr + 0.5, ctr + 0.5, 22, 'void', 0.25, core=3)
-    for i in range(0, n, 16):  # tile seams every block so it still reads as 16x scale
+    for i in range(0, n, 16):  # plate lips every block so it still reads as 16x scale
         for j in range(n):
-            c.set(j, i, mix(c.px[j, i], S[0], 0.7)); c.set(i, j, mix(c.px[i, j], S[0], 0.7))
+            if c.px[j, i + 1 if i + 1 < n else i] in (S[1],): c.set(j, i + 1, S[2])
     rim(c, 'brass', 0, 0, n, n, hi=4, lo=0)
     return c.img
 
@@ -242,14 +241,15 @@ def tex_core_cage():
     rim(c, 'brass', 0, 0, 16, 16, hi=4, lo=0)
     return c.img
 
+import hm_formed as HF
 TEXTURES = {
-    'plat_top': tex_plat_top, 'plat_side': tex_plat_side, 'brass': tex_brass, 'post': tex_post,
-    'coil': tex_coil, 'glow_void': lambda: tex_glow('void'), 'glow_life': lambda: tex_glow('life'),
-    'glass_flow': lambda: tex_glass('flow'), 'glass_void': lambda: tex_glass('void'), 'pipe': tex_pipe,
-    'press': tex_press, 'turbine_side': tex_turbine_side, 'fan': tex_fan, 'dais': tex_dais,
-    'halo': tex_halo, 'obelisk': tex_obelisk, 'bed_wheat': lambda: tex_bed('wheat'),
-    'bed_carrot': lambda: tex_bed('carrot'), 'bed_potato': lambda: tex_bed('potato'),
-    'bed_sprout': lambda: tex_bed('sprout'), 'core_cage': tex_core_cage,
+    'plat_top': HF.plat_top, 'plat_side': HF.plat_side, 'brass': HF.brass, 'post': HF.post,
+    'coil': HF.coil, 'glow_void': lambda: HF.glow('void'), 'glow_life': lambda: HF.glow('life'),
+    'glass_flow': lambda: HF.glass('flow'), 'glass_void': lambda: HF.glass('void'), 'pipe': HF.pipe,
+    'press': HF.press, 'turbine_side': HF.turbine_side, 'fan': tex_fan, 'dais': tex_dais,
+    'halo': HF.halo, 'obelisk': HF.obelisk, 'bed_wheat': lambda: HF.bed('wheat'),
+    'bed_carrot': lambda: HF.bed('carrot'), 'bed_potato': lambda: HF.bed('potato'),
+    'bed_sprout': lambda: HF.bed('sprout'), 'core_cage': HF.core_cage,
 }
 # textures that span a whole box face instead of tiling every 16 px
 SPAN = {'fan', 'dais'}

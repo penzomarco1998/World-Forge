@@ -71,7 +71,75 @@ def iso_cube(rname, rough='fr', seed=1, marks=None):
            'k': (rname, 0, 'f'), 'h': (rname, 4, 'f')}
     return finish(sp(rows, leg, seed))
 
+from handmade import draw as _draw
+
+INERT = [
+    '................',
+    '.......DD.......',
+    '.....DDEDDD.....',
+    '...DDDDDDDDDD...',
+    '..DDEDDDDDCDDD..',
+    '..CCDDDDDDDDBB..',
+    '..CCCCDDDDBBBB..',
+    '..CCACCCBBBBBB..',
+    '..CCAACCBBBABB..',
+    '..CCCCCCBBBAAB..',
+    '..CDCCCCBBBBBB..',
+    '..CCCCCCBBBBBB..',
+    '...CCCCCBBBBB...',
+    '....CCCCBBBB....',
+    '......CCBB......',
+    '................',
+]
+
+DROSS = [
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '.......DD.......',
+    '.....DDCDD......',
+    '....DCCCCBD.D...',
+    '...DCCKCCCBDCC..',
+    '..DCCCCCBCCCCBB.',
+    '..CCBCCCCCKCCCB.',
+    '.CCCCCKBCCCCBCB.',
+    '.CBCCCCCCCBCCBB.',
+    '................',
+    '................',
+]
+
+BIOFUEL = [
+    '................',
+    '................',
+    '......EEDD......',
+    '....EEEDDDDD....',
+    '...DEEDDDDDDD...',
+    '...CCDDDDDDBB...',
+    '...CCCCDDBBBB...',
+    '...CCCCCBBBBB...',
+    '...GGGGGGGGGG...',
+    '...CCCCCBBBBB...',
+    '...CDCCCBBABB...',
+    '...GGGGGGGGGG...',
+    '...CCCCCBBBBB...',
+    '....CCCCBBBB....',
+    '......CCBB......',
+    '................',
+]
+
 def inert_matter():
+    return finish(_draw(INERT, 'inert'))
+
+def dross():
+    return finish(_draw(DROSS, 'slag', m3='ember'))
+
+def biofuel():
+    return finish(_draw(BIOFUEL, 'fuel', 'bio'))
+
+def _old_inert_matter():
     return iso_cube('inert', marks=[(5, 8, 'k'), (6, 9, 'k'), (6, 10, 'k'), (10, 9, 'k'), (11, 10, 'k'),
                                     (7, 3, 'h'), (6, 4, 'h')], seed=4)
 
@@ -98,7 +166,7 @@ def flux_coil():
     return finish(sp(rows, leg))
 
 # ---------------------------------------------------------------- Crust seed
-def dross():
+def _old_dross():
     rows = [
         '................',
         '................',
@@ -140,40 +208,53 @@ LODE = [
     '................',
 ]
 
-LODE_NUGGETS = [(5.5, 6, 1.8), (10.5, 9.5, 2.1), (5, 11, 1.2)]
+LODE_MAP = [
+    '................',
+    '................',
+    '.....DDDD.......',
+    '....DCCCCDDD....',
+    '...DCJIGCCCCD...',
+    '..DCCIHGBCCCCB..',
+    '..CCCGGBCCDDCB..',
+    '.DCCCCBCCDCCCBB.',
+    '.CCBCCCCCCJIGCB.',
+    '.CCCCCDCCCIHHGB.',
+    '.CCJIGCCCCGHGBB.',
+    '..CIGBCCBCCGBB..',
+    '..BCBBCCCCBBBB..',
+    '...BBBBCCBBBA...',
+    '.....AABBAA.....',
+    '................',
+]
 
 def lode(metal, rock='rock', seed=2):
-    """Lode: a rough rock chunk studded with glinting metal nuggets (each lit, with a specular point)."""
-    img = Image.new('RGBA', (16, 16))
-    sphere(img, 8.5, 9.4, 5.6, rock, rough=0.5, seed=seed, bias=0.7)
-    sphere(img, 5.5, 6.5, 3.6, rock, rough=0.5, seed=seed + 1, bias=0.9)
-    sphere(img, 11, 6, 3.0, rock, rough=0.5, seed=seed + 2, bias=0.8)
-    px = img.load()
-    for (cx, cy, r) in LODE_NUGGETS:
-        for y in range(16):
-            for x in range(16):
-                dx, dy = x + 0.5 - cx, y + 0.5 - cy
-                d = math.hypot(dx, dy)
-                if d <= r and px[x, y][3]:
-                    l = (-dx - dy) / (r * 1.4)
-                    t = 2.4 + l * 1.6
-                    px[x, y] = P[metal][max(0, min(4, int(round(t))))]
-                elif d <= r + 0.9 and px[x, y][3] and dx + dy > 0:
-                    px[x, y] = P[rock][0]            # dark socket on the shadow side of each nugget
-        gx, gy = int(cx - r * 0.45), int(cy - r * 0.45)
-        px[gx, gy] = (255, 255, 250, 255)
-    return finish(img)
+    """Lode: a rock chunk (A-E rock) with three hand-placed metal nuggets (F-J metal), each with a lit tip."""
+    return finish(_draw(LODE_MAP, rock, metal))
 
 # ---------------------------------------------------------------- Life seed
-def biomass():
-    img = Image.new('RGBA', (16, 16))
-    sphere(img, 8.5, 9, 5.2, 'bio', rough=0.5, seed=5)
-    sphere(img, 5, 6.5, 2.6, 'bio', rough=0.4, seed=6)
-    sphere(img, 11.5, 6, 2.2, 'bio', rough=0.4, seed=8)
-    put(img, [(9, 10), (6, 11), (11, 12)], P['life'][4])
-    return finish(img)
+BIOMASS = [
+    '................',
+    '................',
+    '....DDD...DD....',
+    '...DEDCD.DEDC...',
+    '...DDCCBDDCCB...',
+    '...CCCBDDDDCB...',
+    '....BBDEDDDCCB..',
+    '..DDCDDDCCCCCB..',
+    '.DEDCCDCCCJCBB..',
+    '.DDCCCCCCCCCCB..',
+    '.CCCJCCCCBCCBB..',
+    '.CCCCCCBCCCCBA..',
+    '..BCCCCCCCJBBA..',
+    '...BBCCCCBBBA...',
+    '....AABBBBAA....',
+    '................',
+]
 
-def biofuel():
+def biomass():
+    return finish(_draw(BIOMASS, 'bio', 'life'))
+
+def _old_biofuel():
     rows = [
         '................',
         '................',
@@ -222,7 +303,7 @@ def slide(sample):
     for x in range(6, 15):                  # reflection streak across the glass
         y = 12 - (x - 6)
         if 5 <= y <= 11 and px[x, y][3] and SLIDE[y][x] == 'G':
-            px[x, y] = mix(px[x, y], (255, 255, 255, 255), 0.55)
+            px[x, y] = P['glass'][4]
     for y in (6, 8, 10):                     # label lines
         px[3, y] = P['paper'][1]; px[4, y] = P['paper'][1] if y != 10 else P['paper'][3]
     R = P[sample]
@@ -376,7 +457,7 @@ def specimen(kind):
     px = img.load()
     for y in range(3, 11):
         for x in range(4, 12):
-            px[x, y] = mix(P['void'][0], P['void'][1], (y - 3) / 10)
+            px[x, y] = P['void'][0] if y < 7 else P['void'][1]
     rows, leg = ICONS[kind]
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):

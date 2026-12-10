@@ -146,8 +146,7 @@ class Sprite:
                     # glow: brighter towards region centre
                     same = sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if self.at(x + dx, y + dy) == ch)
                     t = tone + (1 if same == 9 else 0)
-                if 'r' in flags:
-                    t += rnd.choice((-1, 0, 0, 0, 1))
+                # 'r' (random speckle) is retired in Forgeworks v3: no noise fills, details are hand-placed
                 t = max(0, min(4, t))
                 px[x, y] = r[t]
         if self.outline:
@@ -197,41 +196,46 @@ def _warm_light(c, f):
     warm = (255, 236, 190)
     return tuple(min(255, int(c[i] + (warm[i] - c[i]) * f)) for i in range(3)) + (c[3],)
 
-def polish(img, light=0.16, dark=0.22, outline=True):
-    """Forgeworks v2 item finish.
-    1. Volume: a height field from the distance to the silhouette edge; pixels whose slope faces the top-left light
-       are warmed and lifted, the ones facing away are cooled and darkened. Gives every sprite one light direction.
-    2. Selective outline: 1px outline in the darkened colour of the touching pixel, lighter on the lit
-       (top/left) side, darkest on the shadow (bottom/right) side, never pure black."""
+_LOOKUP = None
+
+def _ramp_of(c):
+    """Colour -> (ramp, tone) if it is a palette colour."""
+    global _LOOKUP
+    if _LOOKUP is None:
+        _LOOKUP = {}
+        for name, r in P.items():
+            for t, col in enumerate(r):
+                _LOOKUP.setdefault(col[:3], (r, t))
+    return _LOOKUP.get(tuple(c[:3]))
+
+def polish(img, outline=True):
+    """Forgeworks v3 item finish, strict palette (every pixel stays a tone of its own material ramp).
+    1. Edge light: a pixel on the sprite's upper-left silhouette edge steps one tone up its ramp, a pixel on the
+       lower-right edge one tone down. One light direction for every item.
+    2. Selective outline: 1px outline using a dark tone of the touching material's own ramp (tone 0 on the shadow
+       side, tone 1 on the lit side), never black."""
     w, h = img.size
     src = img.load()
     solid = lambda x, y: 0 <= x < w and 0 <= y < h and src[x, y][3] > 0
-    dist = {}
+    out = img.copy()
+    o = out.load()
     for y in range(h):
         for x in range(w):
             if not solid(x, y):
                 continue
-            d = 0
-            while d < 3 and all(solid(x + dx, y + dy) for dx in range(-d - 1, d + 2) for dy in range(-d - 1, d + 2)):
-                d += 1
-            dist[x, y] = d
-    out = img.copy()
-    o = out.load()
-    H = lambda x, y: dist.get((x, y), -1)
-    for (x, y), d in dist.items():
-        gx = H(x + 1, y) - H(x - 1, y)
-        gy = H(x, y + 1) - H(x, y - 1)
-        lam = (gx + gy) / 2.0           # >0: height grows toward bottom-right -> surface faces top-left
-        if d >= 3:
-            continue
-        c = src[x, y]
-        if lam > 0:
-            o[x, y] = _warm_light(c, light * min(1.0, lam))
-        elif lam < 0:
-            o[x, y] = _cool_dark(c, 1 - dark * min(1.0, -lam))
+            rt = _ramp_of(src[x, y])
+            if not rt:
+                continue
+            r, t = rt
+            lit = not solid(x - 1, y) or not solid(x, y - 1)
+            dark = not solid(x + 1, y) or not solid(x, y + 1)
+            if lit and not dark:
+                o[x, y] = r[min(4, t + 1)]
+            elif dark and not lit:
+                o[x, y] = r[max(0, t - 1)]
     if outline:
         res = out.copy()
-        r = res.load()
+        rr = res.load()
         for y in range(h):
             for x in range(w):
                 if solid(x, y):
@@ -243,9 +247,12 @@ def polish(img, light=0.16, dark=0.22, outline=True):
                 if not ns:
                     continue
                 c = min((n[0] for n in ns), key=lambda c: c[0] + c[1] + c[2])
-                # outline pixel lies on the shadow side if the sprite is above/left of it
                 shadow = any(sd in ('b', 'r') for _, sd in ns)
-                r[x, y] = _cool_dark(c, 0.42 if shadow else 0.6)
+                rt = _ramp_of(c)
+                if rt:
+                    rr[x, y] = rt[0][0] if shadow else rt[0][min(1, rt[1])]
+                else:
+                    rr[x, y] = darker(c, 0.45 if shadow else 0.6)
         out = res
     return out
 

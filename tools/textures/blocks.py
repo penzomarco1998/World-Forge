@@ -372,10 +372,8 @@ def forged_sea_frames(n=8):
             for x in range(16):
                 v = math.sin(x * math.pi / 8 + ph + math.sin(y * math.pi / 8 + ph) * 1.4) * 0.55 + \
                     math.sin(y * math.pi / 8 - ph + math.cos(x * math.pi / 8) * 1.2) * 0.45
-                t = 2.1 + v * 0.75
-                col = tone_mix('sea', t, 2)
-                if v > 0.93 and (x * 3 + y) % 4:
-                    col = mix(col, (220, 240, 255, 255), 0.35)
+                t = 2.0 + v * 1.1
+                col = P['sea'][max(0, min(4, int(round(t))))]   # flat bands, strict palette
                 frames.putpixel((x, y + 16 * f), col)
     return frames
 
@@ -525,6 +523,12 @@ BLOCKS = {
     'grow_lamp': grow_lamp,
     'forge_pylon': forge_pylon,
 }
+# Forgeworks v3: every block above is replaced by its hand-authored pixel map (hm_blocks.py). The procedural
+# versions stay only as helpers (plating() etc. are used by other modules' previews).
+import hm_blocks as _hm
+BLOCKS.update({k: getattr(_hm, k) for k in BLOCKS if hasattr(_hm, k)})
+BLOCKS['station_light_off'] = lambda: _hm.station_light(False)
+BLOCKS['station_light_on'] = lambda: _hm.station_light(True)
 ANIMATED = {'forged_sea': (forged_sea_frames, 4)}
 
 # ---------------------------------------------------------------- fluids (greyscale: KubeJS tints them per fluid)

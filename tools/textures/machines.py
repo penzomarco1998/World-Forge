@@ -3,50 +3,44 @@ from PIL import Image
 from pixel import P, mix
 from blocks import Canvas, plating, S, SL, B, V
 
-from paint import surface, rim, recess, shade, bolt, screw, scratches, glow, glass, disc, ring, tone_at, tone_mix
+from handmade import draw, legend
 
-def _frame(c, seed):
-    """Shared machine frame (Create-casing feel): bevelled light-steel border, recessed inner panel, brass corner
-    caps with a bolt. Every controller face starts from this so machines read as one family next to Create's."""
-    surface(c, 'steel_l', 0, 0, 16, 16, 2.6, 1.6, seed=seed)
-    for i in range(16):
-        c.set(i, 0, SL[4]); c.set(0, i, SL[3]); c.set(i, 15, S[0]); c.set(15, i, S[0])
-        c.set(i, 14, SL[1]); c.set(14, i, SL[1])
-    c.set(15, 0, SL[1]); c.set(0, 15, SL[1])
-    surface(c, 'steel', 2, 2, 14, 14, 2.1, 1.3, seed=seed)
-    for i in range(2, 14):                 # inner panel sits 1px below the frame: shadow under the top/left lip
-        c.set(i, 2, S[0]); c.set(2, i, S[0])
-        c.set(i, 13, S[3]); c.set(13, i, S[3])
-    for (x, y) in ((0, 0), (14, 0), (0, 14), (14, 14)):   # brass corner bolts
-        c.set(x, y, B[4] if (x, y) == (0, 0) else B[3]); c.set(x + 1, y, B[2]); c.set(x, y + 1, B[2]); c.set(x + 1, y + 1, B[0])
-    return c
+# ---------------------------------------------------------------- hand-authored casing (Forgeworks v3)
+# Light-steel frame with brass corner bolts around a recessed station-steel panel, like Create's casings frame
+# their centre. Recess: shadow on the top/left inner edge, light on the bottom/right inner edge.
+def _casing(panel):
+    rows = ['tr' + 'd' * 12 + 'tr',
+            'rp' + 'c' * 12 + 'rp',
+            'dc' + '0' * 12 + 'ba']
+    for r in panel:
+        rows.append('dc0' + r + '3ba')
+    rows += ['dc' + '0' + '3' * 11 + 'ba',
+             'tr' + 'b' * 12 + 'tr',
+             'rp' + 'a' * 12 + 'rp']
+    return rows
 
-def casing_side():
-    c = _frame(Canvas(), 50)
-    for y in (5, 8, 11):                    # vent louvres
-        for x in range(4, 12):
-            c.set(x, y - 1, S[0]); c.set(x, y, S[3] if x < 11 else S[2])
-        for x in range(4, 12):
-            shade(c, x, y + 1, 0.8)
-    scratches(c, 'steel', 1, 50, box=(3, 3, 13, 13), tone=3)
-    return c.img
+SIDE_PANEL = ['2222222222', '1000000001', '2333333332', '2222222222', '1000000001', '2333333332',
+              '2222222222', '1000000001', '2333333332', '2222222222']
+TOP_PANEL = ['2222222222', '222tssr222', '22tq00rq22', '2tq0FG0rq2', '2s0FHHG0q2', '2s0GHGF0q2',
+             '2rq0GF0qp2', '22rq00qp22', '222rqqp222', '2222222222']
+BOTTOM_PANEL = ['2222222222', '2312222312', '2112222112', '2222222222', '2222222222', '2222222222',
+                '2222222222', '2312222312', '2112222112', '2222222222']
 
-def casing_top():
-    c = _frame(Canvas(), 51)
-    ring(c, 8, 8, 4.6, 3.4, 'brass', 4, 0)   # kinetic socket (Create shaft collar)
-    disc(c, 8, 8, 3.4, 'steel', t_hi=0.4, t_lo=0.0)
-    W = P['wood']
-    for i in range(6, 10):                   # andesite shaft end, seen from above
-        for j in range(7, 9):
-            c.set(i, j, W[3] if j == 7 else W[1]); c.set(j, i, W[3] if j == 7 else W[1])
-    c.set(7, 7, W[4])
-    return c.img
+def casing_side(): return draw(_casing(SIDE_PANEL))
+def casing_top(): return draw(_casing(TOP_PANEL), m2='wood')
+def casing_bottom(): return draw(_casing(BOTTOM_PANEL))
 
-def casing_bottom():
-    c = _frame(Canvas(), 52)
-    for (x, y) in ((5, 5), (9, 5), (5, 9), (9, 9)):
-        screw(c, x + 1, y + 1)
-    return c.img
+# window templates, 10x10 (cols/rows 3..12 of the front). '#' = window interior, '.' = panel behind.
+WINDOWS = {
+    'port':   ['..tssssr..', '.ts####rq.', 'ts######rq', 's########q', 's########q',
+               's########q', 's########p', 'rq######qp', '.rq####qp.', '..rqqqqp..'],
+    'screen': ['t00000000r', '0########3', '0########3', '0########3', '0########3',
+               '0########3', '0########3', '0########3', '0########3', 'r33333333p'],
+    'grille': ['t00000000r', '0########3', '0########3', '0########3', '0########3',
+               '0########3', '0########3', '0########3', '0########3', 'r33333333p'],
+    'hatch':  ['tssssssssr', 'qppppppppp', '0########3', '0########3', '0########3',
+               '0########3', '0########3', '0########3', '0########3', '0333333333'],
+}
 
 # 8x8 motifs: chars -> (ramp, tone); 'A'..'D' use the machine accent ramp at tones 1..4
 ICON = {
@@ -75,80 +69,58 @@ ICON = {
     'cloud':   ['..CCC...', '.CDDDCC.', 'CDDDDDDC', '.CCCCCC.', '........', '..B..B..', '.B..B..B', '..B..B..'],
 }
 
-SHAPES = ('port', 'screen', 'grille', 'hatch')
-
-def _window(c, shape, running, accent):
-    """Draws the window recess for a front and returns the set of interior pixels the motif may use."""
-    A = P[accent]
-    inside = set()
-    if shape == 'port':        # round porthole, brass bezel
-        for y in range(16):
-            for x in range(16):
-                if ((x + 0.5 - 8) ** 2 + (y + 0.5 - 8) ** 2) ** 0.5 < 4.7: inside.add((x, y))
-        ring(c, 8, 8, 6.0, 4.6, 'brass', 4, 0)
-    elif shape == 'screen':    # rectangular glass tank, steel bezel with brass corner pins
-        inside = {(x, y) for x in range(4, 12) for y in range(4, 12)}
-        rim(c, 'steel', 3, 3, 13, 13, hi=0, lo=3)
-    elif shape == 'grille':    # louvred intake: motif seen between slats
-        inside = {(x, y) for x in range(4, 12) for y in range(4, 12)}
-        rim(c, 'steel', 3, 3, 13, 13, hi=0, lo=3)
-    else:                      # 'hatch': arched furnace mouth with a brass lintel
-        inside = {(x, y) for x in range(4, 12) for y in range(5, 12)} - {(4, 5), (11, 5)}
-        for x in range(3, 13):
-            c.set(x, 3, B[4] if x < 12 else B[2]); c.set(x, 4, B[1])
-        for y in range(5, 13):
-            c.set(3, y, S[0]); c.set(12, y, S[3])
-        for x in range(3, 13): c.set(x, 12, S[3])
-    # interior: dark, slightly lit from below by whatever runs inside
-    W = P['void'] if accent == 'void' else P['steel']
-    for (x, y) in inside:
-        t = 0.35 + (y - 4) * 0.05
-        if running: t += 0.35
-        c.set(x, y, tone_mix(W, t, 4) if accent == 'void' else mix(tone_mix('steel', t * 0.8, 4), A[0], 0.45 if running else 0.25))
-    return inside
-
 def front(icon, accent, running, shape=None):
-    A = P[accent]
+    """Hand-authored front: casing frame + window template + the machine's 8x8 motif (ICON, drawn by hand).
+    Strict palette: motif tones come from the accent ramp; idle drops every accent tone by two (same ramp),
+    running lifts the window floor one tone and lights the status lamp in the top frame."""
     shape = shape or ICON_SHAPE.get(icon, 'port')
-    c = _frame(Canvas(), 53)
-    inside = _window(c, shape, running, accent)
-    rows = ICON[icon]
-    lit = []
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch == '.':
+    A = P[accent]
+    win = WINDOWS[shape]
+    panel = []
+    for y in range(10):
+        row = ''
+        for x in range(10):
+            row += win[y][x] if win[y][x] != '.' else '2'
+        panel.append(row)
+    rows = _casing(panel)
+    # interior + motif
+    void_bg = accent == 'void'
+    img = draw([r.replace('#', 'G') for r in rows], m2=('void' if void_bg else 'steel'))
+    px = img.load()
+    bg = P['void' if void_bg else 'steel']
+    motif = ICON[icon]
+    for y in range(10):
+        for x in range(10):
+            if win[y][x] != '#':
                 continue
-            px, py = 4 + x, 4 + y
-            if ch in 'ABCD':
-                t = 'ABCD'.index(ch) + 1
-                col = A[t] if running else mix(A[max(0, t - 1)], S[2], 0.45)
-                if running and t >= 3: lit.append((px, py))
-            elif ch == 'b': col = B[3 if running else 1] if (x + y) % 3 else B[2 if running else 1]
-            elif ch == 'c': col = P['copper'][3 if running else 1]
-            elif ch == 's': col = P['soil'][2 if (x + y) % 3 else 1]
-            if (px, py) in inside or shape != 'port':
-                c.set(px, py, col)
-    if running and lit:
-        cx = sum(p[0] for p in lit) / len(lit) + 0.5; cy = sum(p[1] for p in lit) / len(lit) + 0.5
-        glow(c, cx, cy, 6.5, accent, 0.28, core=4)
-    if shape == 'grille':
-        for y in (4, 8):
-            for x in range(4, 12):
-                c.set(x, y, SL[3] if x < 11 else SL[2]); shade(c, x, y + 1, 0.8)
-    # glass: reflection streak across the window (top-left), stronger when dark
-    for (x, y) in inside:
-        s = (x - 4) + (y - 4)
-        if s == 1 or s == 3:
-            c.set(x, y, mix(c.px[x, y], (235, 240, 255, 255), 0.18 if s == 1 else 0.10))
-    if shape == 'screen':
-        for (x, y) in ((3, 3), (12, 3), (3, 12), (12, 12)):
-            c.set(x, y, B[3] if (x, y) == (3, 3) else B[1])
-    # status lamp in the top frame: dark when idle, the machine's hue with bloom when running
+            X, Y = 3 + x, 3 + y
+            px[X, Y] = bg[1 if running else 0]
+            mx, my = x - 1, y - 1
+            if 0 <= mx < 8 and 0 <= my < 8:
+                ch = motif[my][mx]
+                if ch == '.':
+                    continue
+                if ch in 'ABCD':
+                    k = 'ABCD'.index(ch) + 1
+                    col = A[k] if running else A[max(0, k - 2)]
+                elif ch == 'b': col = P['brass'][3 if running else 1]
+                elif ch == 'c': col = P['copper'][3 if running else 1]
+                elif ch == 's': col = P['soil'][2]
+                px[X, Y] = col
+    if shape == 'grille':          # louvre slats over the window
+        for X in range(4, 12):
+            for Y, t in ((5, 3), (9, 3)):
+                px[X, Y] = P['steel_l'][t]; px[X, Y + 1] = P['steel'][0]
+    if shape == 'port' or shape == 'screen':   # one hand-placed glass glint, top-left of the window
+        g = P['steel_l'][4] if not running else (255, 255, 255, 255)
+        gx, gy = (5, 5) if shape == 'port' else (4, 4)
+        px[gx, gy] = g; px[gx + 1, gy - 1 if shape == 'port' else gy] = P['steel_l'][3]
+    # status lamp (2px, top frame)
     if running:
-        c.set(7, 1, A[4]); c.set(8, 1, A[3]); c.set(7, 0, mix(c.px[7, 0], A[4], 0.5)); c.set(8, 0, mix(c.px[8, 0], A[3], 0.5))
+        px[7, 0] = A[4]; px[8, 0] = A[3]; px[7, 1] = A[3]; px[8, 1] = A[2]
     else:
-        c.set(7, 1, S[0]); c.set(8, 1, S[1])
-    return c.img
+        px[7, 0] = P['steel'][1]; px[8, 0] = P['steel'][0]; px[7, 1] = P['steel'][0]; px[8, 1] = P['steel'][0]
+    return img
 
 # window shape per motif: void/energy machines get portholes, growing things glass tanks, air intakes grilles,
 # heat machines a furnace hatch

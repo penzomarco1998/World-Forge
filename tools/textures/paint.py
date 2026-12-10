@@ -58,10 +58,17 @@ def recess(c, ramp, x0, y0, x1, y1, lo=0, hi=3):
     rim(c, ramp, x0, y0, x1, y1, hi=lo, lo=hi, mid=(lo + hi) // 2)
 
 def shade(c, x, y, f):
-    """Multiply one pixel (occlusion f<1, highlight f>1); shadows also drift cool."""
+    """Occlusion (f<1) / highlight (f>1). Palette colours step one tone along their own ramp (strict palette);
+    anything else is multiplied."""
     if not (0 <= x < c.w and 0 <= y < c.h):
         return
     col = c.px[x, y]
+    from pixel import _ramp_of
+    rt = _ramp_of(col)
+    if rt:
+        r, t = rt
+        c.px[x, y] = r[max(0, t - 1)] if f < 1 else r[min(4, t + 1)]
+        return
     if f < 1:
         cool = (40, 34, 72)
         k = (1 - f) * 0.35
@@ -144,7 +151,7 @@ def disc(c, cx, cy, rad, ramp, t_hi=3.6, t_lo=0.8, inner=0.0):
                 continue
             l = (-dx - dy) / (rad * 1.6)
             t = (t_hi + t_lo) / 2 + l * (t_hi - t_lo)
-            c.set(x, y, tone_at(ramp, t, x, y))
+            c.set(x, y, R(ramp)[max(0, min(4, int(round(t))))])
 
 def ring(c, cx, cy, r_out, r_in, ramp, t_hi=4, t_lo=1):
     """Lit ring (bezel): bright on the upper-left arc, dark on the lower-right."""

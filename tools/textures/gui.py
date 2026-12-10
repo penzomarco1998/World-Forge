@@ -33,13 +33,10 @@ def slot(output=False):
     c = _canvas(18, 18, False)
     for y in range(18):
         for x in range(18):
-            c.set(x, y, tone_mix('steel', 0.55 + (x + y) / 34 * 0.6, 4))
+            c.set(x, y, S[1])
     if output:
         rim(c, 'brass', 0, 0, 18, 18, hi=1, lo=3, mid=2)
         rim(c, 'steel', 1, 1, 17, 17, hi=0, lo=2, mid=1)
-        for y in range(2, 16):
-            for x in range(2, 16):
-                c.set(x, y, mix(c.px[x, y], B[1], 0.12))
     else:
         rim(c, 'steel', 0, 0, 18, 18, hi=0, lo=3, mid=1)
         for x in range(1, 17): shade(c, x, 1, 0.8)
@@ -51,13 +48,13 @@ def tank(h=52):
     c = _canvas(18, h, False)
     for y in range(h):
         for x in range(18):
-            c.set(x, y, mix(tone_mix('steel', 0.4 + x / 17 * 0.5, 4), V[0], 0.35))
+            c.set(x, y, V[0] if x < 15 else S[1])
     rim(c, 'steel', 0, 0, 18, h, hi=0, lo=3, mid=1)
     for y in range(h - 6, 2, -10):          # gauge ticks (right edge), long every other
         for x in range(13 if (h - y) % 20 else 10, 17):
             c.set(x, y, SL[2]); c.set(x, y + 1, S[0])
     for y in range(2, h - 2):                # glass glints
-        c.set(2, y, mix(c.px[2, y], SL[3], 0.45)); c.set(4, y, mix(c.px[4, y], SL[3], 0.18))
+        c.set(2, y, V[1]); c.set(3, y, V[1] if y % 9 else V[0])
     return c.img
 
 
@@ -87,7 +84,7 @@ def progress(filled):
             elif ch == 'o':
                 if filled:
                     t = 4.4 if y in (5, 6) else 3.3 if y in (4, 7) else 2.4
-                    col = tone_mix(V, t - x * 0.02, 3)
+                    col = V[int(t) if t < 4 else 4]
                     if y == 5 and x % 4 == 1: col = (255, 250, 255, 255)
                     c.set(x, y + 2, col)
                 else:
@@ -113,7 +110,7 @@ def bar(fill=None, h=52):
     if fill is None:
         for y in range(h):
             for x in range(10):
-                c.set(x, y, tone_mix('steel', 0.6 + x / 9 * 0.5, 4))
+                c.set(x, y, S[1])
         for y in range(h - 5, 1, -5):
             for x in range(2, 8): c.set(x, y, S[0])
         rim(c, 'steel', 0, 0, 10, h, hi=0, lo=3, mid=1)
@@ -121,7 +118,7 @@ def bar(fill=None, h=52):
     R = P[fill]
     for y in range(h):
         for x in range(10):
-            c.set(x, y, tone_mix(R, 4.2 - abs(x - 3.5) * 0.6, 3))
+            c.set(x, y, R[4] if x in (3, 4) else R[3] if x in (2, 5) else R[2])
         if y % 5 == 0:
             for x in range(1, 9): c.set(x, y, R[1])
     rim(c, 'steel', 0, 0, 10, h, hi=0, lo=3, mid=1)
@@ -160,10 +157,7 @@ def panel(mid, gui):
     for y in range(H):
         for x in range(W):
             t = 2.55 - (x / W) * 0.35 - (y / H) * 0.55
-            col = tone_mix('steel', t, 6)
-            if y % 3 == 0 and (x * 7 + y) % 13 > 3:
-                col = mix(col, S[3], 0.10)
-            c.set(x, y, col)
+            c.set(x, y, S[2])
     # outer frame: dark rim, two-tone brass bevel, inner shadow
     c.bevel(0, 0, W, H, S[0], S[0])
     rim(c, 'brass', 1, 1, W - 1, H - 1, hi=4, lo=1, mid=2)
@@ -175,7 +169,7 @@ def panel(mid, gui):
     # title rule in the machine's accent hue, brightest under the title and fading out to the right
     for x in range(7, W - 7):
         k = 1 - (x - 7) / max(1, W - 14)
-        c.set(x, 15, mix(S[1], A[3], 0.25 + 0.75 * k)); c.set(x, 16, mix(S[0], A[1], 0.2 + 0.6 * k))
+        c.set(x, 15, A[3] if k > 0.66 else A[2] if k > 0.33 else A[1]); c.set(x, 16, A[1] if k > 0.66 else A[0] if k > 0.33 else S[1])
     arrow, bin_, bout = _bays(gui)
     ax, ay = arrow['x'], arrow['y']
     if bin_ is None:
@@ -196,7 +190,7 @@ def panel(mid, gui):
     for (x0, y0, x1, y1), out in ((bin_, False), (bout, True)):
         for y in range(y0, y1):
             for x in range(x0, x1):
-                c.set(x, y, tone_mix('steel', 1.75 - (y - y0) / max(1, y1 - y0) * 0.4, 6))
+                c.set(x, y, S[2] if (y - y0) < 2 else S[1])
         rim(c, 'steel_l', x0, y0, x1, y1, hi=0, lo=2, mid=1)
         for x in range(x0 + 1, x1 - 1): shade(c, x, y0 + 1, 0.8)
         for y in range(y0 + 1, y1 - 1): shade(c, x0 + 1, y, 0.85)
