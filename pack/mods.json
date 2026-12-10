@@ -398,7 +398,7 @@
    "slug": "create-deco",
    "side": "both",
    "stage": "0",
-   "role": "station hull, catwalks, cage lamps, sheet metal: the starting station is built from it (Stage 0 recipes from Inert Matter)"
+   "role": "station hull, catwalks, cage lamps, sheet metal: the starting station is built from it"
   },
   {
    "slug": "create-prismatic-shine",
